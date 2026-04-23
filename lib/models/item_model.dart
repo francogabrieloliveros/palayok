@@ -1,14 +1,14 @@
 class ItemModel {
   final String id;
-  final String ownerId; // Your: UserId
-  final String productName; // Your: ProductName
-  final String description; // Added parameter
-  final String imageUrl; // Your: URL (Cloudinary)
-  final DateTime expirationDate; // Your: ExpirationDate
-  final DateTime postedAt; // Added to chronologically sort the feed
-  final String status; // Alternative to your "Reserved: Boolean"
-  final String? claimerId; // Added to know "who" claimed it
-  final List<String> tags; // Your: Tags
+  final String ownerId;
+  final String productName;
+  final String description;
+  final String imageUrl;
+  final DateTime expirationDate;
+  final DateTime postedAt;
+  final String status;
+  final String? claimerId;
+  final List<String> tags;
 
   ItemModel({
     required this.id,
