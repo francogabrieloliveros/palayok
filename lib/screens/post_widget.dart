@@ -1,0 +1,98 @@
+import 'package:flutter/material.dart';
+import 'package:cmsc23/models/item_model.dart';
+
+class PostWidget extends StatefulWidget {
+  final ItemModel item;
+  const PostWidget({super.key, required this.item});
+
+  @override
+  State<PostWidget> createState() => _PostWidgetState();
+}
+
+class _PostWidgetState extends State<PostWidget> {
+  @override
+  void dispose() {
+    // TODO fill in future states
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    // TODO Owner fetching based on widget.item.ownerId
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Image.network(
+          widget.item.imageUrl,
+          width: double.infinity,
+          height: 300,
+          fit: BoxFit.cover,
+        ),
+        Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                '@${widget.item.ownerId}',
+                style: TextStyle(
+                  color: Theme.of(context).colorScheme.secondary,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              Text(
+                widget.item.productName,
+                style: const TextStyle(
+                  fontSize: 20,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              const SizedBox(height: 8),
+              Text(
+                'Expires: ${widget.item.expirationDate.month}/${widget.item.expirationDate.day}/${widget.item.expirationDate.year}',
+                style: TextStyle(color: Theme.of(context).colorScheme.tertiary),
+              ),
+              const SizedBox(height: 16),
+              SizedBox(
+                width: double.infinity,
+                child: ElevatedButton(
+                  onPressed: () {
+                    // TODO Reserve food
+                  },
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Theme.of(context).colorScheme.secondary,
+                    padding: const EdgeInsets.symmetric(vertical: 14),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                  ),
+                  child: const Text(
+                    'Reserve',
+                    style: TextStyle(fontWeight: FontWeight.bold),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 12),
+              Center(
+                child: TextButton(
+                  onPressed: () {
+                    // TODO Show suggested recipes
+                  },
+                  child: Text(
+                    'Show suggested recipes',
+                    style: TextStyle(
+                      color: Theme.of(context).colorScheme.secondary,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 12),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}

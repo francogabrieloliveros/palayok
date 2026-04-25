@@ -34,7 +34,7 @@ class MyApp extends StatelessWidget {
         colorScheme: const ColorScheme.light(
           primary: Color(0xFF22C55E), // Primary green
           secondary: Color(0xFF14532D), // Secondary dark green
-          tertiary: Color(0xFFFF8B7C), // Tertiary salmon
+          tertiary: Color(0xFF3D4A3D), // Tertiary salmon
           surface: Colors.white,
         ),
         elevatedButtonTheme: ElevatedButtonThemeData(
