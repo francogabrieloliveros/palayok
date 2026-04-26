@@ -1,7 +1,7 @@
+import 'package:cmsc23/screens/default_nav_bar.dart';
+import 'package:cmsc23/screens/main_feed_screen.dart';
 import 'package:flutter/material.dart';
-import 'package:cmsc23/test_data/dummy_items.dart';
 import 'package:cmsc23/screens/default_app_bar.dart';
-import 'package:cmsc23/screens/post_widget.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -11,6 +11,8 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
+  int _selectedIndex = 0;
+
   @override
   void dispose() {
     // _passwordController.dispose();
@@ -21,11 +23,11 @@ class _HomePageState extends State<HomePage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: DefaultAppBar(),
-      body: SafeArea(
-        child: ListView.builder(
-          itemCount: dummyItems.length,
-          itemBuilder: (context, idx) => PostWidget(item: dummyItems[idx]),
-        ),
+      body: MainFeed(),
+      bottomNavigationBar: DefaultNavBar(
+        selectedIndex: _selectedIndex,
+        onTap: (index) => setState(() => _selectedIndex = index),
+        // TODO make the taps open other pages
       ),
     );
   }
