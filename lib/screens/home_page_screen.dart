@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:cmsc23/screens/default_app_bar.dart';
 import 'package:cmsc23/test_data/dummy_items.dart';
 import 'package:cmsc23/screens/post_widget.dart';
 
