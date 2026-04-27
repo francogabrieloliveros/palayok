@@ -1,9 +1,8 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
+
 import 'package:image_picker/image_picker.dart';
-import '../providers/auth_provider.dart';
-import 'home_page_screen.dart';
+import 'location_screen.dart';
 
 class SignUpScreen extends StatefulWidget {
   const SignUpScreen({super.key});
@@ -40,7 +39,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
     }
   }
 
-  Future<void> _signUp() async {
+  void _continue() {
     final email = _emailController.text.trim();
     final password = _passwordController.text;
     final confirmPassword = _confirmPasswordController.text;
@@ -63,21 +62,17 @@ class _SignUpScreenState extends State<SignUpScreen> {
       return;
     }
 
-    final authProvider = context.read<AuthProvider>();
-    final error = await authProvider.signUp(email, password);
-
-    if (!mounted) return;
-
-    if (error != null) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(error)));
-    } else {
-      Navigator.pushReplacement(
-        context,
-        MaterialPageRoute(builder: (context) => const HomePage()),
-      );
-    }
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => LocationScreen(
+          username: username,
+          email: email,
+          password: password,
+          profileImage: _profileImage,
+        ),
+      ),
+    );
   }
 
   Widget _buildTextField({
@@ -233,7 +228,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
               const SizedBox(height: 8),
 
               ElevatedButton(
-                onPressed: _signUp,
+                onPressed: _continue,
                 style: ElevatedButton.styleFrom(
                   backgroundColor: const Color(0xFF0C5C2E),
                   foregroundColor: Colors.white,

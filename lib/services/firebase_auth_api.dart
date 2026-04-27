@@ -1,7 +1,10 @@
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
+import '../models/user_model.dart';
 
 class FirebaseAuthAPI {
   static final FirebaseAuth auth = FirebaseAuth.instance;
+  static final FirebaseFirestore db = FirebaseFirestore.instance;
 
   Stream<User?> getUser() {
     return auth.authStateChanges();
@@ -23,12 +26,36 @@ class FirebaseAuthAPI {
     }
   }
 
-  Future<String?> signUp(String email, String password) async {
+  Future<String?> signUp(
+    String email,
+    String password,
+    String username,
+    int range,
+    List<String> preferences,
+    double? latitude,
+    double? longitude,
+  ) async {
     try {
-      await auth.createUserWithEmailAndPassword(
+      UserCredential userCredential = await auth.createUserWithEmailAndPassword(
         email: email,
         password: password,
       );
+
+      if (userCredential.user != null) {
+        UserModel newUser = UserModel(
+          uid: userCredential.user!.uid,
+          username: username,
+          email: email,
+          range: range,
+          preferences: preferences,
+          latitude: latitude,
+          longitude: longitude,
+        );
+        await db
+            .collection('users')
+            .doc(userCredential.user!.uid)
+            .set(newUser.toMap());
+      }
       return null;
     } on FirebaseAuthException catch (e) {
       if (e.code == 'weak-password') {
