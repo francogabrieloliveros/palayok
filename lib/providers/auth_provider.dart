@@ -26,6 +26,7 @@ class AuthProvider with ChangeNotifier {
     List<String> preferences,
     double? latitude,
     double? longitude,
+    bool isVerified,
   ) async {
     String? error = await authService.signUp(
       email,
@@ -35,6 +36,7 @@ class AuthProvider with ChangeNotifier {
       preferences,
       latitude,
       longitude,
+      isVerified,
     );
     notifyListeners();
     return error;
