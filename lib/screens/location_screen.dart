@@ -10,6 +10,7 @@ class LocationScreen extends StatefulWidget {
   final String email;
   final String password;
   final File? profileImage;
+  final bool isVerified;
 
   const LocationScreen({
     super.key,
@@ -17,6 +18,7 @@ class LocationScreen extends StatefulWidget {
     required this.email,
     required this.password,
     this.profileImage,
+    required this.isVerified,
   });
 
   @override
@@ -26,7 +28,7 @@ class LocationScreen extends StatefulWidget {
 class _LocationScreenState extends State<LocationScreen> {
   int _selectedRange = 10;
   final MapController _mapController = MapController();
-  LatLng? _currentPosition;
+  LatLng _currentPosition = const LatLng(14.5995, 120.9842); // Default fallback
   bool _isLoadingLocation = true;
 
   @override
@@ -66,7 +68,7 @@ class _LocationScreenState extends State<LocationScreen> {
           _currentPosition = LatLng(position.latitude, position.longitude);
           _isLoadingLocation = false;
         });
-        _mapController.move(_currentPosition!, 15.0);
+        _mapController.move(_currentPosition, 15.0);
       }
     } catch (e) {
       if (mounted) setState(() => _isLoadingLocation = false);
@@ -82,9 +84,10 @@ class _LocationScreenState extends State<LocationScreen> {
           email: widget.email,
           password: widget.password,
           profileImage: widget.profileImage,
+          isVerified: widget.isVerified,
           range: _selectedRange,
-          latitude: _currentPosition?.latitude,
-          longitude: _currentPosition?.longitude,
+          latitude: _currentPosition.latitude,
+          longitude: _currentPosition.longitude,
         ),
       ),
     );
@@ -119,9 +122,6 @@ class _LocationScreenState extends State<LocationScreen> {
 
   @override
   Widget build(BuildContext context) {
-    // Initial fallback coords if location fails (e.g., Manila/Los Banos)
-    final fallbackLocation = const LatLng(14.5995, 120.9842);
-
     return Scaffold(
       backgroundColor: const Color(0xFFF8F9FA),
       appBar: AppBar(
@@ -178,7 +178,7 @@ class _LocationScreenState extends State<LocationScreen> {
                         FlutterMap(
                           mapController: _mapController,
                           options: MapOptions(
-                            initialCenter: _currentPosition ?? fallbackLocation,
+                            initialCenter: _currentPosition,
                             initialZoom: 15.0,
                             onPositionChanged: (position, hasGesture) {
                               if (hasGesture) {
