@@ -28,8 +28,7 @@ class DefaultAppBar extends StatelessWidget implements PreferredSizeWidget {
       leading: IconButton(
         icon: const Icon(Icons.add_box_outlined),
         color: Theme.of(context).colorScheme.secondary,
-        onPressed: () {
-        },
+        onPressed: () {},
       ),
       actions: [
         IconButton(

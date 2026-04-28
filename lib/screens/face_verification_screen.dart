@@ -65,7 +65,8 @@ class _FaceVerificationScreenState extends State<FaceVerificationScreen> {
   }
 
   Future<void> _captureAndVerify() async {
-    if (_cameraController == null || !_cameraController!.value.isInitialized) return;
+    if (_cameraController == null || !_cameraController!.value.isInitialized)
+      return;
     if (_isProcessing) return;
 
     setState(() => _isProcessing = true);
@@ -79,7 +80,11 @@ class _FaceVerificationScreenState extends State<FaceVerificationScreen> {
       if (faces.isEmpty) {
         if (!mounted) return;
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('No face detected. Please ensure your face is well lit and visible.')),
+          const SnackBar(
+            content: Text(
+              'No face detected. Please ensure your face is well lit and visible.',
+            ),
+          ),
         );
         setState(() => _isProcessing = false);
         return;
@@ -88,12 +93,11 @@ class _FaceVerificationScreenState extends State<FaceVerificationScreen> {
       // If exactly 1 face (or any face) is detected, verification succeeds!
       if (!mounted) return;
       Navigator.pop(context, xFile.path); // Return capturing image path
-
     } catch (e) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Error analyzing image: $e')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text('Error analyzing image: $e')));
       setState(() => _isProcessing = false);
     }
   }
@@ -103,9 +107,7 @@ class _FaceVerificationScreenState extends State<FaceVerificationScreen> {
     if (_isInitializing) {
       return const Scaffold(
         backgroundColor: Colors.black,
-        body: Center(
-          child: CircularProgressIndicator(color: Colors.white),
-        ),
+        body: Center(child: CircularProgressIndicator(color: Colors.white)),
       );
     }
 
@@ -114,7 +116,10 @@ class _FaceVerificationScreenState extends State<FaceVerificationScreen> {
         backgroundColor: Colors.black,
         appBar: AppBar(title: const Text('Live Face Verification')),
         body: const Center(
-          child: Text('Camera unavailable', style: TextStyle(color: Colors.red)),
+          child: Text(
+            'Camera unavailable',
+            style: TextStyle(color: Colors.red),
+          ),
         ),
       );
     }
@@ -122,7 +127,10 @@ class _FaceVerificationScreenState extends State<FaceVerificationScreen> {
     return Scaffold(
       backgroundColor: Colors.black,
       appBar: AppBar(
-        title: const Text('Face Verification', style: TextStyle(color: Colors.white)),
+        title: const Text(
+          'Face Verification',
+          style: TextStyle(color: Colors.white),
+        ),
         backgroundColor: Colors.transparent,
         elevation: 0,
         iconTheme: const IconThemeData(color: Colors.white),
@@ -150,7 +158,7 @@ class _FaceVerificationScreenState extends State<FaceVerificationScreen> {
               ),
             ),
           ),
-          
+
           if (_isProcessing)
             Container(
               color: Colors.black54,
@@ -158,7 +166,7 @@ class _FaceVerificationScreenState extends State<FaceVerificationScreen> {
                 child: CircularProgressIndicator(color: Colors.green),
               ),
             ),
-            
+
           // Capture button
           Positioned(
             bottom: 60,
@@ -191,7 +199,7 @@ class _FaceVerificationScreenState extends State<FaceVerificationScreen> {
                 ),
               ],
             ),
-          )
+          ),
         ],
       ),
     );
