@@ -65,9 +65,12 @@ class _FaceVerificationScreenState extends State<FaceVerificationScreen> {
   }
 
   Future<void> _captureAndVerify() async {
-    if (_cameraController == null || !_cameraController!.value.isInitialized)
+    if (_cameraController == null || !_cameraController!.value.isInitialized) {
       return;
-    if (_isProcessing) return;
+    }
+    if (_isProcessing) {
+      return;
+    }
 
     setState(() => _isProcessing = true);
 
