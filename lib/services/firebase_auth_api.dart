@@ -34,6 +34,7 @@ class FirebaseAuthAPI {
     List<String> preferences,
     double? latitude,
     double? longitude,
+    bool isVerified,
   ) async {
     try {
       UserCredential userCredential = await auth.createUserWithEmailAndPassword(
@@ -50,6 +51,7 @@ class FirebaseAuthAPI {
           preferences: preferences,
           latitude: latitude,
           longitude: longitude,
+          isVerified: isVerified,
         );
         await db
             .collection('users')

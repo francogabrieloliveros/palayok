@@ -1,8 +1,7 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
-
-import 'package:image_picker/image_picker.dart';
 import 'location_screen.dart';
+import 'face_verification_screen.dart';
 
 class SignUpScreen extends StatefulWidget {
   const SignUpScreen({super.key});
@@ -19,8 +18,6 @@ class _SignUpScreenState extends State<SignUpScreen> {
   bool _obscurePassword = true;
   File? _profileImage;
 
-  final ImagePicker _picker = ImagePicker();
-
   @override
   void dispose() {
     _emailController.dispose();
@@ -31,11 +28,20 @@ class _SignUpScreenState extends State<SignUpScreen> {
   }
 
   Future<void> _pickImage() async {
-    final XFile? image = await _picker.pickImage(source: ImageSource.gallery);
-    if (image != null) {
+    final resultPath = await Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => const FaceVerificationScreen()),
+    );
+
+    if (resultPath != null && resultPath is String) {
       setState(() {
-        _profileImage = File(image.path);
+        _profileImage = File(resultPath);
       });
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Selfie successfully verified!')),
+        );
+      }
     }
   }
 
@@ -55,12 +61,21 @@ class _SignUpScreenState extends State<SignUpScreen> {
       return;
     }
 
+    if (_profileImage == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Selfie verification is required')),
+      );
+      return;
+    }
+
     if (password != confirmPassword) {
       ScaffoldMessenger.of(
         context,
       ).showSnackBar(const SnackBar(content: Text('Passwords do not match')));
       return;
     }
+
+    final bool isVerified = _profileImage != null;
 
     Navigator.push(
       context,
@@ -70,6 +85,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
           email: email,
           password: password,
           profileImage: _profileImage,
+          isVerified: isVerified,
         ),
       ),
     );
@@ -163,7 +179,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                           : null,
                       boxShadow: [
                         BoxShadow(
-                          color: Colors.black.withAlpha(10), // Approx 0.04
+                          color: Colors.black.withAlpha(10),
                           blurRadius: 15,
                           spreadRadius: 2,
                         ),
@@ -177,7 +193,14 @@ class _SignUpScreenState extends State<SignUpScreen> {
                               color: Color(0xFF0C5C2E),
                             ),
                           )
-                        : null,
+                        : const Align(
+                            alignment: Alignment.bottomRight,
+                            child: Icon(
+                              Icons.verified,
+                              color: Colors.blue,
+                              size: 28,
+                            ),
+                          ),
                   ),
                 ),
               ),
