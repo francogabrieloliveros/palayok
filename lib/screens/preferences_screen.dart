@@ -9,6 +9,7 @@ class PreferencesScreen extends StatefulWidget {
   final String email;
   final String password;
   final File? profileImage;
+  final bool isVerified;
   final int range;
   final double? latitude;
   final double? longitude;
@@ -19,6 +20,7 @@ class PreferencesScreen extends StatefulWidget {
     required this.email,
     required this.password,
     this.profileImage,
+    required this.isVerified,
     required this.range,
     this.latitude,
     this.longitude,
@@ -64,6 +66,7 @@ class _PreferencesScreenState extends State<PreferencesScreen> {
       _selectedTags,
       widget.latitude,
       widget.longitude,
+      widget.isVerified,
     );
 
     if (!mounted) return;
