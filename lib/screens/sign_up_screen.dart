@@ -1,9 +1,7 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
-import 'package:image_picker/image_picker.dart';
-import '../providers/auth_provider.dart';
-import 'home_page_screen.dart';
+import 'location_screen.dart';
+import 'face_verification_screen.dart';
 
 class SignUpScreen extends StatefulWidget {
   const SignUpScreen({super.key});
@@ -20,8 +18,6 @@ class _SignUpScreenState extends State<SignUpScreen> {
   bool _obscurePassword = true;
   File? _profileImage;
 
-  final ImagePicker _picker = ImagePicker();
-
   @override
   void dispose() {
     _emailController.dispose();
@@ -32,15 +28,24 @@ class _SignUpScreenState extends State<SignUpScreen> {
   }
 
   Future<void> _pickImage() async {
-    final XFile? image = await _picker.pickImage(source: ImageSource.gallery);
-    if (image != null) {
+    final resultPath = await Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => const FaceVerificationScreen()),
+    );
+
+    if (resultPath != null && resultPath is String) {
       setState(() {
-        _profileImage = File(image.path);
+        _profileImage = File(resultPath);
       });
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Selfie successfully verified!')),
+        );
+      }
     }
   }
 
-  Future<void> _signUp() async {
+  void _continue() {
     final email = _emailController.text.trim();
     final password = _passwordController.text;
     final confirmPassword = _confirmPasswordController.text;
@@ -56,6 +61,13 @@ class _SignUpScreenState extends State<SignUpScreen> {
       return;
     }
 
+    if (_profileImage == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Selfie verification is required')),
+      );
+      return;
+    }
+
     if (password != confirmPassword) {
       ScaffoldMessenger.of(
         context,
@@ -63,21 +75,20 @@ class _SignUpScreenState extends State<SignUpScreen> {
       return;
     }
 
-    final authProvider = context.read<AuthProvider>();
-    final error = await authProvider.signUp(email, password);
+    final bool isVerified = _profileImage != null;
 
-    if (!mounted) return;
-
-    if (error != null) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(error)));
-    } else {
-      Navigator.pushReplacement(
-        context,
-        MaterialPageRoute(builder: (context) => const HomePage()),
-      );
-    }
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => LocationScreen(
+          username: username,
+          email: email,
+          password: password,
+          profileImage: _profileImage,
+          isVerified: isVerified,
+        ),
+      ),
+    );
   }
 
   Widget _buildTextField({
@@ -168,7 +179,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                           : null,
                       boxShadow: [
                         BoxShadow(
-                          color: Colors.black.withAlpha(10), // Approx 0.04
+                          color: Colors.black.withAlpha(10),
                           blurRadius: 15,
                           spreadRadius: 2,
                         ),
@@ -182,7 +193,14 @@ class _SignUpScreenState extends State<SignUpScreen> {
                               color: Color(0xFF0C5C2E),
                             ),
                           )
-                        : null,
+                        : const Align(
+                            alignment: Alignment.bottomRight,
+                            child: Icon(
+                              Icons.verified,
+                              color: Colors.blue,
+                              size: 28,
+                            ),
+                          ),
                   ),
                 ),
               ),
@@ -233,7 +251,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
               const SizedBox(height: 8),
 
               ElevatedButton(
-                onPressed: _signUp,
+                onPressed: _continue,
                 style: ElevatedButton.styleFrom(
                   backgroundColor: const Color(0xFF0C5C2E),
                   foregroundColor: Colors.white,

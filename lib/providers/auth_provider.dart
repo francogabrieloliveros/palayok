@@ -18,8 +18,26 @@ class AuthProvider with ChangeNotifier {
     notifyListeners();
   }
 
-  Future<String?> signUp(String email, String password) async {
-    String? error = await authService.signUp(email, password);
+  Future<String?> signUp(
+    String email,
+    String password,
+    String username,
+    int range,
+    List<String> preferences,
+    double? latitude,
+    double? longitude,
+    bool isVerified,
+  ) async {
+    String? error = await authService.signUp(
+      email,
+      password,
+      username,
+      range,
+      preferences,
+      latitude,
+      longitude,
+      isVerified,
+    );
     notifyListeners();
     return error;
   }

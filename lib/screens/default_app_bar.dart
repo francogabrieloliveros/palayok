@@ -1,11 +1,17 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import '../providers/auth_provider.dart';
 
 class DefaultAppBar extends StatelessWidget implements PreferredSizeWidget {
   const DefaultAppBar({super.key});
 
-  // Added just to abstract app bar
   @override
   Size get preferredSize => const Size.fromHeight(kToolbarHeight);
+
+  Future<void> _signOut(BuildContext context) async {
+    final authProvider = context.read<AuthProvider>();
+    await authProvider.signOut();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -20,19 +26,15 @@ class DefaultAppBar extends StatelessWidget implements PreferredSizeWidget {
       ),
       centerTitle: true,
       leading: IconButton(
-        icon: Icon(Icons.add_box_outlined),
+        icon: const Icon(Icons.add_box_outlined),
         color: Theme.of(context).colorScheme.secondary,
-        onPressed: () {
-          // TODO: Add food page
-        },
+        onPressed: () {},
       ),
       actions: [
         IconButton(
-          icon: const Icon(Icons.notifications_none_outlined),
+          icon: const Icon(Icons.logout_outlined),
           color: Theme.of(context).colorScheme.secondary,
-          onPressed: () {
-            // TODO: Notifications page
-          },
+          onPressed: () => _signOut(context),
         ),
       ],
     );
