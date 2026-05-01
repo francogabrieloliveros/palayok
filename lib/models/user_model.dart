@@ -7,7 +7,7 @@ class UserModel {
   final String? profileImageUrl;
   final int sharedAmount;
 
-  final String? locationAddress; //might be redundant
+  final String? locationAddress;
   final double? latitude;
   final double? longitude;
   final int range;

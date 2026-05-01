@@ -9,6 +9,9 @@ class ItemModel {
   final String status;
   final String? claimerId;
   final List<String> tags;
+  final String locationAddress; // new
+  final double latitude; // new
+  final double longitude; // new
 
   ItemModel({
     required this.id,
@@ -21,6 +24,9 @@ class ItemModel {
     this.status = 'available',
     this.claimerId,
     this.tags = const [],
+    required this.locationAddress, // new
+    required this.latitude, // new
+    required this.longitude, // new
   });
 
   Map<String, dynamic> toMap() {
@@ -34,6 +40,9 @@ class ItemModel {
       'status': status,
       'claimerId': claimerId,
       'tags': tags,
+      'locationAddress': locationAddress, // new
+      'latitude': latitude, // new
+      'longitude': longitude, // new
     };
   }
 
@@ -49,6 +58,9 @@ class ItemModel {
       status: map['status'] ?? 'available',
       claimerId: map['claimerId'],
       tags: List<String>.from(map['tags'] ?? []),
+      locationAddress: map['locationAddress'] ?? '', // new
+      latitude: (map['latitude'] ?? 0.0).toDouble(), // new
+      longitude: (map['longitude'] ?? 0.0).toDouble(), // new
     );
   }
 }

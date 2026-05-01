@@ -74,4 +74,13 @@ class FirebaseAuthAPI {
   Future<void> signOut() async {
     await auth.signOut();
   }
+
+  Future<String?> getUsername(String uid) async {
+    try {
+      final doc = await db.collection('users').doc(uid).get();
+      return doc.data()?['username'];
+    } catch (e) {
+      return null;
+    }
+  }
 }

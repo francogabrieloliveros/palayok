@@ -52,4 +52,10 @@ class AuthProvider with ChangeNotifier {
     await authService.signOut();
     notifyListeners();
   }
+
+  User? get currentUser => FirebaseAuth.instance.currentUser;
+
+  Future<String?> getUsername(String uid) async {
+    return await authService.getUsername(uid);
+  }
 }

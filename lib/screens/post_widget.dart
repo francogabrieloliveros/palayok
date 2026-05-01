@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:cmsc23/models/item_model.dart';
+import 'package:cmsc23/providers/auth_provider.dart';
+import 'package:provider/provider.dart';
 
 class PostWidget extends StatefulWidget {
   final ItemModel item;
@@ -10,6 +12,23 @@ class PostWidget extends StatefulWidget {
 }
 
 class _PostWidgetState extends State<PostWidget> {
+  String? _username;
+
+  @override
+  void initState() {
+    super.initState();
+    _fetchUsername();
+  }
+
+  Future<void> _fetchUsername() async {
+    final username = await context.read<AuthProvider>().getUsername(
+      widget.item.ownerId,
+    );
+    if (mounted) {
+      setState(() => _username = username);
+    }
+  }
+
   @override
   void dispose() {
     // TODO fill in future states
@@ -35,7 +54,7 @@ class _PostWidgetState extends State<PostWidget> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                '@${widget.item.ownerId}',
+                '@$_username',
                 style: TextStyle(
                   color: Theme.of(context).colorScheme.secondary,
                   fontWeight: FontWeight.bold,
