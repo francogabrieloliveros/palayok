@@ -1,5 +1,9 @@
 import 'package:cmsc23/screens/default_nav_bar.dart';
+import 'package:cmsc23/screens/leaderboards_screen.dart';
 import 'package:cmsc23/screens/main_feed_screen.dart';
+import 'package:cmsc23/screens/messages_screen.dart';
+import 'package:cmsc23/screens/profile_screen.dart';
+import 'package:cmsc23/screens/qrcode_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:cmsc23/screens/default_app_bar.dart';
 
@@ -11,6 +15,13 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
+  List<Widget> pages = [
+    MainFeed(),
+    LeaderboardsScreen(),
+    QRcodeScreen(),
+    MessagesScreen(),
+    ProfileScreen(),
+  ];
   int _selectedIndex = 0;
 
   @override
@@ -23,11 +34,10 @@ class _HomePageState extends State<HomePage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: DefaultAppBar(),
-      body: MainFeed(),
+      body: pages[_selectedIndex],
       bottomNavigationBar: DefaultNavBar(
         selectedIndex: _selectedIndex,
         onTap: (index) => setState(() => _selectedIndex = index),
-        // TODO make the taps open other pages
       ),
     );
   }

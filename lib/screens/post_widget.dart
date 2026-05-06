@@ -72,7 +72,7 @@ class _PostWidgetState extends State<PostWidget> {
                 widget.item.description,
                 style: TextStyle(color: Theme.of(context).colorScheme.tertiary),
               ),
-              const SizedBox(height: 16),
+              const SizedBox(height: 4),
               Text(
                 'Expires: ${widget.item.expirationDate.month}/${widget.item.expirationDate.day}/${widget.item.expirationDate.year}',
                 style: TextStyle(color: Theme.of(context).colorScheme.tertiary),
