@@ -425,7 +425,7 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
                         mapController: _mapController,
                         options: MapOptions(
                           initialCenter: _pickedLocation,
-                          initialZoom: 15.0,
+                          initialZoom: 14.25,
                           onPositionChanged: (position, hasGesture) {
                             if (hasGesture) {
                               setState(() {

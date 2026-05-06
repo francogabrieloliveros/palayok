@@ -17,14 +17,7 @@ class DefaultAppBar extends StatelessWidget implements PreferredSizeWidget {
   @override
   Widget build(BuildContext context) {
     return AppBar(
-      title: Text(
-        'PALAYOK',
-        style: TextStyle(
-          fontWeight: FontWeight.bold,
-          letterSpacing: -1,
-          color: Theme.of(context).colorScheme.secondary,
-        ),
-      ),
+      title: Image.asset("assets/wordmark.png", height: 150),
       centerTitle: true,
       leading: IconButton(
         icon: const Icon(Icons.add_box_outlined),
