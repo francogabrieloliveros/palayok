@@ -1,4 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:cmsc23/services/firebase_auth_api.dart';
 import '../models/item_model.dart';
 
 class FirebaseItemAPI {
@@ -14,6 +15,8 @@ class FirebaseItemAPI {
   }
 
   Stream<List<ItemModel>> getItems() {
+    final String uid = FirebaseAuthAPI.auth.currentUser!.uid;
+
     return db
         .collection('items')
         .orderBy('postedAt', descending: true)
@@ -21,6 +24,9 @@ class FirebaseItemAPI {
         .map(
           (snapshot) => snapshot.docs
               .map((doc) => ItemModel.fromMap(doc.data(), doc.id))
+              .where(
+                (item) => (item.ownerId != uid && item.status != 'reserved'),
+              )
               .toList(),
         );
   }
@@ -51,7 +57,7 @@ class FirebaseItemAPI {
     try {
       await db.collection('items').doc(itemId).update({
         'claimerId': claimerId,
-        'status': 'claimed',
+        'status': 'reserved',
       });
       return null;
     } catch (e) {

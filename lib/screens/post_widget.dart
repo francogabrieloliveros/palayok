@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:cmsc23/models/item_model.dart';
 import 'package:cmsc23/providers/auth_provider.dart';
+import 'package:cmsc23/providers/item_provider.dart';
 import 'package:provider/provider.dart';
+import 'package:cmsc23/services/firebase_auth_api.dart';
 
 class PostWidget extends StatefulWidget {
   final ItemModel item;
@@ -37,8 +39,6 @@ class _PostWidgetState extends State<PostWidget> {
 
   @override
   Widget build(BuildContext context) {
-    // TODO Owner fetching based on widget.item.ownerId
-
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -82,7 +82,10 @@ class _PostWidgetState extends State<PostWidget> {
                 width: double.infinity,
                 child: ElevatedButton(
                   onPressed: () {
-                    // TODO Reserve food
+                    ItemProvider().claimItem(
+                      widget.item.id,
+                      FirebaseAuthAPI.auth.currentUser!.uid,
+                    );
                   },
                   style: ElevatedButton.styleFrom(
                     backgroundColor: Theme.of(context).colorScheme.secondary,
