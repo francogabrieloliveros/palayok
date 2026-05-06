@@ -1,3 +1,4 @@
+import 'package:cmsc23/providers/recipe_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:firebase_core/firebase_core.dart';
@@ -9,10 +10,14 @@ import 'firebase_options.dart';
 import 'screens/login_screen.dart';
 import 'providers/auth_provider.dart';
 import 'providers/item_provider.dart';
+import 'package:flutter_gemini/flutter_gemini.dart';
 
 Future<void> main() async {
   // Load env file
   await dotenv.load(fileName: ".env");
+
+  // Initialize gemini for recipe suggestions
+  Gemini.init(apiKey: dotenv.env['GEMINI_API_KEY']!);
 
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
@@ -22,6 +27,7 @@ Future<void> main() async {
       providers: [
         ChangeNotifierProvider(create: (_) => AuthProvider()),
         ChangeNotifierProvider(create: (_) => ItemProvider()),
+        ChangeNotifierProvider(create: (_) => RecipeProvider()),
       ],
       child: const MyApp(),
     ),

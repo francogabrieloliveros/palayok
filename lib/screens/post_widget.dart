@@ -4,6 +4,7 @@ import 'package:cmsc23/providers/auth_provider.dart';
 import 'package:cmsc23/providers/item_provider.dart';
 import 'package:provider/provider.dart';
 import 'package:cmsc23/services/firebase_auth_api.dart';
+import 'package:cmsc23/screens/suggested_recipe.dart';
 
 class PostWidget extends StatefulWidget {
   final ItemModel item;
@@ -101,20 +102,7 @@ class _PostWidgetState extends State<PostWidget> {
                 ),
               ),
               const SizedBox(height: 12),
-              Center(
-                child: TextButton(
-                  onPressed: () {
-                    // TODO Show suggested recipes
-                  },
-                  child: Text(
-                    'Show suggested recipes',
-                    style: TextStyle(
-                      color: Theme.of(context).colorScheme.secondary,
-                      fontWeight: FontWeight.w500,
-                    ),
-                  ),
-                ),
-              ),
+              SuggestedRecipe(productName: widget.item.productName),
               const SizedBox(height: 12),
             ],
           ),
