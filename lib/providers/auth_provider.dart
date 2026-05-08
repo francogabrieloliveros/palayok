@@ -55,6 +55,12 @@ class AuthProvider with ChangeNotifier {
 
   User? get currentUser => FirebaseAuth.instance.currentUser;
 
+  Future<Map<String, dynamic>?> fetchCurrentUserInfo() async {
+    return await authService.getCurrentUserInfo(
+      FirebaseAuth.instance.currentUser!.uid,
+    );
+  }
+
   Future<String?> getUsername(String uid) async {
     return await authService.getUsername(uid);
   }

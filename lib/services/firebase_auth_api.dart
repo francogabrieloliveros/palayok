@@ -83,4 +83,13 @@ class FirebaseAuthAPI {
       return null;
     }
   }
+
+  Future<Map<String, dynamic>?> getCurrentUserInfo(String uid) async {
+    try {
+      final doc = await db.collection('users').doc(uid).get();
+      return doc.data();
+    } catch (e) {
+      return null;
+    }
+  }
 }
