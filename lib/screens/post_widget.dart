@@ -69,14 +69,51 @@ class _PostWidgetState extends State<PostWidget> {
                 ),
               ),
               const SizedBox(height: 8),
+
               Text(
                 widget.item.description,
+                textAlign: TextAlign.justify,
                 style: TextStyle(color: Theme.of(context).colorScheme.tertiary),
               ),
+              const SizedBox(height: 8),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                spacing: 10,
+                children: [
+                  Icon(
+                    Icons.event_busy,
+                    color: Theme.of(context).colorScheme.tertiary,
+                  ),
+                  Expanded(
+                    child: Text(
+                      '${widget.item.expirationDate.month}/${widget.item.expirationDate.day}/${widget.item.expirationDate.year}',
+                      textAlign: TextAlign.justify,
+                      style: TextStyle(
+                        color: Theme.of(context).colorScheme.tertiary,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
               const SizedBox(height: 4),
-              Text(
-                'Expires: ${widget.item.expirationDate.month}/${widget.item.expirationDate.day}/${widget.item.expirationDate.year}',
-                style: TextStyle(color: Theme.of(context).colorScheme.tertiary),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                spacing: 10,
+                children: [
+                  Icon(
+                    Icons.label,
+                    color: Theme.of(context).colorScheme.tertiary,
+                  ),
+                  Expanded(
+                    child: Text(
+                      widget.item.tags.join(", "),
+                      textAlign: TextAlign.justify,
+                      style: TextStyle(
+                        color: Theme.of(context).colorScheme.tertiary,
+                      ),
+                    ),
+                  ),
+                ],
               ),
               const SizedBox(height: 16),
               SizedBox(
