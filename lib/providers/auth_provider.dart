@@ -64,4 +64,12 @@ class AuthProvider with ChangeNotifier {
   Future<String?> getUsername(String uid) async {
     return await authService.getUsername(uid);
   }
+
+  Future<String?> updateProfile(Map<String, dynamic> data) async {
+    final uid = FirebaseAuth.instance.currentUser?.uid;
+    if (uid == null) return 'User not logged in';
+    final error = await authService.updateUserProfile(uid, data);
+    notifyListeners();
+    return error;
+  }
 }
