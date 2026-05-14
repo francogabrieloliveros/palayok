@@ -92,4 +92,16 @@ class FirebaseAuthAPI {
       return null;
     }
   }
+
+  Future<String?> updateUserProfile(
+    String uid,
+    Map<String, dynamic> data,
+  ) async {
+    try {
+      await db.collection('users').doc(uid).update(data);
+      return null;
+    } catch (e) {
+      return e.toString();
+    }
+  }
 }

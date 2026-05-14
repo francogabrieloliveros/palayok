@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import 'package:cmsc23/providers/auth_provider.dart' as ap;
 import 'package:cmsc23/providers/item_provider.dart';
 import 'package:cmsc23/screens/edit_post_screen.dart';
+import 'package:cmsc23/screens/edit_profile_screen.dart';
 import 'package:cmsc23/models/item_model.dart';
 
 class ProfileScreen extends StatefulWidget {
@@ -88,8 +89,20 @@ class _ProfileScreenState extends State<ProfileScreen> {
               children: [
                 Expanded(
                   child: ElevatedButton(
-                    onPressed: () {
-                      //TODO Navigate to edit profile
+                    onPressed: () async {
+                      if (_userInfo == null) return;
+                      final authProv = context.read<ap.AuthProvider>();
+                      final changed = await Navigator.push<bool>(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) =>
+                              EditProfileScreen(userInfo: _userInfo!),
+                        ),
+                      );
+                      if (changed == true) {
+                        final info = await authProv.fetchCurrentUserInfo();
+                        if (mounted) setState(() => _userInfo = info);
+                      }
                     },
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Theme.of(context).colorScheme.secondary,
