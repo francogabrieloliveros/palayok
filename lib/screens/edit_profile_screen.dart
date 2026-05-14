@@ -60,13 +60,11 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
   void initState() {
     super.initState();
     final info = widget.userInfo;
-    _usernameController =
-        TextEditingController(text: info['username'] ?? '');
+    _usernameController = TextEditingController(text: info['username'] ?? '');
     _profileImageUrl = info['profileImageUrl'] ?? '';
     _selectedTags = List<String>.from(info['preferences'] ?? []);
     _resolvedAddress = info['locationAddress'] ?? '';
-    _locationController =
-        TextEditingController(text: _resolvedAddress);
+    _locationController = TextEditingController(text: _resolvedAddress);
 
     // Initialize map location from stored user data or fallback
     final lat = info['latitude']?.toDouble();
@@ -150,9 +148,10 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
         'https://nominatim.openstreetmap.org/reverse'
         '?lat=${pos.latitude}&lon=${pos.longitude}&format=json',
       );
-      final response = await http.get(url, headers: {
-        'User-Agent': 'cmsc23-palayok-app',
-      });
+      final response = await http.get(
+        url,
+        headers: {'User-Agent': 'cmsc23-palayok-app'},
+      );
       if (response.statusCode == 200) {
         final data = jsonDecode(response.body) as Map<String, dynamic>;
         final address = data['address'] as Map<String, dynamic>?;
@@ -161,8 +160,13 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
           final parts = <String>[
             if (address['road'] != null) address['road'],
             if (address['suburb'] != null) address['suburb'],
-            if (address['city'] ?? address['town'] ?? address['municipality'] != null)
-              address['city'] ?? address['town'] ?? address['municipality'] ?? '',
+            if (address['city'] ??
+                address['town'] ??
+                address['municipality'] != null)
+              address['city'] ??
+                  address['town'] ??
+                  address['municipality'] ??
+                  '',
             if (address['state'] != null) address['state'],
           ].where((s) => s.isNotEmpty).toList();
           setState(() {
@@ -276,30 +280,30 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
   static const _bg = Color(0xFFF8F9FA);
 
   Widget _sectionTitle(String text) => Padding(
-        padding: const EdgeInsets.only(top: 28, bottom: 12),
-        child: Text(
-          text,
-          style: const TextStyle(
-            fontSize: 13,
-            fontWeight: FontWeight.w800,
-            letterSpacing: 1.2,
-            color: _green,
-          ),
-        ),
-      );
+    padding: const EdgeInsets.only(top: 28, bottom: 12),
+    child: Text(
+      text,
+      style: const TextStyle(
+        fontSize: 13,
+        fontWeight: FontWeight.w800,
+        letterSpacing: 1.2,
+        color: _green,
+      ),
+    ),
+  );
 
   Widget _fieldLabel(String text) => Padding(
-        padding: const EdgeInsets.only(bottom: 6),
-        child: Text(
-          text,
-          style: const TextStyle(
-            fontSize: 10,
-            fontWeight: FontWeight.bold,
-            color: Colors.black54,
-            letterSpacing: 1,
-          ),
-        ),
-      );
+    padding: const EdgeInsets.only(bottom: 6),
+    child: Text(
+      text,
+      style: const TextStyle(
+        fontSize: 10,
+        fontWeight: FontWeight.bold,
+        color: Colors.black54,
+        letterSpacing: 1,
+      ),
+    ),
+  );
 
   // ── Build ──────────────────────────────────────────────────────────
 
@@ -345,15 +349,19 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                           backgroundImage: _pickedImage != null
                               ? FileImage(_pickedImage!)
                               : (_profileImageUrl != null &&
-                                      _profileImageUrl!.isNotEmpty
-                                  ? NetworkImage(_profileImageUrl!)
-                                      as ImageProvider
-                                  : null),
-                          child: (_pickedImage == null &&
+                                        _profileImageUrl!.isNotEmpty
+                                    ? NetworkImage(_profileImageUrl!)
+                                          as ImageProvider
+                                    : null),
+                          child:
+                              (_pickedImage == null &&
                                   (_profileImageUrl == null ||
                                       _profileImageUrl!.isEmpty))
-                              ? const Icon(Icons.person,
-                                  size: 48, color: Colors.grey)
+                              ? const Icon(
+                                  Icons.person,
+                                  size: 48,
+                                  color: Colors.grey,
+                                )
                               : null,
                         ),
                         // Camera badge
@@ -407,8 +415,11 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
               controller: _usernameController,
               style: const TextStyle(fontSize: 14),
               decoration: InputDecoration(
-                prefixIcon:
-                    const Icon(Icons.person_outline, color: _green, size: 20),
+                prefixIcon: const Icon(
+                  Icons.person_outline,
+                  color: _green,
+                  size: 20,
+                ),
                 filled: true,
                 fillColor: Colors.grey[200],
                 contentPadding: const EdgeInsets.symmetric(vertical: 14),
@@ -433,10 +444,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                   const SizedBox(width: 12),
                   Text(
                     email,
-                    style: TextStyle(
-                      fontSize: 14,
-                      color: Colors.grey.shade600,
-                    ),
+                    style: TextStyle(fontSize: 14, color: Colors.grey.shade600),
                   ),
                 ],
               ),
@@ -489,9 +497,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                     // Fixed center pin
                     _isLoadingLocation
                         ? const Center(
-                            child: CircularProgressIndicator(
-                              color: _green,
-                            ),
+                            child: CircularProgressIndicator(color: _green),
                           )
                         : const Center(
                             child: Icon(
@@ -507,10 +513,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                       child: FloatingActionButton.small(
                         backgroundColor: Colors.white,
                         onPressed: _determinePosition,
-                        child: const Icon(
-                          Icons.my_location,
-                          color: _green,
-                        ),
+                        child: const Icon(Icons.my_location, color: _green),
                       ),
                     ),
                   ],
@@ -523,8 +526,11 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
               controller: _locationController,
               style: const TextStyle(fontSize: 13),
               decoration: InputDecoration(
-                prefixIcon: const Icon(Icons.location_on_outlined,
-                    color: _green, size: 20),
+                prefixIcon: const Icon(
+                  Icons.location_on_outlined,
+                  color: _green,
+                  size: 20,
+                ),
                 hintText: 'Address (auto-filled from map)',
                 hintStyle: const TextStyle(color: Colors.black38),
                 filled: true,
@@ -549,7 +555,9 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                   child: AnimatedContainer(
                     duration: const Duration(milliseconds: 180),
                     padding: const EdgeInsets.symmetric(
-                        horizontal: 16, vertical: 10),
+                      horizontal: 16,
+                      vertical: 10,
+                    ),
                     decoration: BoxDecoration(
                       color: isSelected ? _greenLight : Colors.white,
                       borderRadius: BorderRadius.circular(20),
@@ -577,7 +585,11 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                           const Icon(Icons.check, size: 14, color: _green),
                         ] else ...[
                           const SizedBox(width: 4),
-                          Icon(Icons.add, size: 14, color: Colors.grey.shade400),
+                          Icon(
+                            Icons.add,
+                            size: 14,
+                            color: Colors.grey.shade400,
+                          ),
                         ],
                       ],
                     ),

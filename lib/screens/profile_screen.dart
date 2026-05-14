@@ -95,7 +95,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       final changed = await Navigator.push<bool>(
                         context,
                         MaterialPageRoute(
-                          builder: (_) => EditProfileScreen(userInfo: _userInfo!),
+                          builder: (_) =>
+                              EditProfileScreen(userInfo: _userInfo!),
                         ),
                       );
                       if (changed == true) {
