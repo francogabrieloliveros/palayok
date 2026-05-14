@@ -8,7 +8,7 @@ class AuthProvider with ChangeNotifier {
 
   AuthProvider() {
     authService = FirebaseAuthAPI();
-    fetchAuthentication();
+    uStream = authService.getUser();
   }
 
   Stream<User?> get userStream => uStream;

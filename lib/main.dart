@@ -2,15 +2,16 @@ import 'package:cmsc23/providers/recipe_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:google_fonts/google_fonts.dart';
-
 import 'package:provider/provider.dart';
+import 'package:flutter_gemini/flutter_gemini.dart';
 
 import 'firebase_options.dart';
 import 'screens/login_screen.dart';
-import 'providers/auth_provider.dart';
+import 'screens/home_page_screen.dart';
+import 'providers/auth_provider.dart' as ap;
 import 'providers/item_provider.dart';
-import 'package:flutter_gemini/flutter_gemini.dart';
 
 Future<void> main() async {
   // Load env file
@@ -25,7 +26,7 @@ Future<void> main() async {
   runApp(
     MultiProvider(
       providers: [
-        ChangeNotifierProvider(create: (_) => AuthProvider()),
+        ChangeNotifierProvider(create: (_) => ap.AuthProvider()),
         ChangeNotifierProvider(create: (_) => ItemProvider()),
         ChangeNotifierProvider(create: (_) => RecipeProvider()),
       ],
@@ -69,7 +70,22 @@ class MyApp extends StatelessWidget {
           ),
         ),
       ),
-      home: const LoginScreen(),
+      home: StreamBuilder<User?>(
+        stream: context.watch<ap.AuthProvider>().userStream,
+        builder: (context, snapshot) {
+          if (snapshot.connectionState == ConnectionState.waiting) {
+            return const Scaffold(
+              body: Center(
+                child: CircularProgressIndicator(color: Color(0xFF14532D)),
+              ),
+            );
+          }
+          if (snapshot.hasData) {
+            return const HomePage();
+          }
+          return const LoginScreen();
+        },
+      ),
     );
   }
 }
