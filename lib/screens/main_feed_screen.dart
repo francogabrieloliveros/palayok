@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:geolocator/geolocator.dart';
 import 'package:cmsc23/screens/post_widget.dart';
+import 'package:cmsc23/providers/auth_provider.dart' as ap;
 import 'package:cmsc23/providers/item_provider.dart';
 import 'package:cmsc23/models/item_model.dart';
 
@@ -14,6 +16,11 @@ class MainFeed extends StatefulWidget {
 class _MainFeedState extends State<MainFeed> {
   String _selectedFilter = 'All types';
 
+  // User location & radius for proximity filtering
+  double? _userLat;
+  double? _userLng;
+  int _userRange = 10; // default 10 km
+
   final List<String> _filters = [
     'All types',
     'Plant-based',
@@ -26,6 +33,62 @@ class _MainFeedState extends State<MainFeed> {
     'Halal',
     'Kosher',
   ];
+
+  @override
+  void initState() {
+    super.initState();
+    _loadUserLocation();
+  }
+
+  Future<void> _loadUserLocation() async {
+    final authProvider = context.read<ap.AuthProvider>();
+    final info = await authProvider.fetchCurrentUserInfo();
+    if (info != null && mounted) {
+      setState(() {
+        _userLat = info['latitude']?.toDouble();
+        _userLng = info['longitude']?.toDouble();
+        _userRange = info['range']?.toInt() ?? 10;
+      });
+    }
+  }
+
+  /// Returns distance in km between user and an item, or null if location unknown.
+  double? _distanceToItem(ItemModel item) {
+    if (_userLat == null || _userLng == null) return null;
+    if (item.latitude == 0.0 && item.longitude == 0.0) return null;
+
+    final meters = Geolocator.distanceBetween(
+      _userLat!,
+      _userLng!,
+      item.latitude,
+      item.longitude,
+    );
+    return meters / 1000.0; // convert to km
+  }
+
+  /// Apply both tag and proximity filters to the item list.
+  List<ItemModel> _applyFilters(List<ItemModel> allItems) {
+    var items = allItems;
+
+    // Tag filter
+    if (_selectedFilter != 'All types') {
+      items = items
+          .where((item) => item.tags.contains(_selectedFilter))
+          .toList();
+    }
+
+    // Proximity filter — only if user has a stored location
+    if (_userLat != null && _userLng != null) {
+      items = items.where((item) {
+        final dist = _distanceToItem(item);
+        // Keep items with no location data (don't exclude them)
+        if (dist == null) return true;
+        return dist <= _userRange;
+      }).toList();
+    }
+
+    return items;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -50,17 +113,30 @@ class _MainFeedState extends State<MainFeed> {
                 return const Center(child: Text('No posts yet.'));
               }
 
-              final items = _selectedFilter == 'All types'
-                  ? snapshot.data!
-                  : snapshot.data!
-                        .where((item) => item.tags.contains(_selectedFilter))
-                        .toList();
+              final items = _applyFilters(snapshot.data!);
 
               if (items.isEmpty) {
                 return Center(
-                  child: Text(
-                    'No posts tagged "$_selectedFilter".',
-                    style: const TextStyle(color: Colors.grey),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 32),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(
+                          Icons.location_off_outlined,
+                          size: 48,
+                          color: Colors.grey.shade400,
+                        ),
+                        const SizedBox(height: 12),
+                        Text(
+                          _selectedFilter == 'All types'
+                              ? 'No posts within ${_userRange}km of your location.'
+                              : 'No "$_selectedFilter" posts within ${_userRange}km.',
+                          textAlign: TextAlign.center,
+                          style: const TextStyle(color: Colors.grey),
+                        ),
+                      ],
+                    ),
                   ),
                 );
               }
@@ -71,6 +147,7 @@ class _MainFeedState extends State<MainFeed> {
               );
             },
           ),
+          // Filter button
           Positioned(
             top: 8,
             left: 8,
@@ -86,51 +163,143 @@ class _MainFeedState extends State<MainFeed> {
                   ),
                 ],
               ),
-              onPressed: () {
-                showModalBottomSheet(
-                  context: context,
-                  isScrollControlled: true,
-                  shape: const RoundedRectangleBorder(
-                    borderRadius: BorderRadius.vertical(
-                      top: Radius.circular(16),
-                    ),
-                  ),
-                  builder: (_) => SafeArea(
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        const Padding(
-                          padding: EdgeInsets.fromLTRB(16, 16, 16, 8),
-                          child: Text(
-                            'Filter by tag',
-                            style: TextStyle(
-                              fontSize: 16,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                        ),
-                        ..._filters.map(
-                          (f) => ListTile(
-                            title: Text(f),
-                            trailing: _selectedFilter == f
-                                ? Icon(Icons.check, color: green)
-                                : null,
-                            onTap: () {
-                              setState(() => _selectedFilter = f);
-                              Navigator.pop(context);
-                            },
-                          ),
-                        ),
-                        const SizedBox(height: 8),
-                      ],
-                    ),
-                  ),
-                );
-              },
+              onPressed: () => _showFilterSheet(context, green),
             ),
           ),
+          // Radius badge — shows current discovery radius
+          if (_userLat != null)
+            Positioned(
+              top: 8,
+              right: 8,
+              child: GestureDetector(
+                onTap: () => _showRadiusDialog(context),
+                child: Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 10,
+                    vertical: 6,
+                  ),
+                  decoration: BoxDecoration(
+                    color: Colors.black54,
+                    borderRadius: BorderRadius.circular(16),
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const Icon(Icons.near_me, color: Colors.white, size: 14),
+                      const SizedBox(width: 4),
+                      Text(
+                        '${_userRange}km',
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 12,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
         ],
+      ),
+    );
+  }
+
+  void _showFilterSheet(BuildContext context, Color green) {
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
+      ),
+      builder: (_) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Padding(
+              padding: EdgeInsets.fromLTRB(16, 16, 16, 8),
+              child: Text(
+                'Filter by tag',
+                style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+              ),
+            ),
+            ..._filters.map(
+              (f) => ListTile(
+                title: Text(f),
+                trailing: _selectedFilter == f
+                    ? Icon(Icons.check, color: green)
+                    : null,
+                onTap: () {
+                  setState(() => _selectedFilter = f);
+                  Navigator.pop(context);
+                },
+              ),
+            ),
+            const SizedBox(height: 8),
+          ],
+        ),
+      ),
+    );
+  }
+
+  void _showRadiusDialog(BuildContext context) {
+    int tempRange = _userRange;
+    showDialog(
+      context: context,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setDialogState) => AlertDialog(
+          title: const Text('Discovery Radius'),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                '${tempRange}km',
+                style: const TextStyle(
+                  fontSize: 28,
+                  fontWeight: FontWeight.bold,
+                  color: Color(0xFF0C5C2E),
+                ),
+              ),
+              const SizedBox(height: 8),
+              Slider(
+                value: tempRange.toDouble(),
+                min: 1,
+                max: 100,
+                divisions: 99,
+                activeColor: const Color(0xFF0C5C2E),
+                label: '${tempRange}km',
+                onChanged: (v) {
+                  setDialogState(() => tempRange = v.round());
+                },
+              ),
+              Text(
+                'Show items within this distance',
+                style: TextStyle(fontSize: 12, color: Colors.grey.shade600),
+              ),
+            ],
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(ctx),
+              child: const Text('Cancel'),
+            ),
+            ElevatedButton(
+              onPressed: () async {
+                setState(() => _userRange = tempRange);
+                // Persist to Firestore
+                await context.read<ap.AuthProvider>().updateProfile({
+                  'range': tempRange,
+                });
+                if (ctx.mounted) Navigator.pop(ctx);
+              },
+              style: ElevatedButton.styleFrom(
+                backgroundColor: const Color(0xFF0C5C2E),
+              ),
+              child: const Text('Apply'),
+            ),
+          ],
+        ),
       ),
     );
   }
