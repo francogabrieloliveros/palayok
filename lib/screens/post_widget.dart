@@ -119,10 +119,49 @@ class _PostWidgetState extends State<PostWidget> {
               SizedBox(
                 width: double.infinity,
                 child: ElevatedButton(
-                  onPressed: () {
-                    ItemProvider().claimItem(
+                  onPressed: () async {
+                    final itemProv = context.read<ItemProvider>();
+                    final messenger = ScaffoldMessenger.of(context);
+
+                    final confirm = await showDialog<bool>(
+                      context: context,
+                      builder: (ctx) => AlertDialog(
+                        title: const Text('Request this item?'),
+                        content: Text(
+                          'Send a request for "${widget.item.productName}"? '
+                          'The owner will need to accept it.',
+                        ),
+                        actions: [
+                          TextButton(
+                            onPressed: () => Navigator.pop(ctx, false),
+                            child: const Text('Cancel'),
+                          ),
+                          ElevatedButton(
+                            onPressed: () => Navigator.pop(ctx, true),
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: const Color(0xFF0C5C2E),
+                            ),
+                            child: const Text('Request'),
+                          ),
+                        ],
+                      ),
+                    );
+
+                    if (confirm != true || !mounted) return;
+
+                    final error = await itemProv.claimItem(
                       widget.item.id,
                       FirebaseAuthAPI.auth.currentUser!.uid,
+                    );
+
+                    messenger.showSnackBar(
+                      SnackBar(
+                        content: Text(
+                          error != null
+                              ? 'Failed to send request: $error'
+                              : 'Request sent! Waiting for owner to accept.',
+                        ),
+                      ),
                     );
                   },
                   style: ElevatedButton.styleFrom(
@@ -133,7 +172,7 @@ class _PostWidgetState extends State<PostWidget> {
                     ),
                   ),
                   child: const Text(
-                    'Reserve',
+                    'Request',
                     style: TextStyle(fontWeight: FontWeight.bold),
                   ),
                 ),

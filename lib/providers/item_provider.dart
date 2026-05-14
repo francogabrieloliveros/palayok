@@ -9,11 +9,16 @@ class ItemProvider with ChangeNotifier {
 
   ItemProvider() {
     itemService = FirebaseItemAPI();
-    fetchItems();
+    _itemStream = itemService.getItems();
   }
 
   Stream<List<ItemModel>> get itemStream => _itemStream;
   Stream<List<ItemModel>>? get ownerStream => _ownerStream;
+  Stream<List<ItemModel>>? get claimedStream => _claimedStream;
+  Stream<List<ItemModel>>? get myReservedStream => _myReservedStream;
+
+  Stream<List<ItemModel>>? _claimedStream;
+  Stream<List<ItemModel>>? _myReservedStream;
 
   void fetchItems() {
     _itemStream = itemService.getItems();
@@ -22,6 +27,16 @@ class ItemProvider with ChangeNotifier {
 
   void fetchItemsByOwner(String ownerId) {
     _ownerStream = itemService.getItemsByOwner(ownerId);
+    notifyListeners();
+  }
+
+  void fetchClaimedItems(String uid) {
+    _claimedStream = itemService.getClaimedItems(uid);
+    notifyListeners();
+  }
+
+  void fetchMyReservedItems(String uid) {
+    _myReservedStream = itemService.getMyReservedItems(uid);
     notifyListeners();
   }
 
@@ -45,6 +60,18 @@ class ItemProvider with ChangeNotifier {
 
   Future<String?> deleteItem(String itemId) async {
     String? error = await itemService.deleteItem(itemId);
+    notifyListeners();
+    return error;
+  }
+
+  Future<String?> acceptClaim(String itemId) async {
+    String? error = await itemService.acceptClaim(itemId);
+    notifyListeners();
+    return error;
+  }
+
+  Future<String?> rejectClaim(String itemId) async {
+    String? error = await itemService.rejectClaim(itemId);
     notifyListeners();
     return error;
   }

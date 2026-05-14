@@ -25,7 +25,10 @@ class FirebaseItemAPI {
           (snapshot) => snapshot.docs
               .map((doc) => ItemModel.fromMap(doc.data(), doc.id))
               .where(
-                (item) => (item.ownerId != uid && item.status != 'reserved'),
+                (item) =>
+                    item.ownerId != uid &&
+                    item.status != 'reserved' &&
+                    item.status != 'pending',
               )
               .toList(),
         );
@@ -44,6 +47,34 @@ class FirebaseItemAPI {
         );
   }
 
+  /// Items that the current user has claimed (pending or reserved).
+  Stream<List<ItemModel>> getClaimedItems(String uid) {
+    return db
+        .collection('items')
+        .where('claimerId', isEqualTo: uid)
+        .where('status', whereIn: ['pending', 'reserved'])
+        .snapshots()
+        .map(
+          (snapshot) => snapshot.docs
+              .map((doc) => ItemModel.fromMap(doc.data(), doc.id))
+              .toList(),
+        );
+  }
+
+  /// Items the current user owns that have been requested or reserved.
+  Stream<List<ItemModel>> getMyReservedItems(String uid) {
+    return db
+        .collection('items')
+        .where('ownerId', isEqualTo: uid)
+        .where('status', whereIn: ['pending', 'reserved'])
+        .snapshots()
+        .map(
+          (snapshot) => snapshot.docs
+              .map((doc) => ItemModel.fromMap(doc.data(), doc.id))
+              .toList(),
+        );
+  }
+
   Future<String?> updateItem(String itemId, Map<String, dynamic> fields) async {
     try {
       await db.collection('items').doc(itemId).update(fields);
@@ -53,11 +84,35 @@ class FirebaseItemAPI {
     }
   }
 
+  /// Receiver requests an item — sets status to 'pending'.
   Future<String?> claimItem(String itemId, String claimerId) async {
     try {
       await db.collection('items').doc(itemId).update({
         'claimerId': claimerId,
-        'status': 'reserved',
+        'status': 'pending',
+      });
+      return null;
+    } catch (e) {
+      return e.toString();
+    }
+  }
+
+  /// Owner accepts the request — sets status to 'reserved'.
+  Future<String?> acceptClaim(String itemId) async {
+    try {
+      await db.collection('items').doc(itemId).update({'status': 'reserved'});
+      return null;
+    } catch (e) {
+      return e.toString();
+    }
+  }
+
+  /// Owner rejects the request — clears claimer and sets back to 'available'.
+  Future<String?> rejectClaim(String itemId) async {
+    try {
+      await db.collection('items').doc(itemId).update({
+        'claimerId': null,
+        'status': 'available',
       });
       return null;
     } catch (e) {

@@ -3,7 +3,7 @@ import 'package:cmsc23/screens/leaderboards_screen.dart';
 import 'package:cmsc23/screens/main_feed_screen.dart';
 import 'package:cmsc23/screens/messages_screen.dart';
 import 'package:cmsc23/screens/profile_screen.dart';
-import 'package:cmsc23/screens/qrcode_screen.dart';
+import 'package:cmsc23/screens/reservations_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:cmsc23/screens/default_app_bar.dart';
 
@@ -18,7 +18,7 @@ class _HomePageState extends State<HomePage> {
   List<Widget> pages = [
     MainFeed(),
     LeaderboardsScreen(),
-    QRcodeScreen(),
+    ReservationsScreen(),
     MessagesScreen(),
     ProfileScreen(),
   ];
