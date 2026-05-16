@@ -5,6 +5,7 @@ import 'package:cmsc23/providers/auth_provider.dart';
 import 'package:cmsc23/models/item_model.dart';
 import 'package:cmsc23/services/firebase_auth_api.dart';
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:cmsc23/screens/qrcode_screen.dart';
 
 class ReservationsScreen extends StatefulWidget {
   const ReservationsScreen({super.key});
@@ -286,14 +287,25 @@ class _ReservationsScreenState extends State<ReservationsScreen>
                     ],
                   )
                 else
-                  // Owner sees cancel for already-reserved items
-                  IconButton(
-                    onPressed: () => _rejectRequest(item),
-                    icon: Icon(
-                      Icons.cancel_outlined,
-                      color: Colors.red.shade400,
-                    ),
-                    tooltip: 'Cancel reservation',
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      IconButton(
+                        onPressed: () => Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => QRcodeScreen(item: item),
+                          ),
+                        ),
+                        icon: const Icon(Icons.qr_code, color: _green),
+                        tooltip: 'Show QR code',
+                      ),
+                      IconButton(
+                        onPressed: () => _rejectRequest(item),
+                        icon: Icon(Icons.cancel_outlined, color: Colors.red.shade400),
+                        tooltip: 'Cancel reservation',
+                      ),
+                    ],
                   ),
               ],
             ),
@@ -342,14 +354,15 @@ class _ReservationsScreenState extends State<ReservationsScreen>
 
     final error = await itemProv.acceptClaim(item.id);
 
+    if (error != null) {
+      messenger.showSnackBar(
+        SnackBar(content: Text('Failed to accept: $error')),
+      );
+      return;
+    }
+
     messenger.showSnackBar(
-      SnackBar(
-        content: Text(
-          error != null
-              ? 'Failed to accept: $error'
-              : 'Request accepted! Item is now reserved.',
-        ),
-      ),
+      const SnackBar(content: Text('Request accepted! Item is now reserved.')),
     );
   }
 
