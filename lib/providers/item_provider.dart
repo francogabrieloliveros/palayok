@@ -75,4 +75,10 @@ class ItemProvider with ChangeNotifier {
     notifyListeners();
     return error;
   }
+
+  Future<String?> completeTransaction(String itemId) async {
+    String? error = await itemService.completeTransaction(itemId);
+    notifyListeners();
+    return error;
+  }
 }

@@ -6,6 +6,7 @@ import 'package:cmsc23/models/item_model.dart';
 import 'package:cmsc23/services/firebase_auth_api.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:cmsc23/screens/qrcode_screen.dart';
+import 'package:cmsc23/screens/qrscanner_screen.dart';
 
 class ReservationsScreen extends StatefulWidget {
   const ReservationsScreen({super.key});
@@ -257,15 +258,32 @@ class _ReservationsScreenState extends State<ReservationsScreen>
                 ),
                 // Actions
                 if (isClaimer)
-                  // Claimer can withdraw their request
-                  IconButton(
-                    onPressed: () => _withdrawRequest(item),
-                    icon: Icon(
-                      Icons.cancel_outlined,
-                      color: Colors.red.shade400,
-                    ),
-                    tooltip: isPending ? 'Withdraw request' : 'Cancel',
-                  )
+                  isPending
+                    ? IconButton(
+                        onPressed: () => _withdrawRequest(item),
+                        icon: Icon(Icons.cancel_outlined, color: Colors.red.shade400),
+                        tooltip: 'Withdraw request',
+                      )
+                    : Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          IconButton(
+                            onPressed: () => Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (_) => const QRScannerScreen(),
+                              ),
+                            ),
+                            icon: const Icon(Icons.qr_code_scanner, color: _green),
+                            tooltip: 'Scan QR',
+                          ),
+                          IconButton(
+                            onPressed: () => _withdrawRequest(item),
+                            icon: Icon(Icons.cancel_outlined, color: Colors.red.shade400),
+                            tooltip: 'Cancel reservation',
+                          ),
+                        ],
+                      )
                 else if (isPending)
                   // Owner sees Accept + Reject for pending requests
                   Row(

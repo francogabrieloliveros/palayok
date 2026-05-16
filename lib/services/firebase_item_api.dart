@@ -147,4 +147,16 @@ class FirebaseItemAPI {
       return e.toString();
     }
   }
+
+  // Receiver scans item and completes transaction - set status to 'completed'.
+  Future<String?> completeTransaction(String itemId) async {
+    try {
+      await db.collection('items').doc(itemId).update({
+        'status': 'completed',
+      });
+      return null;
+    } catch (e) {
+      return e.toString();
+    }
+  }
 }

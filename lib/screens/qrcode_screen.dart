@@ -51,7 +51,7 @@ class _QRcodeScreenState extends State<QRcodeScreen> {
             mainAxisSize: MainAxisSize.min,
             children: [
               const Text(
-                'Show this QR to the buyer at pickup',
+                'Show this QR at pickup to complete transaction',
                 textAlign: TextAlign.center,
                 style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
               ),
