@@ -15,7 +15,6 @@ class MessagesScreen extends StatefulWidget {
 }
 
 class _MessagesScreenState extends State<MessagesScreen> {
-  static const _green = Color(0xFF0C5C2E);
 
   // Cache of uid → username
   final Map<String, String> _usernameCache = {};
@@ -41,6 +40,7 @@ class _MessagesScreenState extends State<MessagesScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final green = Theme.of(context).colorScheme.secondary;
     final uid = FirebaseAuth.instance.currentUser?.uid;
     if (uid == null) {
       return const Center(child: Text('Please log in'));
@@ -53,14 +53,14 @@ class _MessagesScreenState extends State<MessagesScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           // ── Header ──
-          const Padding(
+          Padding(
             padding: EdgeInsets.fromLTRB(20, 20, 20, 4),
             child: Text(
               'Messages',
               style: TextStyle(
                 fontSize: 26,
                 fontWeight: FontWeight.bold,
-                color: Colors.black87,
+                color: Theme.of(context).colorScheme.onSurface,
               ),
             ),
           ),
@@ -78,8 +78,8 @@ class _MessagesScreenState extends State<MessagesScreen> {
               stream: messagingProvider.getChats(uid),
               builder: (context, snapshot) {
                 if (snapshot.connectionState == ConnectionState.waiting) {
-                  return const Center(
-                    child: CircularProgressIndicator(color: _green),
+                  return Center(
+                    child: CircularProgressIndicator(color: green),
                   );
                 }
                 if (snapshot.hasError) {
@@ -204,6 +204,7 @@ class _ChatTile extends StatelessWidget {
   final String chatId;
   final String myUid;
   final VoidCallback onTap;
+  
 
   const _ChatTile({
     required this.username,
@@ -217,6 +218,7 @@ class _ChatTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final green = Theme.of(context).colorScheme.primary;
     final messagingProvider = context.read<MessagingProvider>();
 
     return InkWell(
@@ -255,8 +257,8 @@ class _ChatTile extends StatelessWidget {
                       child: Container(
                         width: 14,
                         height: 14,
-                        decoration: const BoxDecoration(
-                          color: Color(0xFF22C55E),
+                        decoration: BoxDecoration(
+                          color: green,
                           shape: BoxShape.circle,
                         ),
                       ),
@@ -282,7 +284,7 @@ class _ChatTile extends StatelessWidget {
                           fontWeight: hasUnread
                               ? FontWeight.w800
                               : FontWeight.w600,
-                          color: Colors.black87,
+                          color: Theme.of(context).colorScheme.onSurface,
                         ),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
@@ -296,7 +298,7 @@ class _ChatTile extends StatelessWidget {
                               ? FontWeight.w600
                               : FontWeight.normal,
                           color: hasUnread
-                              ? Colors.black87
+                              ? Theme.of(context).colorScheme.onSurface
                               : Colors.grey.shade600,
                         ),
                         maxLines: 1,
@@ -321,7 +323,7 @@ class _ChatTile extends StatelessWidget {
                       style: TextStyle(
                         fontSize: 12,
                         color: count > 0
-                            ? const Color(0xFF22C55E)
+                            ? green
                             : Colors.grey.shade400,
                         fontWeight: count > 0
                             ? FontWeight.w600
@@ -336,7 +338,7 @@ class _ChatTile extends StatelessWidget {
                           vertical: 3,
                         ),
                         decoration: BoxDecoration(
-                          color: const Color(0xFF22C55E),
+                          color: green,
                           borderRadius: BorderRadius.circular(12),
                         ),
                         child: Text(
