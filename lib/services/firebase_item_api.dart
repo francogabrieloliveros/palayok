@@ -87,9 +87,16 @@ class FirebaseItemAPI {
   /// Receiver requests an item — sets status to 'pending'.
   Future<String?> claimItem(String itemId, String claimerId) async {
     try {
-      await db.collection('items').doc(itemId).update({
-        'claimerId': claimerId,
-        'status': 'pending',
+      await db.runTransaction((txn) async {
+        final ref = db.collection('items').doc(itemId);
+        final snap = await txn.get(ref);
+        final currentStatus = snap.data()?['status'] ?? 'available';
+
+        if (currentStatus != 'available') {
+          throw Exception('Item is no longer available.');
+        }
+
+        txn.update(ref, {'claimerId': claimerId, 'status': 'pending'});
       });
       return null;
     } catch (e) {
