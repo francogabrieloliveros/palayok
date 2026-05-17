@@ -43,8 +43,9 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Elbites',
+      title: 'Palayok',
       debugShowCheckedModeBanner: false,
+      themeMode: ThemeMode.system,
       theme: ThemeData(
         fontFamily: GoogleFonts.inter().fontFamily,
         scaffoldBackgroundColor: const Color(0xFFF8FAFC), // Neutral background
@@ -66,6 +67,33 @@ class MyApp extends StatelessWidget {
         inputDecorationTheme: InputDecorationTheme(
           filled: true,
           fillColor: const Color(0xFFE2E8F0),
+          border: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(8),
+            borderSide: BorderSide.none,
+          ),
+        ),
+      ),
+      darkTheme: ThemeData( // add this block
+        fontFamily: GoogleFonts.inter().fontFamily,
+        scaffoldBackgroundColor: const Color(0xFF0F1A0F),
+        colorScheme: const ColorScheme.dark(
+          primary: Color(0xFF22C55E),
+          secondary: Color(0xFF4ADE80),
+          tertiary: Color(0xFF86EFAC),
+          surface: Color(0xFF1A2E1A),
+        ),
+        elevatedButtonTheme: ElevatedButtonThemeData(
+          style: ElevatedButton.styleFrom(
+            backgroundColor: const Color(0xFF4ADE80),
+            foregroundColor: Colors.black,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(8),
+            ),
+          ),
+        ),
+        inputDecorationTheme: InputDecorationTheme(
+          filled: true,
+          fillColor: const Color(0xFF1E2D1E),
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(8),
             borderSide: BorderSide.none,
