@@ -104,10 +104,10 @@ class _SignUpScreenState extends State<SignUpScreen> {
       children: [
         Text(
           label,
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: 10,
             fontWeight: FontWeight.bold,
-            color: Colors.black87,
+            color: Theme.of(context).colorScheme.onSurface,
             letterSpacing: 1,
           ),
         ),
@@ -119,14 +119,14 @@ class _SignUpScreenState extends State<SignUpScreen> {
           decoration: InputDecoration(
             prefixIcon: Icon(
               prefixIcon,
-              color: const Color(0xFF0C5C2E),
+              color: Theme.of(context).colorScheme.secondary,
               size: 20,
             ),
             suffixIcon: suffixIcon,
             hintText: hintText,
-            hintStyle: const TextStyle(color: Colors.black38),
+            hintStyle: TextStyle(color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.4)),
             filled: true,
-            fillColor: Colors.grey[200],
+            fillColor: Theme.of(context).colorScheme.surfaceContainerHighest,
             contentPadding: const EdgeInsets.symmetric(vertical: 14),
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(8),
@@ -142,7 +142,6 @@ class _SignUpScreenState extends State<SignUpScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8F9FA),
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 32.0),
@@ -150,14 +149,14 @@ class _SignUpScreenState extends State<SignUpScreen> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               const SizedBox(height: 16),
-              const Text(
+              Text(
                 'PALAYOK',
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: 28,
                   fontWeight: FontWeight.w900,
                   letterSpacing: -1,
-                  color: Color(0xFF0C5C2E),
+                  color: Theme.of(context).colorScheme.secondary,
                 ),
               ),
               const SizedBox(height: 32),
@@ -186,11 +185,11 @@ class _SignUpScreenState extends State<SignUpScreen> {
                       ],
                     ),
                     child: _profileImage == null
-                        ? const Center(
+                        ? Center(
                             child: Icon(
                               Icons.add_a_photo_outlined,
                               size: 40,
-                              color: Color(0xFF0C5C2E),
+                              color: Theme.of(context).colorScheme.secondary,
                             ),
                           )
                         : const Align(
@@ -253,7 +252,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
               ElevatedButton(
                 onPressed: _continue,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF0C5C2E),
+                  backgroundColor: Theme.of(context).colorScheme.secondary,
                   foregroundColor: Colors.white,
                   padding: const EdgeInsets.symmetric(vertical: 16),
                   shape: RoundedRectangleBorder(
