@@ -1,10 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import '../services/firebase_auth_api.dart';
+import '../models/user_model.dart';
 
 class AuthProvider with ChangeNotifier {
   late FirebaseAuthAPI authService;
   late Stream<User?> uStream;
+
+  Stream<List<UserModel>>? _leaderboardStream;
+  Stream<List<UserModel>>? get leaderboardStream => _leaderboardStream;
+
+  void fetchLeaderboard() {
+    _leaderboardStream = authService.getLeaderboard();
+    notifyListeners();
+  }
 
   AuthProvider() {
     authService = FirebaseAuthAPI();

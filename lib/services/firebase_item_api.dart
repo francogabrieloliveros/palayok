@@ -87,9 +87,16 @@ class FirebaseItemAPI {
   /// Receiver requests an item — sets status to 'pending'.
   Future<String?> claimItem(String itemId, String claimerId) async {
     try {
-      await db.collection('items').doc(itemId).update({
-        'claimerId': claimerId,
-        'status': 'pending',
+      await db.runTransaction((txn) async {
+        final ref = db.collection('items').doc(itemId);
+        final snap = await txn.get(ref);
+        final currentStatus = snap.data()?['status'] ?? 'available';
+
+        if (currentStatus != 'available') {
+          throw Exception('Item is no longer available.');
+        }
+
+        txn.update(ref, {'claimerId': claimerId, 'status': 'pending'});
       });
       return null;
     } catch (e) {
@@ -100,7 +107,18 @@ class FirebaseItemAPI {
   /// Owner accepts the request — sets status to 'reserved'.
   Future<String?> acceptClaim(String itemId) async {
     try {
-      await db.collection('items').doc(itemId).update({'status': 'reserved'});
+      await db.runTransaction((txn) async {
+        final itemRef = db.collection('items').doc(itemId);
+        final itemSnap = await txn.get(itemRef);
+        final ownerId = itemSnap.data()?['ownerId'];
+
+        txn.update(itemRef, {'status': 'reserved'});
+
+        if (ownerId != null) {
+          final userRef = db.collection('users').doc(ownerId);
+          txn.update(userRef, {'sharedAmount': FieldValue.increment(1)});
+        }
+      });
       return null;
     } catch (e) {
       return e.toString();
