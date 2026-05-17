@@ -106,15 +106,14 @@ class FirebaseAuthAPI {
   }
 
   Stream<List<UserModel>> getLeaderboard() {
-  return db
-      .collection('users')
-      .orderBy('sharedAmount', descending: true)
-      .snapshots()
-      .map(
-        (snapshot) => snapshot.docs
-            .map((doc) => UserModel.fromMap(doc.data(), doc.id))
-            .toList(),
-      );
+    return db
+        .collection('users')
+        .orderBy('sharedAmount', descending: true)
+        .snapshots()
+        .map(
+          (snapshot) => snapshot.docs
+              .map((doc) => UserModel.fromMap(doc.data(), doc.id))
+              .toList(),
+        );
   }
-
 }

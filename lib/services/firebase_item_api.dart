@@ -116,9 +116,7 @@ class FirebaseItemAPI {
 
         if (ownerId != null) {
           final userRef = db.collection('users').doc(ownerId);
-          txn.update(userRef, {
-            'sharedAmount': FieldValue.increment(1),
-          });
+          txn.update(userRef, {'sharedAmount': FieldValue.increment(1)});
         }
       });
       return null;

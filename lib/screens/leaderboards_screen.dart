@@ -27,11 +27,19 @@ class _LeaderboardsScreenState extends State<LeaderboardsScreen> {
     if (sharedAmount >= 50) {
       return {'label': 'Fruitful', 'emoji': '🍎', 'color': Colors.red.shade400};
     } else if (sharedAmount >= 25) {
-      return {'label': 'Blooming', 'emoji': '🌻', 'color': Colors.amber.shade600};
+      return {
+        'label': 'Blooming',
+        'emoji': '🌻',
+        'color': Colors.amber.shade600,
+      };
     } else if (sharedAmount >= 10) {
       return {'label': 'Sprout', 'emoji': '🌿', 'color': Colors.green.shade600};
     } else if (sharedAmount >= 1) {
-      return {'label': 'Seedling', 'emoji': '🌱', 'color': Colors.green.shade400};
+      return {
+        'label': 'Seedling',
+        'emoji': '🌱',
+        'color': Colors.green.shade400,
+      };
     }
     return {'label': 'No badge yet', 'emoji': '—', 'color': Colors.grey};
   }
@@ -129,8 +137,11 @@ class _LeaderboardsScreenState extends State<LeaderboardsScreen> {
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Icon(Icons.emoji_events_outlined,
-                        size: 56, color: Colors.grey.shade300),
+                    Icon(
+                      Icons.emoji_events_outlined,
+                      size: 56,
+                      color: Colors.grey.shade300,
+                    ),
                     const SizedBox(height: 16),
                     Text(
                       'No contributors yet',
@@ -143,7 +154,10 @@ class _LeaderboardsScreenState extends State<LeaderboardsScreen> {
                     const SizedBox(height: 4),
                     Text(
                       'Be the first to share food!',
-                      style: TextStyle(fontSize: 13, color: Colors.grey.shade500),
+                      style: TextStyle(
+                        fontSize: 13,
+                        color: Colors.grey.shade500,
+                      ),
                     ),
                   ],
                 ),
@@ -156,7 +170,7 @@ class _LeaderboardsScreenState extends State<LeaderboardsScreen> {
                 borderRadius: BorderRadius.circular(16),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withOpacity(0.05),
+                    color: Colors.black.withValues(alpha: 0.05),
                     blurRadius: 8,
                     offset: const Offset(0, 2),
                   ),
@@ -167,7 +181,9 @@ class _LeaderboardsScreenState extends State<LeaderboardsScreen> {
                   // Header row
                   Padding(
                     padding: const EdgeInsets.symmetric(
-                        horizontal: 20, vertical: 14),
+                      horizontal: 20,
+                      vertical: 14,
+                    ),
                     child: Row(
                       children: [
                         SizedBox(
@@ -211,7 +227,7 @@ class _LeaderboardsScreenState extends State<LeaderboardsScreen> {
                     child: ListView.separated(
                       padding: EdgeInsets.zero,
                       itemCount: users.length,
-                      separatorBuilder: (_, __) =>
+                      separatorBuilder: (_, _) =>
                           const Divider(height: 1, indent: 20, endIndent: 20),
                       itemBuilder: (ctx, i) => _buildRow(users[i], i),
                     ),
