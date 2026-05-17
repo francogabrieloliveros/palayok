@@ -12,6 +12,7 @@ import 'screens/login_screen.dart';
 import 'screens/home_page_screen.dart';
 import 'providers/auth_provider.dart' as ap;
 import 'providers/item_provider.dart';
+import 'providers/messaging_provider.dart';
 
 Future<void> main() async {
   // Load env file
@@ -29,6 +30,7 @@ Future<void> main() async {
         ChangeNotifierProvider(create: (_) => ap.AuthProvider()),
         ChangeNotifierProvider(create: (_) => ItemProvider()),
         ChangeNotifierProvider(create: (_) => RecipeProvider()),
+        ChangeNotifierProvider(create: (_) => MessagingProvider()),
       ],
       child: const MyApp(),
     ),

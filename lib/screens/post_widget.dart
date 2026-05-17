@@ -2,9 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:cmsc23/models/item_model.dart';
 import 'package:cmsc23/providers/auth_provider.dart';
 import 'package:cmsc23/providers/item_provider.dart';
+import 'package:cmsc23/providers/messaging_provider.dart';
 import 'package:provider/provider.dart';
 import 'package:cmsc23/services/firebase_auth_api.dart';
 import 'package:cmsc23/screens/suggested_recipe.dart';
+import 'package:cmsc23/screens/chat_screen.dart';
 
 class PostWidget extends StatefulWidget {
   final ItemModel item;
@@ -116,67 +118,116 @@ class _PostWidgetState extends State<PostWidget> {
                 ],
               ),
               const SizedBox(height: 16),
-              SizedBox(
-                width: double.infinity,
-                child: ElevatedButton(
-                  onPressed: () async {
-                    final itemProv = context.read<ItemProvider>();
-                    final messenger = ScaffoldMessenger.of(context);
-
-                    final confirm = await showDialog<bool>(
-                      context: context,
-                      builder: (ctx) => AlertDialog(
-                        title: const Text('Request this item?'),
-                        content: Text(
-                          'Send a request for "${widget.item.productName}"? '
-                          'The owner will need to accept it.',
-                        ),
-                        actions: [
-                          TextButton(
-                            onPressed: () => Navigator.pop(ctx, false),
-                            child: const Text('Cancel'),
-                          ),
-                          ElevatedButton(
-                            onPressed: () => Navigator.pop(ctx, true),
-                            style: ElevatedButton.styleFrom(
-                              backgroundColor: const Color(0xFF0C5C2E),
+              if (FirebaseAuthAPI.auth.currentUser?.uid != widget.item.ownerId)
+                Row(
+                  children: [
+                    // ── Message button ──
+                    Expanded(
+                      child: OutlinedButton.icon(
+                        onPressed: () async {
+                          final myUid = FirebaseAuthAPI.auth.currentUser?.uid;
+                          if (myUid == null) return;
+                          final msgProv = context.read<MessagingProvider>();
+                          final navigator = Navigator.of(context);
+                          final chatId = await msgProv.getOrCreateChat(
+                            myUid,
+                            widget.item.ownerId,
+                          );
+                          if (!mounted) return;
+                          navigator.push(
+                            MaterialPageRoute(
+                              builder: (_) => ChatScreen(
+                                chatId: chatId,
+                                otherUid: widget.item.ownerId,
+                              ),
                             ),
-                            child: const Text('Request'),
+                          );
+                        },
+                        icon: const Icon(Icons.chat_bubble_outline, size: 18),
+                        label: const Text(
+                          'Message',
+                          style: TextStyle(fontWeight: FontWeight.bold),
+                        ),
+                        style: OutlinedButton.styleFrom(
+                          foregroundColor: Theme.of(
+                            context,
+                          ).colorScheme.secondary,
+                          padding: const EdgeInsets.symmetric(vertical: 14),
+                          side: BorderSide(
+                            color: Theme.of(context).colorScheme.secondary,
                           ),
-                        ],
-                      ),
-                    );
-
-                    if (confirm != true || !mounted) return;
-
-                    final error = await itemProv.claimItem(
-                      widget.item.id,
-                      FirebaseAuthAPI.auth.currentUser!.uid,
-                    );
-
-                    messenger.showSnackBar(
-                      SnackBar(
-                        content: Text(
-                          error != null
-                              ? 'Failed to send request: $error'
-                              : 'Request sent! Waiting for owner to accept.',
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(8),
+                          ),
                         ),
                       ),
-                    );
-                  },
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: Theme.of(context).colorScheme.secondary,
-                    padding: const EdgeInsets.symmetric(vertical: 14),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(8),
                     ),
-                  ),
-                  child: const Text(
-                    'Request',
-                    style: TextStyle(fontWeight: FontWeight.bold),
-                  ),
+                    const SizedBox(width: 10),
+                    // ── Request button ──
+                    Expanded(
+                      child: ElevatedButton(
+                        onPressed: () async {
+                          final itemProv = context.read<ItemProvider>();
+                          final messenger = ScaffoldMessenger.of(context);
+
+                          final confirm = await showDialog<bool>(
+                            context: context,
+                            builder: (ctx) => AlertDialog(
+                              title: const Text('Request this item?'),
+                              content: Text(
+                                'Send a request for "${widget.item.productName}"? '
+                                'The owner will need to accept it.',
+                              ),
+                              actions: [
+                                TextButton(
+                                  onPressed: () => Navigator.pop(ctx, false),
+                                  child: const Text('Cancel'),
+                                ),
+                                ElevatedButton(
+                                  onPressed: () => Navigator.pop(ctx, true),
+                                  style: ElevatedButton.styleFrom(
+                                    backgroundColor: const Color(0xFF0C5C2E),
+                                  ),
+                                  child: const Text('Request'),
+                                ),
+                              ],
+                            ),
+                          );
+
+                          if (confirm != true || !mounted) return;
+
+                          final error = await itemProv.claimItem(
+                            widget.item.id,
+                            FirebaseAuthAPI.auth.currentUser!.uid,
+                          );
+
+                          messenger.showSnackBar(
+                            SnackBar(
+                              content: Text(
+                                error != null
+                                    ? 'Failed to send request: $error'
+                                    : 'Request sent! Waiting for owner to accept.',
+                              ),
+                            ),
+                          );
+                        },
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: Theme.of(
+                            context,
+                          ).colorScheme.secondary,
+                          padding: const EdgeInsets.symmetric(vertical: 14),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(8),
+                          ),
+                        ),
+                        child: const Text(
+                          'Request',
+                          style: TextStyle(fontWeight: FontWeight.bold),
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
-              ),
               const SizedBox(height: 12),
               SuggestedRecipe(productName: widget.item.productName),
               const SizedBox(height: 12),

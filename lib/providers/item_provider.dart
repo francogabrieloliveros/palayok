@@ -27,7 +27,7 @@ class ItemProvider with ChangeNotifier {
 
   void fetchItemsByOwner(String ownerId) {
     _ownerStream = itemService.getItemsByOwner(ownerId);
-    notifyListeners();
+    WidgetsBinding.instance.addPostFrameCallback((_) => notifyListeners());
   }
 
   void fetchClaimedItems(String uid) {
