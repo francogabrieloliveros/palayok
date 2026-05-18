@@ -130,7 +130,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       await authProvider.signOut();
                     },
                     style: OutlinedButton.styleFrom(
-                      foregroundColor: Colors.black87,
+                      foregroundColor: Theme.of(context).colorScheme.onSurface,
                       padding: const EdgeInsets.symmetric(vertical: 12),
                       side: BorderSide(color: Colors.grey.shade400),
                       shape: RoundedRectangleBorder(
@@ -182,12 +182,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
             ),
             const Divider(height: 24),
 
-            const Text(
+            Text(
               'Shared Foods',
               style: TextStyle(
                 fontSize: 22,
                 fontWeight: FontWeight.bold,
-                color: Colors.black,
+                color: Theme.of(context).colorScheme.onSurface,
               ),
             ),
             const SizedBox(height: 16),
