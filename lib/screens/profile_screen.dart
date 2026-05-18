@@ -175,7 +175,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       val ? ThemeMode.dark : ThemeMode.light,
                     ),
                     activeThumbColor: green,
-                    activeTrackColor: Theme.of(context).colorScheme.primary.withValues(alpha: 0.15),
+                    activeTrackColor: Theme.of(
+                      context,
+                    ).colorScheme.primary.withValues(alpha: 0.15),
                   ),
                 ],
               ),

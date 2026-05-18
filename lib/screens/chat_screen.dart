@@ -155,9 +155,7 @@ class _ChatScreenState extends State<ChatScreen> {
               stream: messagingProvider.getMessages(widget.chatId),
               builder: (context, snapshot) {
                 if (snapshot.connectionState == ConnectionState.waiting) {
-                  return Center(
-                    child: CircularProgressIndicator(color: green),
-                  );
+                  return Center(child: CircularProgressIndicator(color: green));
                 }
 
                 final messages = snapshot.data ?? [];
@@ -264,7 +262,10 @@ class _ChatScreenState extends State<ChatScreen> {
                       hintText: 'Type a message…',
                       hintStyle: TextStyle(color: Colors.grey.shade400),
                       filled: true,
-                      fillColor: Theme.of(context).colorScheme.surfaceContainerHighest,                      contentPadding: const EdgeInsets.symmetric(
+                      fillColor: Theme.of(
+                        context,
+                      ).colorScheme.surfaceContainerHighest,
+                      contentPadding: const EdgeInsets.symmetric(
                         horizontal: 16,
                         vertical: 10,
                       ),
@@ -372,7 +373,9 @@ class _MessageBubble extends StatelessWidget {
               text,
               style: TextStyle(
                 fontSize: 15,
-                color: isMine ? Colors.white : Theme.of(context).colorScheme.onSurface,
+                color: isMine
+                    ? Colors.white
+                    : Theme.of(context).colorScheme.onSurface,
                 height: 1.35,
               ),
             ),

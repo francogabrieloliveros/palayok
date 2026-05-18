@@ -95,20 +95,21 @@ class _LocationScreenState extends State<LocationScreen> {
 
   Widget _buildRangeButton(int range, String label, BuildContext context) {
     final green = Theme.of(context).colorScheme.secondary;
-    final greenLight = Theme.of(context).colorScheme.primary.withValues(alpha: 0.15);
+    final greenLight = Theme.of(
+      context,
+    ).colorScheme.primary.withValues(alpha: 0.15);
     bool isSelected = _selectedRange == range;
     return GestureDetector(
       onTap: () => setState(() => _selectedRange = range),
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
         decoration: BoxDecoration(
-          color: isSelected ? greenLight : Theme.of(context).colorScheme.surface,
+          color: isSelected
+              ? greenLight
+              : Theme.of(context).colorScheme.surface,
           borderRadius: BorderRadius.circular(20),
           border: isSelected
-              ? Border.all(
-                  color: green.withValues(alpha: 0.5),
-                  width: 1,
-                )
+              ? Border.all(color: green.withValues(alpha: 0.5), width: 1)
               : null,
         ),
         child: Text(
@@ -129,7 +130,9 @@ class _LocationScreenState extends State<LocationScreen> {
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
-        iconTheme: IconThemeData(color: Theme.of(context).colorScheme.onSurface),
+        iconTheme: IconThemeData(
+          color: Theme.of(context).colorScheme.onSurface,
+        ),
       ),
       body: SafeArea(
         child: Padding(
@@ -163,7 +166,9 @@ class _LocationScreenState extends State<LocationScreen> {
               Expanded(
                 child: Container(
                   decoration: BoxDecoration(
-                    color: Theme.of(context).colorScheme.surfaceContainerHighest,
+                    color: Theme.of(
+                      context,
+                    ).colorScheme.surfaceContainerHighest,
                     borderRadius: BorderRadius.circular(20),
                     boxShadow: [
                       BoxShadow(
@@ -199,9 +204,7 @@ class _LocationScreenState extends State<LocationScreen> {
 
                         _isLoadingLocation
                             ? Center(
-                                child: CircularProgressIndicator(
-                                  color: green,
-                                ),
+                                child: CircularProgressIndicator(color: green),
                               )
                             : Center(
                                 child: Icon(
@@ -219,10 +222,7 @@ class _LocationScreenState extends State<LocationScreen> {
                             mini: true,
                             backgroundColor: Colors.white,
                             onPressed: _determinePosition,
-                            child: Icon(
-                              Icons.my_location,
-                              color: green,
-                            ),
+                            child: Icon(Icons.my_location, color: green),
                           ),
                         ),
                       ],

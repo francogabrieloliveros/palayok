@@ -266,9 +266,15 @@ class _EditPostScreenState extends State<EditPostScreen> {
     maxLines: maxLines,
     style: const TextStyle(fontSize: 14),
     decoration: InputDecoration(
-      prefixIcon: Icon(prefixIcon, color: Theme.of(context).colorScheme.secondary, size: 20),
+      prefixIcon: Icon(
+        prefixIcon,
+        color: Theme.of(context).colorScheme.secondary,
+        size: 20,
+      ),
       hintText: hintText,
-      hintStyle: TextStyle(color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.4)),
+      hintStyle: TextStyle(
+        color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.4),
+      ),
       filled: true,
       fillColor: Theme.of(context).colorScheme.surfaceContainerHighest,
       contentPadding: const EdgeInsets.symmetric(vertical: 14, horizontal: 12),
@@ -282,13 +288,13 @@ class _EditPostScreenState extends State<EditPostScreen> {
   @override
   Widget build(BuildContext context) {
     final green = Theme.of(context).colorScheme.secondary;
-    final greenLight = Theme.of(context).colorScheme.primary.withValues(alpha: 0.15);
+    final greenLight = Theme.of(
+      context,
+    ).colorScheme.primary.withValues(alpha: 0.15);
     final fillColor = Theme.of(context).colorScheme.surfaceContainerHighest;
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text("Edit your food"),
-      ),
+      appBar: AppBar(title: const Text("Edit your food")),
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 24),
@@ -320,7 +326,8 @@ class _EditPostScreenState extends State<EditPostScreen> {
                               Text(
                                 'Uploading…',
                                 style: TextStyle(
-                                  color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.6),
+                                  color: Theme.of(context).colorScheme.onSurface
+                                      .withValues(alpha: 0.6),
                                 ),
                               ),
                             ],
@@ -339,7 +346,9 @@ class _EditPostScreenState extends State<EditPostScreen> {
                             Text(
                               'Tap to add a photo',
                               style: TextStyle(
-                                color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.5),
+                                color: Theme.of(
+                                  context,
+                                ).colorScheme.onSurface.withValues(alpha: 0.5),
                                 fontSize: 13,
                               ),
                             ),
@@ -398,7 +407,9 @@ class _EditPostScreenState extends State<EditPostScreen> {
                         style: TextStyle(
                           fontSize: 14,
                           color: _expirationDate == null
-                              ? Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.4)
+                              ? Theme.of(
+                                  context,
+                                ).colorScheme.onSurface.withValues(alpha: 0.4)
                               : Theme.of(context).colorScheme.onSurface,
                         ),
                       ),
@@ -511,7 +522,9 @@ class _EditPostScreenState extends State<EditPostScreen> {
                           fontSize: 13,
                           color: isSelected
                               ? green
-                              : Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.6),
+                              : Theme.of(
+                                  context,
+                                ).colorScheme.onSurface.withValues(alpha: 0.6),
                           fontWeight: isSelected
                               ? FontWeight.bold
                               : FontWeight.normal,
@@ -525,7 +538,9 @@ class _EditPostScreenState extends State<EditPostScreen> {
 
               // Edit button
               ElevatedButton(
-                onPressed: (_isSubmitting || _isUploadingImage) ? null : _submit,
+                onPressed: (_isSubmitting || _isUploadingImage)
+                    ? null
+                    : _submit,
                 style: ElevatedButton.styleFrom(
                   backgroundColor: green,
                   disabledBackgroundColor: Colors.grey[300],

@@ -307,7 +307,9 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
   Widget build(BuildContext context) {
     final email = widget.userInfo['email'] ?? '';
     final green = Theme.of(context).colorScheme.secondary;
-    final greenLight = Theme.of(context).colorScheme.primary.withValues(alpha: 0.15);
+    final greenLight = Theme.of(
+      context,
+    ).colorScheme.primary.withValues(alpha: 0.15);
     final fillColor = Theme.of(context).colorScheme.surfaceContainerHighest;
 
     return Scaffold(
@@ -413,11 +415,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
               controller: _usernameController,
               style: const TextStyle(fontSize: 14),
               decoration: InputDecoration(
-                prefixIcon: Icon(
-                  Icons.person_outline,
-                  color: green,
-                  size: 20,
-                ),
+                prefixIcon: Icon(Icons.person_outline, color: green, size: 20),
                 filled: true,
                 fillColor: fillColor,
                 contentPadding: const EdgeInsets.symmetric(vertical: 14),
@@ -494,9 +492,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                     ),
                     // Fixed center pin
                     _isLoadingLocation
-                        ? Center(
-                            child: CircularProgressIndicator(color: green),
-                          )
+                        ? Center(child: CircularProgressIndicator(color: green))
                         : Center(
                             child: Icon(
                               Icons.location_on,
@@ -530,7 +526,11 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                   size: 20,
                 ),
                 hintText: 'Address (auto-filled from map)',
-                hintStyle: TextStyle(color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.4)),
+                hintStyle: TextStyle(
+                  color: Theme.of(
+                    context,
+                  ).colorScheme.onSurface.withValues(alpha: 0.4),
+                ),
                 filled: true,
                 fillColor: fillColor,
                 contentPadding: const EdgeInsets.symmetric(vertical: 14),
@@ -557,7 +557,9 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                       vertical: 10,
                     ),
                     decoration: BoxDecoration(
-                      color: isSelected ? greenLight : Theme.of(context).colorScheme.surface,
+                      color: isSelected
+                          ? greenLight
+                          : Theme.of(context).colorScheme.surface,
                       borderRadius: BorderRadius.circular(20),
                       border: Border.all(
                         color: isSelected
@@ -572,7 +574,10 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                           tag,
                           style: TextStyle(
                             fontSize: 13,
-                            color: isSelected ? green : Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.6),
+                            color: isSelected
+                                ? green
+                                : Theme.of(context).colorScheme.onSurface
+                                      .withValues(alpha: 0.6),
                             fontWeight: isSelected
                                 ? FontWeight.bold
                                 : FontWeight.normal,
@@ -669,9 +674,16 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
     );
   }
 
-  Widget _buildSwitch(String label, bool value, ValueChanged<bool> onChanged, BuildContext context) {
+  Widget _buildSwitch(
+    String label,
+    bool value,
+    ValueChanged<bool> onChanged,
+    BuildContext context,
+  ) {
     final green = Theme.of(context).colorScheme.secondary;
-    final greenLight = Theme.of(context).colorScheme.primary.withValues(alpha: 0.15);
+    final greenLight = Theme.of(
+      context,
+    ).colorScheme.primary.withValues(alpha: 0.15);
 
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 8),
@@ -680,7 +692,10 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
         children: [
           Text(
             label,
-            style: TextStyle(fontSize: 15, color: Theme.of(context).colorScheme.onSurface),
+            style: TextStyle(
+              fontSize: 15,
+              color: Theme.of(context).colorScheme.onSurface,
+            ),
           ),
           Switch(
             value: value,

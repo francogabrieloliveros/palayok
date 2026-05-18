@@ -124,7 +124,11 @@ class _SignUpScreenState extends State<SignUpScreen> {
             ),
             suffixIcon: suffixIcon,
             hintText: hintText,
-            hintStyle: TextStyle(color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.4)),
+            hintStyle: TextStyle(
+              color: Theme.of(
+                context,
+              ).colorScheme.onSurface.withValues(alpha: 0.4),
+            ),
             filled: true,
             fillColor: Theme.of(context).colorScheme.surfaceContainerHighest,
             contentPadding: const EdgeInsets.symmetric(vertical: 14),

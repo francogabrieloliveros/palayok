@@ -15,7 +15,6 @@ class MessagesScreen extends StatefulWidget {
 }
 
 class _MessagesScreenState extends State<MessagesScreen> {
-
   // Cache of uid → username
   final Map<String, String> _usernameCache = {};
   // Cache of uid → profileImageUrl
@@ -78,9 +77,7 @@ class _MessagesScreenState extends State<MessagesScreen> {
               stream: messagingProvider.getChats(uid),
               builder: (context, snapshot) {
                 if (snapshot.connectionState == ConnectionState.waiting) {
-                  return Center(
-                    child: CircularProgressIndicator(color: green),
-                  );
+                  return Center(child: CircularProgressIndicator(color: green));
                 }
                 if (snapshot.hasError) {
                   return Center(child: Text('Error: ${snapshot.error}'));
@@ -204,7 +201,6 @@ class _ChatTile extends StatelessWidget {
   final String chatId;
   final String myUid;
   final VoidCallback onTap;
-  
 
   const _ChatTile({
     required this.username,
@@ -322,9 +318,7 @@ class _ChatTile extends StatelessWidget {
                       time,
                       style: TextStyle(
                         fontSize: 12,
-                        color: count > 0
-                            ? green
-                            : Colors.grey.shade400,
+                        color: count > 0 ? green : Colors.grey.shade400,
                         fontWeight: count > 0
                             ? FontWeight.w600
                             : FontWeight.normal,

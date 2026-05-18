@@ -11,7 +11,6 @@ class LeaderboardsScreen extends StatefulWidget {
 }
 
 class _LeaderboardsScreenState extends State<LeaderboardsScreen> {
-
   @override
   void initState() {
     super.initState();
@@ -124,7 +123,9 @@ class _LeaderboardsScreenState extends State<LeaderboardsScreen> {
           builder: (context, snapshot) {
             if (snapshot.connectionState == ConnectionState.waiting) {
               return Center(
-                child: CircularProgressIndicator(color: Theme.of(context).colorScheme.secondary),
+                child: CircularProgressIndicator(
+                  color: Theme.of(context).colorScheme.secondary,
+                ),
               );
             }
             final users = (snapshot.data ?? [])

@@ -87,12 +87,16 @@ class _PreferencesScreenState extends State<PreferencesScreen> {
   @override
   Widget build(BuildContext context) {
     final green = Theme.of(context).colorScheme.secondary;
-    final greenLight = Theme.of(context).colorScheme.primary.withValues(alpha: 0.15);
+    final greenLight = Theme.of(
+      context,
+    ).colorScheme.primary.withValues(alpha: 0.15);
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
-        iconTheme: IconThemeData(color: Theme.of(context).colorScheme.onSurface)
+        iconTheme: IconThemeData(
+          color: Theme.of(context).colorScheme.onSurface,
+        ),
       ),
       body: SafeArea(
         child: Padding(

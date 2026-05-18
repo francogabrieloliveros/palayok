@@ -267,9 +267,18 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
     maxLines: maxLines,
     style: const TextStyle(fontSize: 14),
     decoration: InputDecoration(
-      prefixIcon: Icon(prefixIcon, color: Theme.of(context).colorScheme.secondary, size: 20),      hintText: hintText,
-      hintStyle: TextStyle(color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.4)),      filled: true,
-      fillColor: Theme.of(context).colorScheme.surfaceContainerHighest,      contentPadding: const EdgeInsets.symmetric(vertical: 14, horizontal: 12),
+      prefixIcon: Icon(
+        prefixIcon,
+        color: Theme.of(context).colorScheme.secondary,
+        size: 20,
+      ),
+      hintText: hintText,
+      hintStyle: TextStyle(
+        color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.4),
+      ),
+      filled: true,
+      fillColor: Theme.of(context).colorScheme.surfaceContainerHighest,
+      contentPadding: const EdgeInsets.symmetric(vertical: 14, horizontal: 12),
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(8),
         borderSide: BorderSide.none,
@@ -280,12 +289,12 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
   @override
   Widget build(BuildContext context) {
     final green = Theme.of(context).colorScheme.secondary;
-    final greenLight = Theme.of(context).colorScheme.primary.withValues(alpha: 0.15);
+    final greenLight = Theme.of(
+      context,
+    ).colorScheme.primary.withValues(alpha: 0.15);
     final fillColor = Theme.of(context).colorScheme.surfaceContainerHighest;
     return Scaffold(
-      appBar: AppBar(
-        title: Text("Share your food"),
-      ),
+      appBar: AppBar(title: Text("Share your food")),
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 24),
@@ -312,13 +321,14 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
                           child: Column(
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              CircularProgressIndicator(
-                                color: green,
-                              ),
+                              CircularProgressIndicator(color: green),
                               SizedBox(height: 8),
                               Text(
                                 'Uploading…',
-                                style: TextStyle(color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.6)),
+                                style: TextStyle(
+                                  color: Theme.of(context).colorScheme.onSurface
+                                      .withValues(alpha: 0.6),
+                                ),
                               ),
                             ],
                           ),
@@ -336,7 +346,9 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
                             Text(
                               'Tap to add a photo',
                               style: TextStyle(
-                                color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.5),
+                                color: Theme.of(
+                                  context,
+                                ).colorScheme.onSurface.withValues(alpha: 0.5),
                                 fontSize: 13,
                               ),
                             ),
@@ -352,7 +364,7 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
                 controller: _productNameController,
                 hintText: 'e.g. Homemade Adobo',
                 prefixIcon: Icons.fastfood_outlined,
-                context: context
+                context: context,
               ),
               const SizedBox(height: 20),
 
@@ -395,8 +407,10 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
                         style: TextStyle(
                           fontSize: 14,
                           color: _expirationDate == null
-                            ? Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.4)
-                            : Theme.of(context).colorScheme.onSurface,
+                              ? Theme.of(
+                                  context,
+                                ).colorScheme.onSurface.withValues(alpha: 0.4)
+                              : Theme.of(context).colorScheme.onSurface,
                         ),
                       ),
                     ],
@@ -446,9 +460,7 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
                       // Fixed center pin
                       _isLoadingLocation
                           ? Center(
-                              child: CircularProgressIndicator(
-                                color: green,
-                              ),
+                              child: CircularProgressIndicator(color: green),
                             )
                           : Center(
                               child: Icon(
@@ -464,10 +476,7 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
                         child: FloatingActionButton.small(
                           backgroundColor: Colors.white,
                           onPressed: _determinePosition,
-                          child: Icon(
-                            Icons.my_location,
-                            color: green,
-                          ),
+                          child: Icon(Icons.my_location, color: green),
                         ),
                       ),
                       // Coordinates badge
@@ -481,7 +490,7 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
                 controller: _locationAddressController,
                 hintText: 'e.g. Blk 3 Lot 5, Mabini St, Los Baños',
                 prefixIcon: Icons.home_outlined,
-                context: context
+                context: context,
               ),
               const SizedBox(height: 24),
 
@@ -505,9 +514,7 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
                             : Theme.of(context).colorScheme.surface,
                         borderRadius: BorderRadius.circular(20),
                         border: isSelected
-                            ? Border.all(
-                                color: green.withValues(alpha: 0.5),
-                              )
+                            ? Border.all(color: green.withValues(alpha: 0.5))
                             : Border.all(color: Colors.grey.shade300),
                       ),
                       child: Text(
@@ -516,7 +523,9 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
                           fontSize: 13,
                           color: isSelected
                               ? green
-                              : Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.6),
+                              : Theme.of(
+                                  context,
+                                ).colorScheme.onSurface.withValues(alpha: 0.6),
                           fontWeight: isSelected
                               ? FontWeight.bold
                               : FontWeight.normal,

@@ -95,7 +95,9 @@ class _ReservationsScreenState extends State<ReservationsScreen>
           builder: (context, snapshot) {
             if (snapshot.connectionState == ConnectionState.waiting) {
               return Center(
-                child: CircularProgressIndicator(color: Theme.of(context).colorScheme.secondary),
+                child: CircularProgressIndicator(
+                  color: Theme.of(context).colorScheme.secondary,
+                ),
               );
             }
             if (!snapshot.hasData || snapshot.data!.isEmpty) {
@@ -130,7 +132,9 @@ class _ReservationsScreenState extends State<ReservationsScreen>
           builder: (context, snapshot) {
             if (snapshot.connectionState == ConnectionState.waiting) {
               return Center(
-                child: CircularProgressIndicator(color: Theme.of(context).colorScheme.secondary),
+                child: CircularProgressIndicator(
+                  color: Theme.of(context).colorScheme.secondary,
+                ),
               );
             }
             if (!snapshot.hasData || snapshot.data!.isEmpty) {
@@ -221,8 +225,10 @@ class _ReservationsScreenState extends State<ReservationsScreen>
                         ),
                         decoration: BoxDecoration(
                           color: isPending
-                             ? Colors.orange.shade50
-                             : Theme.of(context).colorScheme.primary.withValues(alpha: 0.15),
+                              ? Colors.orange.shade50
+                              : Theme.of(
+                                  context,
+                                ).colorScheme.primary.withValues(alpha: 0.15),
                           borderRadius: BorderRadius.circular(8),
                         ),
                         child: Text(
@@ -230,9 +236,10 @@ class _ReservationsScreenState extends State<ReservationsScreen>
                           style: TextStyle(
                             fontSize: 11,
                             fontWeight: FontWeight.w600,
-                            color: isPending 
-                               ? Colors.orange.shade700 
-                               : Theme.of(context).colorScheme.secondary,                          ),
+                            color: isPending
+                                ? Colors.orange.shade700
+                                : Theme.of(context).colorScheme.secondary,
+                          ),
                         ),
                       ),
                     ],
@@ -256,7 +263,10 @@ class _ReservationsScreenState extends State<ReservationsScreen>
                     children: [
                       IconButton(
                         onPressed: () => _acceptRequest(item),
-                        icon: Icon(Icons.check_circle, color: Theme.of(context).colorScheme.secondary),
+                        icon: Icon(
+                          Icons.check_circle,
+                          color: Theme.of(context).colorScheme.secondary,
+                        ),
                         tooltip: 'Accept',
                       ),
                       IconButton(

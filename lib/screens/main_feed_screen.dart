@@ -103,7 +103,9 @@ class _MainFeedState extends State<MainFeed> {
             builder: (context, snapshot) {
               if (snapshot.connectionState == ConnectionState.waiting) {
                 return Center(
-                  child: CircularProgressIndicator(color: Theme.of(context).colorScheme.secondary),
+                  child: CircularProgressIndicator(
+                    color: Theme.of(context).colorScheme.secondary,
+                  ),
                 );
               }
               if (snapshot.hasError) {
@@ -294,9 +296,7 @@ class _MainFeedState extends State<MainFeed> {
                 });
                 if (ctx.mounted) Navigator.pop(ctx);
               },
-              style: ElevatedButton.styleFrom(
-                backgroundColor: green,
-              ),
+              style: ElevatedButton.styleFrom(backgroundColor: green),
               child: const Text('Apply'),
             ),
           ],
