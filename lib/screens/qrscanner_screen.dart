@@ -30,6 +30,7 @@ class _QRScannerScreenState extends State<QRScannerScreen> {
 
     setState(() => _isProcessing = true);
     await _scannerController.stop();
+    if (!mounted) return;
 
     try {
       final data = jsonDecode(rawValue);
