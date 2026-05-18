@@ -173,6 +173,8 @@ class _PostWidgetState extends State<PostWidget> {
                       child: ElevatedButton(
                         onPressed: () async {
                           final itemProv = context.read<ItemProvider>();
+                          final authProv = context.read<AuthProvider>();
+                          final notifProv = context.read<NotificationProvider>();
                           final messenger = ScaffoldMessenger.of(context);
 
                           final confirm = await showDialog<bool>(
@@ -207,9 +209,10 @@ class _PostWidgetState extends State<PostWidget> {
                           final error = await itemProv.claimItem(widget.item.id, claimerUid);
 
                           if (error == null && mounted) {
-                            // Fire request notification to the item owner
-                            final claimerUsername = await context.read<AuthProvider>().getUsername(claimerUid);
-                            context.read<NotificationProvider>().onItemRequested(
+                            final claimerUsername = await authProv.getUsername(claimerUid);
+                            
+                            if (!context.mounted) return;
+                            notifProv.onItemRequested(
                               ownerUid: widget.item.ownerId,
                               claimerUsername: claimerUsername ?? 'Someone',
                               item: widget.item,

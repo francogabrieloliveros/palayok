@@ -93,10 +93,8 @@ class FirebaseNotificationAPI {
           ),
         );
       }
-    } catch (e,s) {
-      print('[NotificationAPI] ERROR: $e');
-      print('[NotificationAPI] STACK: $s');
-      rethrow;
+    } catch (e) {
+      // Silent fail
     }
   }
 
@@ -123,10 +121,8 @@ class FirebaseNotificationAPI {
           createdAt: DateTime.now(),
         ),
       );
-    } catch (e,s) {
-      print('[NotificationAPI] ERROR: $e');
-      print('[NotificationAPI] STACK: $s');
-      rethrow;
+    } catch (e) {
+      // Silent fail
     }
   }
 
@@ -150,10 +146,8 @@ class FirebaseNotificationAPI {
           createdAt: DateTime.now(),
         ),
       );
-    } catch (e,s) {
-      print('[NotificationAPI] ERROR: $e');
-      print('[NotificationAPI] STACK: $s');
-      rethrow;
+    } catch (e) {
+      // Silent fail
     }
   }
 
@@ -166,10 +160,8 @@ class FirebaseNotificationAPI {
           .collection('notifications')
           .doc(notificationId)
           .update({'isRead': true});
-    } catch (e,s) {
-      print('[NotificationAPI] ERROR: $e');
-      print('[NotificationAPI] STACK: $s');
-      rethrow;
+    } catch (e) {
+      // Silent fail
     }
   }
 
@@ -189,10 +181,8 @@ class FirebaseNotificationAPI {
         batch.update(doc.reference, {'isRead': true});
       }
       await batch.commit();
-    } catch (e,s) {
-      print('[NotificationAPI] ERROR: $e');
-      print('[NotificationAPI] STACK: $s');
-      rethrow;
+    } catch (e) {
+      // Silent fail
     }
   }
 }
