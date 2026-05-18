@@ -3,6 +3,7 @@ import 'package:cmsc23/models/item_model.dart';
 import 'package:cmsc23/providers/auth_provider.dart';
 import 'package:cmsc23/providers/item_provider.dart';
 import 'package:cmsc23/providers/messaging_provider.dart';
+import 'package:cmsc23/providers/notification_provider.dart';
 import 'package:provider/provider.dart';
 import 'package:cmsc23/services/firebase_auth_api.dart';
 import 'package:cmsc23/screens/suggested_recipe.dart';
@@ -202,10 +203,18 @@ class _PostWidgetState extends State<PostWidget> {
 
                           if (confirm != true || !mounted) return;
 
-                          final error = await itemProv.claimItem(
-                            widget.item.id,
-                            FirebaseAuthAPI.auth.currentUser!.uid,
-                          );
+                          final claimerUid = FirebaseAuthAPI.auth.currentUser!.uid;
+                          final error = await itemProv.claimItem(widget.item.id, claimerUid);
+
+                          if (error == null && mounted) {
+                            // Fire request notification to the item owner
+                            final claimerUsername = await context.read<AuthProvider>().getUsername(claimerUid);
+                            context.read<NotificationProvider>().onItemRequested(
+                              ownerUid: widget.item.ownerId,
+                              claimerUsername: claimerUsername ?? 'Someone',
+                              item: widget.item,
+                            );
+                          }
 
                           messenger.showSnackBar(
                             SnackBar(

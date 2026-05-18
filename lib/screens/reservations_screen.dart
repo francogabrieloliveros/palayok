@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:cmsc23/providers/item_provider.dart';
 import 'package:cmsc23/providers/auth_provider.dart';
+import 'package:cmsc23/providers/notification_provider.dart';
 import 'package:cmsc23/models/item_model.dart';
 import 'package:cmsc23/services/firebase_auth_api.dart';
 import 'package:cached_network_image/cached_network_image.dart';
@@ -392,6 +393,14 @@ class _ReservationsScreenState extends State<ReservationsScreen>
         SnackBar(content: Text('Failed to accept: $error')),
       );
       return;
+    }
+
+    // Notify the claimer their request was accepted
+    if (item.claimerId != null && mounted) {
+      context.read<NotificationProvider>().onClaimAccepted(
+        claimerUid: item.claimerId!,
+        item: item,
+      );
     }
 
     messenger.showSnackBar(

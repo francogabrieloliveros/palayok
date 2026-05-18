@@ -7,6 +7,7 @@ import 'package:latlong2/latlong.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:cmsc23/providers/auth_provider.dart';
 import 'package:cmsc23/providers/item_provider.dart';
+import 'package:cmsc23/providers/notification_provider.dart';
 import 'package:cmsc23/models/item_model.dart';
 
 import 'package:cmsc23/services/cloudinary_service.dart';
@@ -208,6 +209,7 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
       if (error != null) {
         _showSnack('Failed to create post: $error');
       } else {
+        context.read<NotificationProvider>().onItemPosted(item);
         _showSnack('Post created successfully!');
         Navigator.pop(context);
       }
