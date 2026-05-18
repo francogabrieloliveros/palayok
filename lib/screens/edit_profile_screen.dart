@@ -1,7 +1,6 @@
 import 'dart:io';
 import 'dart:convert';
 import 'package:flutter/material.dart';
-import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:http/http.dart' as http;
 import 'package:provider/provider.dart';
@@ -9,9 +8,8 @@ import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:cmsc23/providers/auth_provider.dart' as ap;
-
-final _cloudinaryCloudName = dotenv.env['CLOUDINARY_CLOUD_NAME'] ?? '';
-final _cloudinaryUploadPreset = dotenv.env['CLOUDINARY_UPLOAD_PRESET'] ?? '';
+import 'package:cached_network_image/cached_network_image.dart';
+import 'package:cmsc23/services/cloudinary_service.dart';
 
 class EditProfileScreen extends StatefulWidget {
   final Map<String, dynamic> userInfo;
@@ -196,24 +194,9 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
     });
 
     try {
-      final uri = Uri.parse(
-        'https://api.cloudinary.com/v1_1/$_cloudinaryCloudName/image/upload',
-      );
-      final request = http.MultipartRequest('POST', uri)
-        ..fields['upload_preset'] = _cloudinaryUploadPreset
-        ..files.add(await http.MultipartFile.fromPath('file', picked.path));
-
-      final response = await request.send();
-      final body = await response.stream.bytesToString();
-      final json = jsonDecode(body) as Map<String, dynamic>;
-
-      if (response.statusCode == 200) {
-        setState(() => _profileImageUrl = json['secure_url'] as String);
-      } else {
-        _showSnack(
-          'Upload failed: ${json['error']?['message'] ?? 'Unknown error'}',
-        );
-        setState(() => _pickedImage = null);
+      final url = await CloudinaryService.uploadImage(File(picked.path));
+      if (url != null) {
+        setState(() => _profileImageUrl = url);
       }
     } catch (e) {
       _showSnack('Upload error: $e');
@@ -350,7 +333,9 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                               ? FileImage(_pickedImage!)
                               : (_profileImageUrl != null &&
                                         _profileImageUrl!.isNotEmpty
-                                    ? NetworkImage(_profileImageUrl!)
+                                    ? CachedNetworkImageProvider(
+                                            _profileImageUrl!,
+                                          )
                                           as ImageProvider
                                     : null),
                           child:

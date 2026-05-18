@@ -5,6 +5,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:cmsc23/models/message_model.dart';
 import 'package:cmsc23/providers/messaging_provider.dart';
 import 'package:cmsc23/providers/auth_provider.dart' as ap;
+import 'package:cached_network_image/cached_network_image.dart';
 
 class ChatScreen extends StatefulWidget {
   final String chatId;
@@ -122,7 +123,7 @@ class _ChatScreenState extends State<ChatScreen> {
               backgroundColor: Colors.grey.shade200,
               backgroundImage:
                   _otherProfileImage != null && _otherProfileImage!.isNotEmpty
-                  ? NetworkImage(_otherProfileImage!)
+                  ? CachedNetworkImageProvider(_otherProfileImage!)
                   : null,
               child: _otherProfileImage == null || _otherProfileImage!.isEmpty
                   ? const Icon(Icons.person, size: 20, color: Colors.grey)

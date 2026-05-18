@@ -6,6 +6,7 @@ import 'package:cmsc23/screens/edit_post_screen.dart';
 import 'package:cmsc23/screens/edit_profile_screen.dart';
 import 'package:cmsc23/models/item_model.dart';
 import 'package:cmsc23/main.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
@@ -22,7 +23,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
     super.initState();
     final authProvider = context.read<ap.AuthProvider>();
     final uid = authProvider.currentUser!.uid;
-    context.read<ItemProvider>().fetchItemsByOwner(uid);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      context.read<ItemProvider>().fetchItemsByOwner(uid);
+    });
 
     authProvider.fetchCurrentUserInfo().then((info) {
       setState(() => _userInfo = info);
@@ -51,7 +54,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   radius: 32,
                   backgroundColor: Colors.grey.shade200,
                   backgroundImage: profileImageUrl.isNotEmpty
-                      ? NetworkImage(profileImageUrl)
+                      ? CachedNetworkImageProvider(profileImageUrl)
                       : null,
                   child: profileImageUrl.isEmpty
                       ? const Icon(Icons.person, size: 32, color: Colors.grey)
@@ -251,22 +254,19 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         child: ClipRRect(
                           borderRadius: BorderRadius.circular(10),
                           child: imageUrl.isNotEmpty
-                              ? Image.network(
-                                  imageUrl,
+                              ? CachedNetworkImage(
+                                  imageUrl: imageUrl,
                                   fit: BoxFit.cover,
-                                  loadingBuilder: (context, child, progress) {
-                                    if (progress == null) return child;
-                                    return Container(
-                                      color: Colors.grey.shade100,
-                                      child: Center(
-                                        child: CircularProgressIndicator(
-                                          color: green,
-                                          strokeWidth: 2,
-                                        ),
+                                  placeholder: (context, url) => Container(
+                                    color: Colors.grey.shade100,
+                                    child: Center(
+                                      child: CircularProgressIndicator(
+                                        color: green,
+                                        strokeWidth: 2,
                                       ),
-                                    );
-                                  },
-                                  errorBuilder: (context, error, stackTrace) =>
+                                    ),
+                                  ),
+                                  errorWidget: (context, url, error) =>
                                       Container(
                                         color: Colors.grey.shade200,
                                         child: const Icon(

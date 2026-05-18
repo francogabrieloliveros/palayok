@@ -12,6 +12,10 @@ class UserModel {
   final double? longitude;
   final int range;
 
+  final bool notifySuggestions;
+  final bool notifyRequests;
+  final bool notifyPickup;
+
   UserModel({
     required this.uid,
     required this.username,
@@ -24,6 +28,9 @@ class UserModel {
     this.latitude,
     this.longitude,
     this.range = 10,
+    this.notifySuggestions = true,
+    this.notifyRequests = true,
+    this.notifyPickup = true,
   });
 
   Map<String, dynamic> toMap() {
@@ -39,6 +46,9 @@ class UserModel {
       'latitude': latitude,
       'longitude': longitude,
       'range': range,
+      'notifySuggestions': notifySuggestions,
+      'notifyRequests': notifyRequests,
+      'notifyPickup': notifyPickup,
     };
   }
 
@@ -55,6 +65,9 @@ class UserModel {
       latitude: map['latitude']?.toDouble(),
       longitude: map['longitude']?.toDouble(),
       range: map['range']?.toInt() ?? 10,
+      notifySuggestions: map['notifySuggestions'] ?? true,
+      notifyRequests: map['notifyRequests'] ?? true,
+      notifyPickup: map['notifyPickup'] ?? true,
     );
   }
 }

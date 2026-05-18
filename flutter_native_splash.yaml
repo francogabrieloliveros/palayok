@@ -1,0 +1,6 @@
+flutter_native_splash:
+  color: "#22C55E" # Matches the green primary color used in the app
+  image: assets/splash-icon.png
+  android_12:
+    color: "#22C55E"
+    image: assets/splash-icon.png

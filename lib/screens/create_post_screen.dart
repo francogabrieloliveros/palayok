@@ -1,9 +1,6 @@
 import 'dart:io';
-import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:http/http.dart' as http;
-import 'dart:convert';
 import 'package:provider/provider.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
@@ -12,8 +9,7 @@ import 'package:cmsc23/providers/auth_provider.dart';
 import 'package:cmsc23/providers/item_provider.dart';
 import 'package:cmsc23/models/item_model.dart';
 
-final _cloudinaryCloudName = dotenv.env['CLOUDINARY_CLOUD_NAME'] ?? '';
-final _cloudinaryUploadPreset = dotenv.env['CLOUDINARY_UPLOAD_PRESET'] ?? '';
+import 'package:cmsc23/services/cloudinary_service.dart';
 
 class CreatePostScreen extends StatefulWidget {
   const CreatePostScreen({super.key});
@@ -117,24 +113,9 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
     });
 
     try {
-      final uri = Uri.parse(
-        'https://api.cloudinary.com/v1_1/$_cloudinaryCloudName/image/upload',
-      );
-      final request = http.MultipartRequest('POST', uri)
-        ..fields['upload_preset'] = _cloudinaryUploadPreset
-        ..files.add(await http.MultipartFile.fromPath('file', picked.path));
-
-      final response = await request.send();
-      final body = await response.stream.bytesToString();
-      final json = jsonDecode(body) as Map<String, dynamic>;
-
-      if (response.statusCode == 200) {
-        setState(() => _uploadedImageUrl = json['secure_url'] as String);
-      } else {
-        _showSnack(
-          'Image upload failed: ${json['error']?['message'] ?? 'Unknown error'}',
-        );
-        setState(() => _pickedImage = null);
+      final url = await CloudinaryService.uploadImage(File(picked.path));
+      if (url != null) {
+        setState(() => _uploadedImageUrl = url);
       }
     } catch (e) {
       _showSnack('Image upload error: $e');

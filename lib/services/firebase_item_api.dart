@@ -20,6 +20,7 @@ class FirebaseItemAPI {
     return db
         .collection('items')
         .orderBy('postedAt', descending: true)
+        .limit(50)
         .snapshots()
         .map(
           (snapshot) => snapshot.docs

@@ -70,8 +70,13 @@ class AuthProvider with ChangeNotifier {
     );
   }
 
+  final Map<String, String> _usernameCache = {};
+
   Future<String?> getUsername(String uid) async {
-    return await authService.getUsername(uid);
+    if (_usernameCache.containsKey(uid)) return _usernameCache[uid];
+    final username = await authService.getUsername(uid);
+    if (username != null) _usernameCache[uid] = username;
+    return username;
   }
 
   Future<String?> updateProfile(Map<String, dynamic> data) async {

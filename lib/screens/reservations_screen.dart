@@ -4,6 +4,7 @@ import 'package:cmsc23/providers/item_provider.dart';
 import 'package:cmsc23/providers/auth_provider.dart';
 import 'package:cmsc23/models/item_model.dart';
 import 'package:cmsc23/services/firebase_auth_api.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 
 class ReservationsScreen extends StatefulWidget {
   const ReservationsScreen({super.key});
@@ -178,12 +179,20 @@ class _ReservationsScreenState extends State<ReservationsScreen>
                 // Thumbnail
                 ClipRRect(
                   borderRadius: BorderRadius.circular(10),
-                  child: Image.network(
-                    item.imageUrl,
+                  child: CachedNetworkImage(
+                    imageUrl: item.imageUrl,
                     width: 72,
                     height: 72,
                     fit: BoxFit.cover,
-                    errorBuilder: (context, error, stackTrace) => Container(
+                    placeholder: (context, url) => Container(
+                      width: 72,
+                      height: 72,
+                      color: Colors.grey[200],
+                      child: const Center(
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      ),
+                    ),
+                    errorWidget: (context, url, error) => Container(
                       width: 72,
                       height: 72,
                       color: Colors.grey[200],

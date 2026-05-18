@@ -6,6 +6,7 @@ import 'package:cmsc23/models/chat_model.dart';
 import 'package:cmsc23/providers/messaging_provider.dart';
 import 'package:cmsc23/providers/auth_provider.dart' as ap;
 import 'package:cmsc23/screens/chat_screen.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 
 class MessagesScreen extends StatefulWidget {
   const MessagesScreen({super.key});
@@ -232,7 +233,7 @@ class _ChatTile extends StatelessWidget {
                   backgroundColor: Colors.grey.shade200,
                   backgroundImage:
                       profileImageUrl != null && profileImageUrl!.isNotEmpty
-                      ? NetworkImage(profileImageUrl!)
+                      ? CachedNetworkImageProvider(profileImageUrl!)
                       : null,
                   child: profileImageUrl == null || profileImageUrl!.isEmpty
                       ? const Icon(Icons.person, size: 26, color: Colors.grey)

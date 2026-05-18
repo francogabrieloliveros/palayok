@@ -7,6 +7,7 @@ import 'package:provider/provider.dart';
 import 'package:cmsc23/services/firebase_auth_api.dart';
 import 'package:cmsc23/screens/suggested_recipe.dart';
 import 'package:cmsc23/screens/chat_screen.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 
 class PostWidget extends StatefulWidget {
   final ItemModel item;
@@ -45,11 +46,14 @@ class _PostWidgetState extends State<PostWidget> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Image.network(
-          widget.item.imageUrl,
+        CachedNetworkImage(
+          imageUrl: widget.item.imageUrl,
           width: double.infinity,
           height: 300,
           fit: BoxFit.cover,
+          placeholder: (context, url) =>
+              const Center(child: CircularProgressIndicator()),
+          errorWidget: (context, url, error) => const Icon(Icons.error),
         ),
         Padding(
           padding: const EdgeInsets.all(16),
