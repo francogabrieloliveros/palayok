@@ -274,7 +274,7 @@ class _ReservationsScreenState extends State<ReservationsScreen>
                               onPressed: () => Navigator.push(
                                 context,
                                 MaterialPageRoute(
-                                  builder: (_) => const QRScannerScreen(),
+                                  builder: (_) => QRScannerScreen(expectedItemId: item.id),
                                 ),
                               ),
                               icon: const Icon(

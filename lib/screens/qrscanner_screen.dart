@@ -6,7 +6,8 @@ import 'package:cmsc23/providers/item_provider.dart';
 import 'package:cmsc23/services/firebase_auth_api.dart';
 
 class QRScannerScreen extends StatefulWidget {
-  const QRScannerScreen({super.key});
+  final String expectedItemId;
+  const QRScannerScreen({super.key, required this.expectedItemId});
 
   @override
   State<QRScannerScreen> createState() => _QRScannerScreenState();
@@ -53,6 +54,10 @@ class _QRScannerScreenState extends State<QRScannerScreen> {
         _showError('This reservation is not in a valid state.');
         return;
       }
+      if (itemId != widget.expectedItemId) {
+        _showError('This QR code is for a different item.');
+        return;
+      }
 
       // Complete the transaction
       final itemProv = context.read<ItemProvider>();
@@ -77,7 +82,7 @@ class _QRScannerScreenState extends State<QRScannerScreen> {
     setState(() => _isProcessing = false);
     _scannerController.start();
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(message), backgroundColor: Colors.red.shade600),
+      SnackBar(content: Text(message)),
     );
   }
 

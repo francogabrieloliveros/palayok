@@ -1,8 +1,10 @@
 import 'dart:convert';
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 import 'package:cmsc23/models/item_model.dart';
+import 'package:cmsc23/providers/item_provider.dart';
 import 'package:cmsc23/providers/auth_provider.dart';
 
 class QRcodeScreen extends StatefulWidget {
@@ -15,11 +17,13 @@ class QRcodeScreen extends StatefulWidget {
 
 class _QRcodeScreenState extends State<QRcodeScreen> {
   String? _claimerUsername;
+  StreamSubscription? _statusSub;
 
   @override
   void initState() {
     super.initState();
     _loadUsername();
+    _listenForCompletion();
   }
 
   Future<void> _loadUsername() async {
@@ -27,6 +31,29 @@ class _QRcodeScreenState extends State<QRcodeScreen> {
       widget.item.claimerId ?? '',
     );
     if (mounted) setState(() => _claimerUsername = username);
+  }
+
+  // After succesful transaction (QR scanned by claimer), returns back to reservations screen
+  void _listenForCompletion() {
+    _statusSub = context
+        .read<ItemProvider>()
+        .itemService
+        .getItemsByOwner(widget.item.ownerId)
+        .listen((items) {
+          final updated = items.firstWhere(
+            (i) => i.id == widget.item.id,
+            orElse: () => widget.item,
+          );
+          if (updated.status == 'completed' && mounted) {
+            Navigator.pop(context);
+          }
+        });
+  }
+
+  @override
+  void dispose() {
+    _statusSub?.cancel();
+    super.dispose();
   }
 
   @override
