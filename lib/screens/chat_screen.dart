@@ -23,8 +23,6 @@ class _ChatScreenState extends State<ChatScreen> {
   String? _otherProfileImage;
   bool _isSending = false;
 
-  static const _green = Color(0xFF0C5C2E);
-
   @override
   void initState() {
     super.initState();
@@ -105,16 +103,16 @@ class _ChatScreenState extends State<ChatScreen> {
   Widget build(BuildContext context) {
     final uid = FirebaseAuth.instance.currentUser?.uid ?? '';
     final messagingProvider = context.read<MessagingProvider>();
+    final green = Theme.of(context).colorScheme.secondary;
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF8F9FA),
       appBar: AppBar(
-        backgroundColor: Colors.white,
+        backgroundColor: Theme.of(context).colorScheme.surface,
         surfaceTintColor: Colors.transparent,
         elevation: 0.5,
         leading: IconButton(
           icon: const Icon(Icons.arrow_back_ios_new, size: 20),
-          color: _green,
+          color: green,
           onPressed: () => Navigator.pop(context),
         ),
         title: Row(
@@ -137,10 +135,10 @@ class _ChatScreenState extends State<ChatScreen> {
                 children: [
                   Text(
                     _otherUsername ?? '…',
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.w600,
-                      color: Colors.black87,
+                      color: Theme.of(context).colorScheme.onSurface,
                     ),
                   ),
                 ],
@@ -157,9 +155,7 @@ class _ChatScreenState extends State<ChatScreen> {
               stream: messagingProvider.getMessages(widget.chatId),
               builder: (context, snapshot) {
                 if (snapshot.connectionState == ConnectionState.waiting) {
-                  return const Center(
-                    child: CircularProgressIndicator(color: _green),
-                  );
+                  return Center(child: CircularProgressIndicator(color: green));
                 }
 
                 final messages = snapshot.data ?? [];
@@ -238,7 +234,7 @@ class _ChatScreenState extends State<ChatScreen> {
           // ── Input bar ──
           Container(
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: Theme.of(context).colorScheme.surface,
               boxShadow: [
                 BoxShadow(
                   color: Colors.black.withValues(alpha: 0.05),
@@ -266,7 +262,9 @@ class _ChatScreenState extends State<ChatScreen> {
                       hintText: 'Type a message…',
                       hintStyle: TextStyle(color: Colors.grey.shade400),
                       filled: true,
-                      fillColor: const Color(0xFFF1F5F9),
+                      fillColor: Theme.of(
+                        context,
+                      ).colorScheme.surfaceContainerHighest,
                       contentPadding: const EdgeInsets.symmetric(
                         horizontal: 16,
                         vertical: 10,
@@ -281,7 +279,7 @@ class _ChatScreenState extends State<ChatScreen> {
                 ),
                 const SizedBox(width: 6),
                 Material(
-                  color: _green,
+                  color: green,
                   shape: const CircleBorder(),
                   child: InkWell(
                     customBorder: const CircleBorder(),
@@ -341,6 +339,7 @@ class _MessageBubble extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final green = Theme.of(context).colorScheme.secondary;
     return Align(
       alignment: isMine ? Alignment.centerRight : Alignment.centerLeft,
       child: Container(
@@ -350,7 +349,7 @@ class _MessageBubble extends StatelessWidget {
         margin: const EdgeInsets.only(bottom: 6),
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
         decoration: BoxDecoration(
-          color: isMine ? const Color(0xFF0C5C2E) : Colors.white,
+          color: isMine ? green : Theme.of(context).colorScheme.surface,
           borderRadius: BorderRadius.only(
             topLeft: const Radius.circular(18),
             topRight: const Radius.circular(18),
@@ -374,7 +373,9 @@ class _MessageBubble extends StatelessWidget {
               text,
               style: TextStyle(
                 fontSize: 15,
-                color: isMine ? Colors.white : Colors.black87,
+                color: isMine
+                    ? Colors.white
+                    : Theme.of(context).colorScheme.onSurface,
                 height: 1.35,
               ),
             ),
@@ -397,7 +398,7 @@ class _MessageBubble extends StatelessWidget {
                     isRead ? Icons.done_all : Icons.done,
                     size: 14,
                     color: isRead
-                        ? const Color(0xFF90EE90)
+                        ? Colors.greenAccent.shade200
                         : Colors.white.withValues(alpha: 0.65),
                   ),
                 ],

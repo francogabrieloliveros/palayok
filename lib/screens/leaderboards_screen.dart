@@ -11,9 +11,6 @@ class LeaderboardsScreen extends StatefulWidget {
 }
 
 class _LeaderboardsScreenState extends State<LeaderboardsScreen> {
-  static const _green = Color(0xFF0C5C2E);
-  static const _greenLight = Color(0xFFC0F4CD);
-
   @override
   void initState() {
     super.initState();
@@ -50,14 +47,14 @@ class _LeaderboardsScreenState extends State<LeaderboardsScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Padding(
+          Padding(
             padding: EdgeInsets.fromLTRB(16, 16, 16, 4),
             child: Text(
               'Top Contributors',
               style: TextStyle(
                 fontSize: 26,
                 fontWeight: FontWeight.bold,
-                color: Colors.black,
+                color: Theme.of(context).colorScheme.onSurface,
               ),
             ),
           ),
@@ -83,7 +80,7 @@ class _LeaderboardsScreenState extends State<LeaderboardsScreen> {
       margin: const EdgeInsets.symmetric(horizontal: 16),
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: _greenLight,
+        color: Theme.of(context).colorScheme.primary.withValues(alpha: 0.15),
         borderRadius: BorderRadius.circular(12),
       ),
       child: Row(
@@ -125,8 +122,10 @@ class _LeaderboardsScreenState extends State<LeaderboardsScreen> {
           stream: stream,
           builder: (context, snapshot) {
             if (snapshot.connectionState == ConnectionState.waiting) {
-              return const Center(
-                child: CircularProgressIndicator(color: _green),
+              return Center(
+                child: CircularProgressIndicator(
+                  color: Theme.of(context).colorScheme.secondary,
+                ),
               );
             }
             final users = (snapshot.data ?? [])
@@ -166,7 +165,7 @@ class _LeaderboardsScreenState extends State<LeaderboardsScreen> {
             return Container(
               margin: const EdgeInsets.symmetric(horizontal: 16),
               decoration: BoxDecoration(
-                color: Colors.white,
+                color: Theme.of(context).colorScheme.surface,
                 borderRadius: BorderRadius.circular(16),
                 boxShadow: [
                   BoxShadow(
@@ -305,7 +304,7 @@ class _LeaderboardsScreenState extends State<LeaderboardsScreen> {
             style: TextStyle(
               fontSize: 18,
               fontWeight: FontWeight.bold,
-              color: _green,
+              color: Theme.of(context).colorScheme.secondary,
             ),
           ),
         ],

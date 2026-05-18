@@ -5,6 +5,7 @@ import 'package:cmsc23/providers/item_provider.dart';
 import 'package:cmsc23/screens/edit_post_screen.dart';
 import 'package:cmsc23/screens/edit_profile_screen.dart';
 import 'package:cmsc23/models/item_model.dart';
+import 'package:cmsc23/main.dart';
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
@@ -129,7 +130,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       await authProvider.signOut();
                     },
                     style: OutlinedButton.styleFrom(
-                      foregroundColor: Colors.black87,
+                      foregroundColor: Theme.of(context).colorScheme.onSurface,
                       padding: const EdgeInsets.symmetric(vertical: 12),
                       side: BorderSide(color: Colors.grey.shade400),
                       shape: RoundedRectangleBorder(
@@ -150,12 +151,45 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
             const SizedBox(height: 32),
 
-            const Text(
+            Consumer<ThemeProvider>(
+              builder: (context, themeProv, _) => Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Row(
+                    children: [
+                      Icon(Icons.dark_mode_outlined, color: green, size: 20),
+                      const SizedBox(width: 8),
+                      Text(
+                        'Dark Mode',
+                        style: TextStyle(
+                          fontSize: 15,
+                          fontWeight: FontWeight.w600,
+                          color: Theme.of(context).colorScheme.onSurface,
+                        ),
+                      ),
+                    ],
+                  ),
+                  Switch(
+                    value: themeProv.themeMode == ThemeMode.dark,
+                    onChanged: (val) => themeProv.setThemeMode(
+                      val ? ThemeMode.dark : ThemeMode.light,
+                    ),
+                    activeThumbColor: green,
+                    activeTrackColor: Theme.of(
+                      context,
+                    ).colorScheme.primary.withValues(alpha: 0.15),
+                  ),
+                ],
+              ),
+            ),
+            const Divider(height: 24),
+
+            Text(
               'Shared Foods',
               style: TextStyle(
                 fontSize: 22,
                 fontWeight: FontWeight.bold,
-                color: Colors.black,
+                color: Theme.of(context).colorScheme.onSurface,
               ),
             ),
             const SizedBox(height: 16),

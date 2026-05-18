@@ -168,10 +168,10 @@ class _EditPostScreenState extends State<EditPostScreen> {
       lastDate: now.add(const Duration(days: 365)),
       builder: (context, child) => Theme(
         data: Theme.of(context).copyWith(
-          colorScheme: const ColorScheme.light(
-            primary: Color(0xFF0C5C2E),
+          colorScheme: ColorScheme.light(
+            primary: Theme.of(context).colorScheme.secondary,
             onPrimary: Colors.white,
-            surface: Color(0xFFF8F9FA),
+            surface: Theme.of(context).colorScheme.surface,
           ),
         ),
         child: child!,
@@ -242,14 +242,14 @@ class _EditPostScreenState extends State<EditPostScreen> {
     ).showSnackBar(SnackBar(content: Text(message)));
   }
 
-  Widget _buildLabel(String text) => Padding(
+  Widget _buildLabel(String text, BuildContext context) => Padding(
     padding: const EdgeInsets.only(bottom: 8),
     child: Text(
       text,
-      style: const TextStyle(
+      style: TextStyle(
         fontSize: 12,
         fontWeight: FontWeight.bold,
-        color: Colors.black54,
+        color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.6),
         letterSpacing: 1,
       ),
     ),
@@ -259,17 +259,24 @@ class _EditPostScreenState extends State<EditPostScreen> {
     required TextEditingController controller,
     required String hintText,
     required IconData prefixIcon,
+    required BuildContext context,
     int maxLines = 1,
   }) => TextField(
     controller: controller,
     maxLines: maxLines,
     style: const TextStyle(fontSize: 14),
     decoration: InputDecoration(
-      prefixIcon: Icon(prefixIcon, color: const Color(0xFF0C5C2E), size: 20),
+      prefixIcon: Icon(
+        prefixIcon,
+        color: Theme.of(context).colorScheme.secondary,
+        size: 20,
+      ),
       hintText: hintText,
-      hintStyle: const TextStyle(color: Colors.black38),
+      hintStyle: TextStyle(
+        color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.4),
+      ),
       filled: true,
-      fillColor: Colors.grey[200],
+      fillColor: Theme.of(context).colorScheme.surfaceContainerHighest,
       contentPadding: const EdgeInsets.symmetric(vertical: 14, horizontal: 12),
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(8),
@@ -280,25 +287,27 @@ class _EditPostScreenState extends State<EditPostScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final green = Theme.of(context).colorScheme.secondary;
+    final greenLight = Theme.of(
+      context,
+    ).colorScheme.primary.withValues(alpha: 0.15);
+    final fillColor = Theme.of(context).colorScheme.surfaceContainerHighest;
+
     return Scaffold(
-      appBar: AppBar(
-        backgroundColor: Color(0xFFF8F9FA),
-        title: Text("Edit your food"),
-      ),
-      backgroundColor: const Color(0xFFF8F9FA),
+      appBar: AppBar(title: const Text("Edit your food")),
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 24),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              _buildLabel('FOOD PHOTO'),
+              _buildLabel('FOOD PHOTO', context),
               GestureDetector(
                 onTap: _isUploadingImage ? null : _pickAndUploadImage,
                 child: Container(
                   height: 180,
                   decoration: BoxDecoration(
-                    color: Colors.white,
+                    color: Theme.of(context).colorScheme.surface,
                     borderRadius: BorderRadius.circular(12),
                     image: _pickedImage != null
                         ? DecorationImage(
@@ -308,17 +317,18 @@ class _EditPostScreenState extends State<EditPostScreen> {
                         : null,
                   ),
                   child: _isUploadingImage
-                      ? const Center(
+                      ? Center(
                           child: Column(
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              CircularProgressIndicator(
-                                color: Color(0xFF0C5C2E),
-                              ),
-                              SizedBox(height: 8),
+                              CircularProgressIndicator(color: green),
+                              const SizedBox(height: 8),
                               Text(
                                 'Uploading…',
-                                style: TextStyle(color: Colors.black54),
+                                style: TextStyle(
+                                  color: Theme.of(context).colorScheme.onSurface
+                                      .withValues(alpha: 0.6),
+                                ),
                               ),
                             ],
                           ),
@@ -327,16 +337,18 @@ class _EditPostScreenState extends State<EditPostScreen> {
                       ? Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            const Icon(
+                            Icon(
                               Icons.add_photo_alternate_outlined,
                               size: 44,
-                              color: Color(0xFF0C5C2E),
+                              color: green,
                             ),
                             const SizedBox(height: 8),
                             Text(
                               'Tap to add a photo',
                               style: TextStyle(
-                                color: Colors.black45,
+                                color: Theme.of(
+                                  context,
+                                ).colorScheme.onSurface.withValues(alpha: 0.5),
                                 fontSize: 13,
                               ),
                             ),
@@ -347,24 +359,26 @@ class _EditPostScreenState extends State<EditPostScreen> {
               ),
               const SizedBox(height: 24),
 
-              _buildLabel('FOOD NAME'),
+              _buildLabel('FOOD NAME', context),
               _buildTextField(
                 controller: _productNameController,
                 hintText: 'e.g. Homemade Adobo',
                 prefixIcon: Icons.fastfood_outlined,
+                context: context,
               ),
               const SizedBox(height: 20),
 
-              _buildLabel('DESCRIPTION'),
+              _buildLabel('DESCRIPTION', context),
               _buildTextField(
                 controller: _descriptionController,
                 hintText: 'Describe your food, portions, pickup instructions…',
                 prefixIcon: Icons.notes_outlined,
+                context: context,
                 maxLines: 4,
               ),
               const SizedBox(height: 20),
 
-              _buildLabel('EXPIRATION DATE'),
+              _buildLabel('EXPIRATION DATE', context),
               GestureDetector(
                 onTap: _pickExpirationDate,
                 child: Container(
@@ -373,14 +387,14 @@ class _EditPostScreenState extends State<EditPostScreen> {
                     vertical: 14,
                   ),
                   decoration: BoxDecoration(
-                    color: Colors.grey[200],
+                    color: fillColor,
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: Row(
                     children: [
-                      const Icon(
+                      Icon(
                         Icons.calendar_today_outlined,
-                        color: Color(0xFF0C5C2E),
+                        color: green,
                         size: 20,
                       ),
                       const SizedBox(width: 12),
@@ -393,8 +407,10 @@ class _EditPostScreenState extends State<EditPostScreen> {
                         style: TextStyle(
                           fontSize: 14,
                           color: _expirationDate == null
-                              ? Colors.black38
-                              : Colors.black87,
+                              ? Theme.of(
+                                  context,
+                                ).colorScheme.onSurface.withValues(alpha: 0.4)
+                              : Theme.of(context).colorScheme.onSurface,
                         ),
                       ),
                     ],
@@ -403,7 +419,7 @@ class _EditPostScreenState extends State<EditPostScreen> {
               ),
               const SizedBox(height: 24),
 
-              _buildLabel('PICKUP LOCATION'),
+              _buildLabel('PICKUP LOCATION', context),
               Container(
                 height: 220,
                 decoration: BoxDecoration(
@@ -443,15 +459,13 @@ class _EditPostScreenState extends State<EditPostScreen> {
                       ),
                       // Fixed center pin
                       _isLoadingLocation
-                          ? const Center(
-                              child: CircularProgressIndicator(
-                                color: Color(0xFF0C5C2E),
-                              ),
+                          ? Center(
+                              child: CircularProgressIndicator(color: green),
                             )
-                          : const Center(
+                          : Center(
                               child: Icon(
                                 Icons.location_on,
-                                color: Color(0xFF0C5C2E),
+                                color: green,
                                 size: 44,
                               ),
                             ),
@@ -462,13 +476,9 @@ class _EditPostScreenState extends State<EditPostScreen> {
                         child: FloatingActionButton.small(
                           backgroundColor: Colors.white,
                           onPressed: _determinePosition,
-                          child: const Icon(
-                            Icons.my_location,
-                            color: Color(0xFF0C5C2E),
-                          ),
+                          child: Icon(Icons.my_location, color: green),
                         ),
                       ),
-                      // Coordinates badge
                     ],
                   ),
                 ),
@@ -479,10 +489,11 @@ class _EditPostScreenState extends State<EditPostScreen> {
                 controller: _locationAddressController,
                 hintText: 'e.g. Blk 3 Lot 5, Mabini St, Los Baños',
                 prefixIcon: Icons.home_outlined,
+                context: context,
               ),
               const SizedBox(height: 24),
 
-              _buildLabel('TAGS'),
+              _buildLabel('TAGS', context),
               Wrap(
                 spacing: 10,
                 runSpacing: 12,
@@ -498,15 +509,11 @@ class _EditPostScreenState extends State<EditPostScreen> {
                       ),
                       decoration: BoxDecoration(
                         color: isSelected
-                            ? const Color(0xFFC0F4CD)
-                            : Colors.white,
+                            ? greenLight
+                            : Theme.of(context).colorScheme.surface,
                         borderRadius: BorderRadius.circular(20),
                         border: isSelected
-                            ? Border.all(
-                                color: const Color(
-                                  0xFF0C5C2E,
-                                ).withValues(alpha: 0.5),
-                              )
+                            ? Border.all(color: green.withValues(alpha: 0.5))
                             : Border.all(color: Colors.grey.shade300),
                       ),
                       child: Text(
@@ -514,8 +521,10 @@ class _EditPostScreenState extends State<EditPostScreen> {
                         style: TextStyle(
                           fontSize: 13,
                           color: isSelected
-                              ? const Color(0xFF0C5C2E)
-                              : Colors.black54,
+                              ? green
+                              : Theme.of(
+                                  context,
+                                ).colorScheme.onSurface.withValues(alpha: 0.6),
                           fontWeight: isSelected
                               ? FontWeight.bold
                               : FontWeight.normal,
@@ -527,12 +536,13 @@ class _EditPostScreenState extends State<EditPostScreen> {
               ),
               const SizedBox(height: 32),
 
+              // Edit button
               ElevatedButton(
                 onPressed: (_isSubmitting || _isUploadingImage)
                     ? null
                     : _submit,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF0C5C2E),
+                  backgroundColor: green,
                   disabledBackgroundColor: Colors.grey[300],
                   foregroundColor: Colors.white,
                   padding: const EdgeInsets.symmetric(vertical: 16),
@@ -558,9 +568,9 @@ class _EditPostScreenState extends State<EditPostScreen> {
                         ),
                       ),
               ),
-
               const SizedBox(height: 12),
 
+              // Delete button
               ElevatedButton(
                 onPressed: _isSubmitting
                     ? null

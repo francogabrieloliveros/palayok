@@ -186,7 +186,9 @@ class _PostWidgetState extends State<PostWidget> {
                                 ElevatedButton(
                                   onPressed: () => Navigator.pop(ctx, true),
                                   style: ElevatedButton.styleFrom(
-                                    backgroundColor: const Color(0xFF0C5C2E),
+                                    backgroundColor: Theme.of(
+                                      ctx,
+                                    ).colorScheme.secondary,
                                   ),
                                   child: const Text('Request'),
                                 ),

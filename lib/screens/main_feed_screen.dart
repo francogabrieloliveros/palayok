@@ -102,8 +102,10 @@ class _MainFeedState extends State<MainFeed> {
             stream: itemStream,
             builder: (context, snapshot) {
               if (snapshot.connectionState == ConnectionState.waiting) {
-                return const Center(
-                  child: CircularProgressIndicator(color: Color(0xFF0C5C2E)),
+                return Center(
+                  child: CircularProgressIndicator(
+                    color: Theme.of(context).colorScheme.secondary,
+                  ),
                 );
               }
               if (snapshot.hasError) {
@@ -244,6 +246,7 @@ class _MainFeedState extends State<MainFeed> {
   }
 
   void _showRadiusDialog(BuildContext context) {
+    final green = Theme.of(context).colorScheme.secondary;
     int tempRange = _userRange;
     showDialog(
       context: context,
@@ -255,10 +258,10 @@ class _MainFeedState extends State<MainFeed> {
             children: [
               Text(
                 '${tempRange}km',
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 28,
                   fontWeight: FontWeight.bold,
-                  color: Color(0xFF0C5C2E),
+                  color: green,
                 ),
               ),
               const SizedBox(height: 8),
@@ -267,7 +270,7 @@ class _MainFeedState extends State<MainFeed> {
                 min: 1,
                 max: 100,
                 divisions: 99,
-                activeColor: const Color(0xFF0C5C2E),
+                activeColor: green,
                 label: '${tempRange}km',
                 onChanged: (v) {
                   setDialogState(() => tempRange = v.round());
@@ -293,9 +296,7 @@ class _MainFeedState extends State<MainFeed> {
                 });
                 if (ctx.mounted) Navigator.pop(ctx);
               },
-              style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFF0C5C2E),
-              ),
+              style: ElevatedButton.styleFrom(backgroundColor: green),
               child: const Text('Apply'),
             ),
           ],

@@ -6,6 +6,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter_gemini/flutter_gemini.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'firebase_options.dart';
 import 'screens/login_screen.dart';
@@ -31,10 +32,43 @@ Future<void> main() async {
         ChangeNotifierProvider(create: (_) => ItemProvider()),
         ChangeNotifierProvider(create: (_) => RecipeProvider()),
         ChangeNotifierProvider(create: (_) => MessagingProvider()),
+        ChangeNotifierProvider(create: (_) => ThemeProvider()),
       ],
       child: const MyApp(),
     ),
   );
+}
+
+class ThemeProvider with ChangeNotifier {
+  ThemeMode _themeMode = ThemeMode.system;
+
+  ThemeMode get themeMode => _themeMode;
+
+  ThemeProvider() {
+    _loadTheme();
+  }
+
+  Future<void> _loadTheme() async {
+    final prefs = await SharedPreferences.getInstance();
+    final isDark = prefs.getBool('isDark');
+    if (isDark == null) {
+      _themeMode = ThemeMode.system;
+    } else {
+      _themeMode = isDark ? ThemeMode.dark : ThemeMode.light;
+    }
+    notifyListeners();
+  }
+
+  Future<void> setThemeMode(ThemeMode mode) async {
+    _themeMode = mode;
+    notifyListeners();
+    final prefs = await SharedPreferences.getInstance();
+    if (mode == ThemeMode.system) {
+      await prefs.remove('isDark');
+    } else {
+      await prefs.setBool('isDark', mode == ThemeMode.dark);
+    }
+  }
 }
 
 class MyApp extends StatelessWidget {
@@ -42,52 +76,94 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Elbites',
-      debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        fontFamily: GoogleFonts.inter().fontFamily,
-        scaffoldBackgroundColor: const Color(0xFFF8FAFC), // Neutral background
-        colorScheme: const ColorScheme.light(
-          primary: Color(0xFF22C55E), // Primary green
-          secondary: Color(0xFF14532D), // Secondary dark green
-          tertiary: Color(0xFF3D4A3D), // Tertiary salmon
-          surface: Colors.white,
-        ),
-        elevatedButtonTheme: ElevatedButtonThemeData(
-          style: ElevatedButton.styleFrom(
-            backgroundColor: const Color(0xFF14532D),
-            foregroundColor: Colors.white,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(8),
+    return Consumer<ThemeProvider>(
+      builder: (context, themeProv, _) {
+        return MaterialApp(
+          title: 'Palayok',
+          debugShowCheckedModeBanner: false,
+          themeMode: themeProv.themeMode,
+          theme: ThemeData(
+            fontFamily: GoogleFonts.inter().fontFamily,
+            scaffoldBackgroundColor: const Color(0xFFF8FAFC),
+            colorScheme: const ColorScheme.light(
+              primary: Color(0xFF22C55E),
+              secondary: Color(0xFF14532D),
+              tertiary: Color(0xFF3D4A3D),
+              surface: Colors.white,
+            ),
+            elevatedButtonTheme: ElevatedButtonThemeData(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: const Color(0xFF14532D),
+                foregroundColor: Colors.white,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(8),
+                ),
+              ),
+            ),
+            inputDecorationTheme: InputDecorationTheme(
+              filled: true,
+              fillColor: const Color(0xFFE2E8F0),
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(8),
+                borderSide: BorderSide.none,
+              ),
             ),
           ),
-        ),
-        inputDecorationTheme: InputDecorationTheme(
-          filled: true,
-          fillColor: const Color(0xFFE2E8F0),
-          border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(8),
-            borderSide: BorderSide.none,
-          ),
-        ),
-      ),
-      home: StreamBuilder<User?>(
-        stream: context.watch<ap.AuthProvider>().userStream,
-        builder: (context, snapshot) {
-          if (snapshot.connectionState == ConnectionState.waiting) {
-            return const Scaffold(
-              body: Center(
-                child: CircularProgressIndicator(color: Color(0xFF14532D)),
+          darkTheme: ThemeData(
+            fontFamily: GoogleFonts.inter().fontFamily,
+            brightness: Brightness.dark,
+            scaffoldBackgroundColor: const Color(0xFF121212),
+            appBarTheme: const AppBarTheme(
+              backgroundColor: Color(0xFF1E1E1E),
+              foregroundColor: Colors.white,
+              elevation: 0,
+            ),
+            colorScheme: const ColorScheme.dark(
+              brightness: Brightness.dark,
+              primary: Color(0xFF22C55E),
+              secondary: Color(0xFF22C55E),
+              tertiary: Color(0xFFB0B0B0),
+              surface: Color(0xFF1E1E1E),
+              onSurface: Color(0xFFE0E0E0),
+              onPrimary: Colors.black,
+              onSecondary: Colors.black,
+            ),
+            elevatedButtonTheme: ElevatedButtonThemeData(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: const Color(0xFF22C55E),
+                foregroundColor: Colors.black,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(8),
+                ),
               ),
-            );
-          }
-          if (snapshot.hasData) {
-            return const HomePage();
-          }
-          return const LoginScreen();
-        },
-      ),
+            ),
+            inputDecorationTheme: InputDecorationTheme(
+              filled: true,
+              fillColor: const Color(0xFF2C2C2C),
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(8),
+                borderSide: BorderSide.none,
+              ),
+            ),
+          ),
+          home: StreamBuilder<User?>(
+            stream: context.watch<ap.AuthProvider>().userStream,
+            builder: (context, snapshot) {
+              if (snapshot.connectionState == ConnectionState.waiting) {
+                return const Scaffold(
+                  body: Center(
+                    child: CircularProgressIndicator(color: Color(0xFF14532D)),
+                  ),
+                );
+              }
+              if (snapshot.hasData) {
+                return const HomePage();
+              }
+              return const LoginScreen();
+            },
+          ),
+        );
+      },
     );
   }
 }

@@ -275,31 +275,27 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
 
   // ── UI helpers ─────────────────────────────────────────────────────
 
-  static const _green = Color(0xFF0C5C2E);
-  static const _greenLight = Color(0xFFC0F4CD);
-  static const _bg = Color(0xFFF8F9FA);
-
-  Widget _sectionTitle(String text) => Padding(
+  Widget _sectionTitle(String text, BuildContext context) => Padding(
     padding: const EdgeInsets.only(top: 28, bottom: 12),
     child: Text(
       text,
-      style: const TextStyle(
+      style: TextStyle(
         fontSize: 13,
         fontWeight: FontWeight.w800,
         letterSpacing: 1.2,
-        color: _green,
+        color: Theme.of(context).colorScheme.secondary,
       ),
     ),
   );
 
-  Widget _fieldLabel(String text) => Padding(
+  Widget _fieldLabel(String text, BuildContext context) => Padding(
     padding: const EdgeInsets.only(bottom: 6),
     child: Text(
       text,
-      style: const TextStyle(
+      style: TextStyle(
         fontSize: 10,
         fontWeight: FontWeight.bold,
-        color: Colors.black54,
+        color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.6),
         letterSpacing: 1,
       ),
     ),
@@ -310,20 +306,24 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
   @override
   Widget build(BuildContext context) {
     final email = widget.userInfo['email'] ?? '';
+    final green = Theme.of(context).colorScheme.secondary;
+    final greenLight = Theme.of(
+      context,
+    ).colorScheme.primary.withValues(alpha: 0.15);
+    final fillColor = Theme.of(context).colorScheme.surfaceContainerHighest;
 
     return Scaffold(
-      backgroundColor: _bg,
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: _green),
+          icon: Icon(Icons.arrow_back, color: green),
           onPressed: () => Navigator.pop(context),
         ),
-        title: const Text(
+        title: Text(
           'Edit Profile',
           style: TextStyle(
-            color: _green,
+            color: green,
             fontWeight: FontWeight.bold,
             fontSize: 18,
           ),
@@ -371,7 +371,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                           child: Container(
                             padding: const EdgeInsets.all(6),
                             decoration: BoxDecoration(
-                              color: _green,
+                              color: green,
                               shape: BoxShape.circle,
                               border: Border.all(color: Colors.white, width: 2),
                             ),
@@ -408,20 +408,16 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
             ),
 
             // ── Personal Details ───────────────────────────────────
-            _sectionTitle('PERSONAL DETAILS'),
+            _sectionTitle('PERSONAL DETAILS', context),
 
-            _fieldLabel('USERNAME'),
+            _fieldLabel('USERNAME', context),
             TextField(
               controller: _usernameController,
               style: const TextStyle(fontSize: 14),
               decoration: InputDecoration(
-                prefixIcon: const Icon(
-                  Icons.person_outline,
-                  color: _green,
-                  size: 20,
-                ),
+                prefixIcon: Icon(Icons.person_outline, color: green, size: 20),
                 filled: true,
-                fillColor: Colors.grey[200],
+                fillColor: fillColor,
                 contentPadding: const EdgeInsets.symmetric(vertical: 14),
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(8),
@@ -431,16 +427,16 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
             ),
             const SizedBox(height: 16),
 
-            _fieldLabel('EMAIL ADDRESS'),
+            _fieldLabel('EMAIL ADDRESS', context),
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
               decoration: BoxDecoration(
-                color: Colors.grey[200],
+                color: fillColor,
                 borderRadius: BorderRadius.circular(8),
               ),
               child: Row(
                 children: [
-                  const Icon(Icons.mail_outline, color: _green, size: 20),
+                  Icon(Icons.mail_outline, color: green, size: 20),
                   const SizedBox(width: 12),
                   Text(
                     email,
@@ -451,7 +447,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
             ),
             const SizedBox(height: 16),
 
-            _fieldLabel('LOCATION'),
+            _fieldLabel('LOCATION', context),
             // Interactive map picker
             Container(
               height: 200,
@@ -496,13 +492,11 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                     ),
                     // Fixed center pin
                     _isLoadingLocation
-                        ? const Center(
-                            child: CircularProgressIndicator(color: _green),
-                          )
-                        : const Center(
+                        ? Center(child: CircularProgressIndicator(color: green))
+                        : Center(
                             child: Icon(
                               Icons.location_on,
-                              color: _green,
+                              color: green,
                               size: 44,
                             ),
                           ),
@@ -513,7 +507,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                       child: FloatingActionButton.small(
                         backgroundColor: Colors.white,
                         onPressed: _determinePosition,
-                        child: const Icon(Icons.my_location, color: _green),
+                        child: Icon(Icons.my_location, color: green),
                       ),
                     ),
                   ],
@@ -526,15 +520,19 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
               controller: _locationController,
               style: const TextStyle(fontSize: 13),
               decoration: InputDecoration(
-                prefixIcon: const Icon(
+                prefixIcon: Icon(
                   Icons.location_on_outlined,
-                  color: _green,
+                  color: green,
                   size: 20,
                 ),
                 hintText: 'Address (auto-filled from map)',
-                hintStyle: const TextStyle(color: Colors.black38),
+                hintStyle: TextStyle(
+                  color: Theme.of(
+                    context,
+                  ).colorScheme.onSurface.withValues(alpha: 0.4),
+                ),
                 filled: true,
-                fillColor: Colors.grey[200],
+                fillColor: fillColor,
                 contentPadding: const EdgeInsets.symmetric(vertical: 14),
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(8),
@@ -544,7 +542,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
             ),
 
             // ── Food Preferences ───────────────────────────────────
-            _sectionTitle('FOOD PREFERENCES'),
+            _sectionTitle('FOOD PREFERENCES', context),
             Wrap(
               spacing: 10,
               runSpacing: 12,
@@ -559,11 +557,13 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                       vertical: 10,
                     ),
                     decoration: BoxDecoration(
-                      color: isSelected ? _greenLight : Colors.white,
+                      color: isSelected
+                          ? greenLight
+                          : Theme.of(context).colorScheme.surface,
                       borderRadius: BorderRadius.circular(20),
                       border: Border.all(
                         color: isSelected
-                            ? _green.withValues(alpha: 0.5)
+                            ? green.withValues(alpha: 0.5)
                             : Colors.grey.shade300,
                       ),
                     ),
@@ -574,7 +574,10 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                           tag,
                           style: TextStyle(
                             fontSize: 13,
-                            color: isSelected ? _green : Colors.black54,
+                            color: isSelected
+                                ? green
+                                : Theme.of(context).colorScheme.onSurface
+                                      .withValues(alpha: 0.6),
                             fontWeight: isSelected
                                 ? FontWeight.bold
                                 : FontWeight.normal,
@@ -582,7 +585,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                         ),
                         if (isSelected) ...[
                           const SizedBox(width: 4),
-                          const Icon(Icons.check, size: 14, color: _green),
+                          Icon(Icons.check, size: 14, color: green),
                         ] else ...[
                           const SizedBox(width: 4),
                           Icon(
@@ -599,18 +602,18 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
             ),
 
             // ── Notification Settings ──────────────────────────────
-            _sectionTitle('NOTIFICATION SETTINGS'),
+            _sectionTitle('NOTIFICATION SETTINGS', context),
             _buildSwitch('Suggestions', _notifySuggestions, (v) {
               setState(() => _notifySuggestions = v);
-            }),
+            }, context),
             const Divider(height: 1),
             _buildSwitch('Requests', _notifyRequests, (v) {
               setState(() => _notifyRequests = v);
-            }),
+            }, context),
             const Divider(height: 1),
             _buildSwitch('Pickup', _notifyPickup, (v) {
               setState(() => _notifyPickup = v);
-            }),
+            }, context),
 
             const SizedBox(height: 32),
 
@@ -618,7 +621,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
             ElevatedButton(
               onPressed: (_isSaving || _isUploadingImage) ? null : _save,
               style: ElevatedButton.styleFrom(
-                backgroundColor: _green,
+                backgroundColor: green,
                 disabledBackgroundColor: Colors.grey[300],
                 foregroundColor: Colors.white,
                 padding: const EdgeInsets.symmetric(vertical: 16),
@@ -651,7 +654,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
             OutlinedButton(
               onPressed: () => Navigator.pop(context),
               style: OutlinedButton.styleFrom(
-                foregroundColor: Colors.black87,
+                foregroundColor: Theme.of(context).colorScheme.onSurface,
                 padding: const EdgeInsets.symmetric(vertical: 16),
                 side: BorderSide(color: Colors.grey.shade400),
                 shape: RoundedRectangleBorder(
@@ -671,7 +674,17 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
     );
   }
 
-  Widget _buildSwitch(String label, bool value, ValueChanged<bool> onChanged) {
+  Widget _buildSwitch(
+    String label,
+    bool value,
+    ValueChanged<bool> onChanged,
+    BuildContext context,
+  ) {
+    final green = Theme.of(context).colorScheme.secondary;
+    final greenLight = Theme.of(
+      context,
+    ).colorScheme.primary.withValues(alpha: 0.15);
+
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 8),
       child: Row(
@@ -679,13 +692,16 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
         children: [
           Text(
             label,
-            style: const TextStyle(fontSize: 15, color: Colors.black87),
+            style: TextStyle(
+              fontSize: 15,
+              color: Theme.of(context).colorScheme.onSurface,
+            ),
           ),
           Switch(
             value: value,
             onChanged: onChanged,
-            activeThumbColor: _green,
-            activeTrackColor: _greenLight,
+            activeThumbColor: green,
+            activeTrackColor: greenLight,
           ),
         ],
       ),
