@@ -111,15 +111,7 @@ class FirebaseItemAPI {
     try {
       await db.runTransaction((txn) async {
         final itemRef = db.collection('items').doc(itemId);
-        final itemSnap = await txn.get(itemRef);
-        final ownerId = itemSnap.data()?['ownerId'];
-
         txn.update(itemRef, {'status': 'reserved'});
-
-        if (ownerId != null) {
-          final userRef = db.collection('users').doc(ownerId);
-          txn.update(userRef, {'sharedAmount': FieldValue.increment(1)});
-        }
       });
       return null;
     } catch (e) {
@@ -152,7 +144,18 @@ class FirebaseItemAPI {
   // Receiver scans item and completes transaction - set status to 'completed'.
   Future<String?> completeTransaction(String itemId) async {
     try {
-      await db.collection('items').doc(itemId).update({'status': 'completed'});
+      await db.runTransaction((txn) async {
+        final itemRef = db.collection('items').doc(itemId);
+        final itemSnap = await txn.get(itemRef);
+        final ownerId = itemSnap.data()?['ownerId'];
+
+        txn.update(itemRef, {'status': 'completed'});
+
+        if (ownerId != null) {
+          final userRef = db.collection('users').doc(ownerId);
+          txn.update(userRef, {'sharedAmount': FieldValue.increment(1)});
+        }
+      });
       return null;
     } catch (e) {
       return e.toString();
