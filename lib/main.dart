@@ -6,6 +6,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter_gemini/flutter_gemini.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'firebase_options.dart';
 import 'screens/login_screen.dart';
@@ -43,9 +44,30 @@ class ThemeProvider with ChangeNotifier {
 
   ThemeMode get themeMode => _themeMode;
 
-  void setThemeMode(ThemeMode mode) {
+  ThemeProvider() {
+    _loadTheme();
+  }
+
+  Future<void> _loadTheme() async {
+    final prefs = await SharedPreferences.getInstance();
+    final isDark = prefs.getBool('isDark');
+    if (isDark == null) {
+      _themeMode = ThemeMode.system;
+    } else {
+      _themeMode = isDark ? ThemeMode.dark : ThemeMode.light;
+    }
+    notifyListeners();
+  }
+
+  Future<void> setThemeMode(ThemeMode mode) async {
     _themeMode = mode;
     notifyListeners();
+    final prefs = await SharedPreferences.getInstance();
+    if (mode == ThemeMode.system) {
+      await prefs.remove('isDark');
+    } else {
+      await prefs.setBool('isDark', mode == ThemeMode.dark);
+    }
   }
 }
 
@@ -89,16 +111,26 @@ class MyApp extends StatelessWidget {
           ),
           darkTheme: ThemeData(
             fontFamily: GoogleFonts.inter().fontFamily,
-            scaffoldBackgroundColor: const Color(0xFF0F1A0F),
+            brightness: Brightness.dark,
+            scaffoldBackgroundColor: const Color(0xFF121212),
+            appBarTheme: const AppBarTheme(
+              backgroundColor: Color(0xFF1E1E1E),
+              foregroundColor: Colors.white,
+              elevation: 0,
+            ),
             colorScheme: const ColorScheme.dark(
+              brightness: Brightness.dark,
               primary: Color(0xFF22C55E),
-              secondary: Color(0xFF4ADE80),
-              tertiary: Color(0xFF86EFAC),
-              surface: Color(0xFF1A2E1A),
+              secondary: Color(0xFF22C55E),
+              tertiary: Color(0xFFB0B0B0),
+              surface: Color(0xFF1E1E1E),
+              onSurface: Color(0xFFE0E0E0),
+              onPrimary: Colors.black,
+              onSecondary: Colors.black,
             ),
             elevatedButtonTheme: ElevatedButtonThemeData(
               style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFF4ADE80),
+                backgroundColor: const Color(0xFF22C55E),
                 foregroundColor: Colors.black,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(8),
@@ -107,7 +139,7 @@ class MyApp extends StatelessWidget {
             ),
             inputDecorationTheme: InputDecorationTheme(
               filled: true,
-              fillColor: const Color(0xFF1E2D1E),
+              fillColor: const Color(0xFF2C2C2C),
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(8),
                 borderSide: BorderSide.none,
