@@ -80,7 +80,10 @@ class _QRcodeScreenState extends State<QRcodeScreen> {
               _infoRow('Reserved by', '@${_claimerUsername ?? '…'}'),
               _infoRow('Status', 'Reserved'),
               _infoRow('Pickup at', widget.item.locationAddress),
-              _infoRow('Expires', widget.item.expirationDate.toLocal().toString().split(' ')[0],),
+              _infoRow(
+                'Expires',
+                widget.item.expirationDate.toLocal().toString().split(' ')[0],
+              ),
             ],
           ),
         ),

@@ -29,7 +29,8 @@ class FirebaseItemAPI {
                 (item) =>
                     item.ownerId != uid &&
                     item.status != 'reserved' &&
-                    item.status != 'pending',
+                    item.status != 'pending' &&
+                    item.status != 'completed',
               )
               .toList(),
         );

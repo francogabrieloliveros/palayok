@@ -78,7 +78,7 @@ class _FaceVerificationScreenState extends State<FaceVerificationScreen> {
       final xFile = await _cameraController!.takePicture();
       final inputImage = InputImage.fromFilePath(xFile.path);
       final faces = await _faceDetector.processImage(inputImage);
-      
+
       if (faces.isEmpty) {
         if (!mounted) return;
         ScaffoldMessenger.of(context).showSnackBar(

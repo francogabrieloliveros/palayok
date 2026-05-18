@@ -259,31 +259,40 @@ class _ReservationsScreenState extends State<ReservationsScreen>
                 // Actions
                 if (isClaimer)
                   isPending
-                    ? IconButton(
-                        onPressed: () => _withdrawRequest(item),
-                        icon: Icon(Icons.cancel_outlined, color: Colors.red.shade400),
-                        tooltip: 'Withdraw request',
-                      )
-                    : Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          IconButton(
-                            onPressed: () => Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (_) => const QRScannerScreen(),
+                      ? IconButton(
+                          onPressed: () => _withdrawRequest(item),
+                          icon: Icon(
+                            Icons.cancel_outlined,
+                            color: Colors.red.shade400,
+                          ),
+                          tooltip: 'Withdraw request',
+                        )
+                      : Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            IconButton(
+                              onPressed: () => Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (_) => const QRScannerScreen(),
+                                ),
                               ),
+                              icon: const Icon(
+                                Icons.qr_code_scanner,
+                                color: Color(0xFF0C5C2E),
+                              ),
+                              tooltip: 'Scan QR',
                             ),
-                            icon: const Icon(Icons.qr_code_scanner, color: _green),
-                            tooltip: 'Scan QR',
-                          ),
-                          IconButton(
-                            onPressed: () => _withdrawRequest(item),
-                            icon: Icon(Icons.cancel_outlined, color: Colors.red.shade400),
-                            tooltip: 'Cancel reservation',
-                          ),
-                        ],
-                      )
+                            IconButton(
+                              onPressed: () => _withdrawRequest(item),
+                              icon: Icon(
+                                Icons.cancel_outlined,
+                                color: Colors.red.shade400,
+                              ),
+                              tooltip: 'Cancel reservation',
+                            ),
+                          ],
+                        )
                 else if (isPending)
                   // Owner sees Accept + Reject for pending requests
                   Row(
@@ -315,12 +324,18 @@ class _ReservationsScreenState extends State<ReservationsScreen>
                             builder: (_) => QRcodeScreen(item: item),
                           ),
                         ),
-                        icon: const Icon(Icons.qr_code, color: _green),
+                        icon: const Icon(
+                          Icons.qr_code,
+                          color: Color(0xFF0C5C2E),
+                        ),
                         tooltip: 'Show QR code',
                       ),
                       IconButton(
                         onPressed: () => _rejectRequest(item),
-                        icon: Icon(Icons.cancel_outlined, color: Colors.red.shade400),
+                        icon: Icon(
+                          Icons.cancel_outlined,
+                          color: Colors.red.shade400,
+                        ),
                         tooltip: 'Cancel reservation',
                       ),
                     ],

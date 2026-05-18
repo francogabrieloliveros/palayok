@@ -76,10 +76,7 @@ class _QRScannerScreenState extends State<QRScannerScreen> {
     setState(() => _isProcessing = false);
     _scannerController.start();
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(message),
-        backgroundColor: Colors.red.shade600,
-      ),
+      SnackBar(content: Text(message), backgroundColor: Colors.red.shade600),
     );
   }
 
@@ -95,9 +92,7 @@ class _QRScannerScreenState extends State<QRScannerScreen> {
             Text('Transaction Complete'),
           ],
         ),
-        content: const Text(
-          'The reservation has been successfully completed!',
-        ),
+        content: const Text('The reservation has been successfully completed!'),
         actions: [
           ElevatedButton(
             onPressed: () {
@@ -122,10 +117,7 @@ class _QRScannerScreenState extends State<QRScannerScreen> {
       ),
       body: Stack(
         children: [
-          MobileScanner(
-            controller: _scannerController,
-            onDetect: _onDetect,
-          ),
+          MobileScanner(controller: _scannerController, onDetect: _onDetect),
           // Overlay with scan window
           Center(
             child: Container(
