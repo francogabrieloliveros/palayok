@@ -86,12 +86,13 @@ class _PreferencesScreenState extends State<PreferencesScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final green = Theme.of(context).colorScheme.secondary;
+    final greenLight = Theme.of(context).colorScheme.primary.withValues(alpha: 0.15);
     return Scaffold(
-      backgroundColor: const Color(0xFFF8F9FA),
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
-        iconTheme: const IconThemeData(color: Colors.black87),
+        iconTheme: IconThemeData(color: Theme.of(context).colorScheme.onSurface)
       ),
       body: SafeArea(
         child: Padding(
@@ -99,24 +100,24 @@ class _PreferencesScreenState extends State<PreferencesScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const Text(
-                'ELBITES',
+              Text(
+                'PALAYOK',
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: 28,
                   fontWeight: FontWeight.w900,
                   letterSpacing: -1,
-                  color: Color(0xFF0C5C2E),
+                  color: green,
                 ),
               ),
               const SizedBox(height: 16),
-              const Text(
+              Text(
                 'Food Preferences',
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: 22,
                   fontWeight: FontWeight.bold,
-                  color: Colors.black87,
+                  color: Theme.of(context).colorScheme.onSurface,
                 ),
               ),
               const SizedBox(height: 48),
@@ -137,14 +138,12 @@ class _PreferencesScreenState extends State<PreferencesScreen> {
                         ),
                         decoration: BoxDecoration(
                           color: isSelected
-                              ? const Color(0xFFC0F4CD)
-                              : Colors.white,
+                              ? greenLight
+                              : Theme.of(context).colorScheme.surface,
                           borderRadius: BorderRadius.circular(20),
                           border: isSelected
                               ? Border.all(
-                                  color: const Color(
-                                    0xFF0C5C2E,
-                                  ).withValues(alpha: 0.5),
+                                  color: green.withValues(alpha: 0.5),
                                   width: 1,
                                 )
                               : Border.all(color: Colors.transparent),
@@ -153,8 +152,8 @@ class _PreferencesScreenState extends State<PreferencesScreen> {
                           tag,
                           style: TextStyle(
                             color: isSelected
-                                ? const Color(0xFF0C5C2E)
-                                : Colors.black87,
+                                ? green
+                                : Theme.of(context).colorScheme.onSurface,
                             fontWeight: isSelected
                                 ? FontWeight.bold
                                 : FontWeight.normal,
@@ -169,7 +168,7 @@ class _PreferencesScreenState extends State<PreferencesScreen> {
               ElevatedButton(
                 onPressed: _savePreferences,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF0C5C2E),
+                  backgroundColor: green,
                   foregroundColor: Colors.white,
                   padding: const EdgeInsets.symmetric(vertical: 16),
                   shape: RoundedRectangleBorder(
