@@ -93,18 +93,20 @@ class _LocationScreenState extends State<LocationScreen> {
     );
   }
 
-  Widget _buildRangeButton(int range, String label) {
+  Widget _buildRangeButton(int range, String label, BuildContext context) {
+    final green = Theme.of(context).colorScheme.secondary;
+    final greenLight = Theme.of(context).colorScheme.primary.withValues(alpha: 0.15);
     bool isSelected = _selectedRange == range;
     return GestureDetector(
       onTap: () => setState(() => _selectedRange = range),
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
         decoration: BoxDecoration(
-          color: isSelected ? const Color(0xFFC0F4CD) : Colors.white,
+          color: isSelected ? greenLight : Theme.of(context).colorScheme.surface,
           borderRadius: BorderRadius.circular(20),
           border: isSelected
               ? Border.all(
-                  color: const Color(0xFF0C5C2E).withValues(alpha: 0.5),
+                  color: green.withValues(alpha: 0.5),
                   width: 1,
                 )
               : null,
@@ -113,7 +115,7 @@ class _LocationScreenState extends State<LocationScreen> {
           label,
           style: TextStyle(
             fontWeight: FontWeight.bold,
-            color: isSelected ? const Color(0xFF0C5C2E) : Colors.black87,
+            color: isSelected ? green : Theme.of(context).colorScheme.onSurface,
           ),
         ),
       ),
@@ -122,12 +124,12 @@ class _LocationScreenState extends State<LocationScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final green = Theme.of(context).colorScheme.secondary;
     return Scaffold(
-      backgroundColor: const Color(0xFFF8F9FA),
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
-        iconTheme: const IconThemeData(color: Colors.black87),
+        iconTheme: IconThemeData(color: Theme.of(context).colorScheme.onSurface),
       ),
       body: SafeArea(
         child: Padding(
@@ -135,24 +137,24 @@ class _LocationScreenState extends State<LocationScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const Text(
-                'ELBITES',
+              Text(
+                'PALAYOK',
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: 28,
                   fontWeight: FontWeight.w900,
                   letterSpacing: -1,
-                  color: Color(0xFF0C5C2E),
+                  color: green,
                 ),
               ),
               const SizedBox(height: 16),
-              const Text(
+              Text(
                 'Location',
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: 22,
                   fontWeight: FontWeight.bold,
-                  color: Colors.black87,
+                  color: Theme.of(context).colorScheme.onSurface,
                 ),
               ),
               const SizedBox(height: 32),
@@ -161,7 +163,7 @@ class _LocationScreenState extends State<LocationScreen> {
               Expanded(
                 child: Container(
                   decoration: BoxDecoration(
-                    color: Colors.grey[200],
+                    color: Theme.of(context).colorScheme.surfaceContainerHighest,
                     borderRadius: BorderRadius.circular(20),
                     boxShadow: [
                       BoxShadow(
@@ -196,15 +198,15 @@ class _LocationScreenState extends State<LocationScreen> {
                         ),
 
                         _isLoadingLocation
-                            ? const Center(
+                            ? Center(
                                 child: CircularProgressIndicator(
-                                  color: Color(0xFF0C5C2E),
+                                  color: green,
                                 ),
                               )
-                            : const Center(
+                            : Center(
                                 child: Icon(
                                   Icons.location_on,
-                                  color: Color(0xFF0C5C2E),
+                                  color: green,
                                   size: 48,
                                 ),
                               ),
@@ -217,9 +219,9 @@ class _LocationScreenState extends State<LocationScreen> {
                             mini: true,
                             backgroundColor: Colors.white,
                             onPressed: _determinePosition,
-                            child: const Icon(
+                            child: Icon(
                               Icons.my_location,
-                              color: Color(0xFF0C5C2E),
+                              color: green,
                             ),
                           ),
                         ),
@@ -230,13 +232,13 @@ class _LocationScreenState extends State<LocationScreen> {
               ),
 
               const SizedBox(height: 32),
-              const Text(
+              Text(
                 'Suggestions Range',
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.bold,
-                  color: Colors.black87,
+                  color: Theme.of(context).colorScheme.onSurface,
                 ),
               ),
               const SizedBox(height: 16),
@@ -244,9 +246,9 @@ class _LocationScreenState extends State<LocationScreen> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
-                  _buildRangeButton(1, '1km'),
-                  _buildRangeButton(10, '10km'),
-                  _buildRangeButton(100, '100km'),
+                  _buildRangeButton(1, '1km', context),
+                  _buildRangeButton(10, '10km', context),
+                  _buildRangeButton(100, '100km', context),
                 ],
               ),
 
@@ -254,7 +256,7 @@ class _LocationScreenState extends State<LocationScreen> {
               ElevatedButton(
                 onPressed: _continue,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF0C5C2E),
+                  backgroundColor: green,
                   foregroundColor: Colors.white,
                   padding: const EdgeInsets.symmetric(vertical: 16),
                   shape: RoundedRectangleBorder(
