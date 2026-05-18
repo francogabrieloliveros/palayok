@@ -141,7 +141,8 @@ class FirebaseNotificationAPI {
           id: '',
           type: 'pickup',
           title: 'Request accepted!',
-          body: 'Your request for "${item.productName}" has been accepted. Coordinate with the owner for pickup.',
+          body:
+              'Your request for "${item.productName}" has been accepted. Coordinate with the owner for pickup.',
           itemId: item.id,
           createdAt: DateTime.now(),
         ),

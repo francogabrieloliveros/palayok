@@ -51,10 +51,7 @@ class NotificationProvider with ChangeNotifier {
     required String claimerUid,
     required ItemModel item,
   }) async {
-    await _service.sendAcceptedNotification(
-      claimerUid: claimerUid,
-      item: item,
-    );
+    await _service.sendAcceptedNotification(claimerUid: claimerUid, item: item);
   }
 
   Future<void> markAsRead(String notificationId) async {

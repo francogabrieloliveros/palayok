@@ -81,9 +81,9 @@ class _QRScannerScreenState extends State<QRScannerScreen> {
     if (!mounted) return;
     setState(() => _isProcessing = false);
     _scannerController.start();
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(message)),
-    );
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(message)));
   }
 
   void _showSuccess() {

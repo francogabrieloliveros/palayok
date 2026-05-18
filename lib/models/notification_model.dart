@@ -2,7 +2,8 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 
 class NotificationModel {
   final String id;
-  final String type; // Kind of notification: ("suggestion", "request", "pickup")
+  final String
+  type; // Kind of notification: ("suggestion", "request", "pickup")
   final String title;
   final String body;
   final String itemId;
@@ -30,7 +31,10 @@ class NotificationModel {
     };
   }
 
-  factory NotificationModel.fromMap(Map<String, dynamic> map, String documentId) {
+  factory NotificationModel.fromMap(
+    Map<String, dynamic> map,
+    String documentId,
+  ) {
     return NotificationModel(
       id: documentId,
       type: map['type'] ?? 'suggestion',

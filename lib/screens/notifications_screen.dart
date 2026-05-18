@@ -164,14 +164,11 @@ class _NotificationsScreenState extends State<NotificationsScreen>
             : Theme.of(context).colorScheme.surface,
         borderRadius: BorderRadius.circular(12),
         border: Border.all(
-          color: isUnread
-              ? green.withValues(alpha: 0.3)
-              : Colors.grey.shade200,
+          color: isUnread ? green.withValues(alpha: 0.3) : Colors.grey.shade200,
         ),
       ),
       child: ListTile(
-        contentPadding:
-            const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
         leading: Container(
           width: 42,
           height: 42,
@@ -197,10 +194,9 @@ class _NotificationsScreenState extends State<NotificationsScreen>
               notif.body,
               style: TextStyle(
                 fontSize: 13,
-                color: Theme.of(context)
-                    .colorScheme
-                    .onSurface
-                    .withValues(alpha: 0.7),
+                color: Theme.of(
+                  context,
+                ).colorScheme.onSurface.withValues(alpha: 0.7),
               ),
             ),
             const SizedBox(height: 4),
@@ -215,8 +211,7 @@ class _NotificationsScreenState extends State<NotificationsScreen>
             ? Container(
                 width: 8,
                 height: 8,
-                decoration:
-                    BoxDecoration(color: green, shape: BoxShape.circle),
+                decoration: BoxDecoration(color: green, shape: BoxShape.circle),
               )
             : null,
         onTap: () {

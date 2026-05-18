@@ -174,7 +174,8 @@ class _PostWidgetState extends State<PostWidget> {
                         onPressed: () async {
                           final itemProv = context.read<ItemProvider>();
                           final authProv = context.read<AuthProvider>();
-                          final notifProv = context.read<NotificationProvider>();
+                          final notifProv = context
+                              .read<NotificationProvider>();
                           final messenger = ScaffoldMessenger.of(context);
 
                           final confirm = await showDialog<bool>(
@@ -205,12 +206,18 @@ class _PostWidgetState extends State<PostWidget> {
 
                           if (confirm != true || !mounted) return;
 
-                          final claimerUid = FirebaseAuthAPI.auth.currentUser!.uid;
-                          final error = await itemProv.claimItem(widget.item.id, claimerUid);
+                          final claimerUid =
+                              FirebaseAuthAPI.auth.currentUser!.uid;
+                          final error = await itemProv.claimItem(
+                            widget.item.id,
+                            claimerUid,
+                          );
 
                           if (error == null && mounted) {
-                            final claimerUsername = await authProv.getUsername(claimerUid);
-                            
+                            final claimerUsername = await authProv.getUsername(
+                              claimerUid,
+                            );
+
                             if (!context.mounted) return;
                             notifProv.onItemRequested(
                               ownerUid: widget.item.ownerId,
