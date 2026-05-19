@@ -1,10 +1,14 @@
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 
 class PushNotificationService {
   static final FirebaseMessaging _messaging = FirebaseMessaging.instance;
   static final FirebaseFirestore _db = FirebaseFirestore.instance;
+
+  static final FlutterLocalNotificationsPlugin _localNotifications =
+      FlutterLocalNotificationsPlugin();
 
   /// Call once on app start — requests permission and saves token
   static Future<void> initialize() async {
@@ -15,6 +19,16 @@ class PushNotificationService {
       sound: true,
     );
 
+    const androidSettings = AndroidInitializationSettings('@mipmap/ic_launcher');
+    const initSettings = InitializationSettings(android: androidSettings);
+    await _localNotifications.initialize(initSettings);
+
+    const channel = AndroidNotificationChannel(
+      'default_channel',
+      'General Notifications',
+      importance: Importance.high,
+    );
+
     // Save token to Firestore
     await _saveToken();
 
@@ -23,8 +37,22 @@ class PushNotificationService {
 
     // Handle foreground messages (app is open)
     FirebaseMessaging.onMessage.listen((RemoteMessage message) {
-      print('Foreground message received: ${message.notification?.title}');
-      // In-app notifications already handle this — no extra UI needed
+      final notification = message.notification;
+      if (notification == null) return;
+
+      _localNotifications.show(
+        notification.hashCode,
+        notification.title,
+        notification.body,
+        const NotificationDetails(
+          android: AndroidNotificationDetails(
+            'default_channel',
+            'General Notifications',
+            importance: Importance.high,
+            priority: Priority.high,
+          ),
+        ),
+      );
     });
   }
 
