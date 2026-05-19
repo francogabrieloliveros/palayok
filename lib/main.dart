@@ -41,7 +41,9 @@ Future<void> main() async {
   runApp(
     MultiProvider(
       providers: [
-        ChangeNotifierProvider(create: (_) => ap.AuthProvider(hasSeenOnboarding: hasSeenOnboarding)),
+        ChangeNotifierProvider(
+          create: (_) => ap.AuthProvider(hasSeenOnboarding: hasSeenOnboarding),
+        ),
         ChangeNotifierProvider(create: (_) => ItemProvider()),
         ChangeNotifierProvider(create: (_) => RecipeProvider()),
         ChangeNotifierProvider(create: (_) => MessagingProvider()),
@@ -175,7 +177,9 @@ class MyApp extends StatelessWidget {
               if (snapshot.hasData) {
                 return const HomePage();
               }
-              final dynamicHasSeen = context.watch<ap.AuthProvider>().hasSeenOnboarding;
+              final dynamicHasSeen = context
+                  .watch<ap.AuthProvider>()
+                  .hasSeenOnboarding;
               return dynamicHasSeen
                   ? const LoginScreen()
                   : const OnboardingScreen();

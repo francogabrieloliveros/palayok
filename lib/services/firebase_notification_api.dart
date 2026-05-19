@@ -193,6 +193,42 @@ class FirebaseNotificationAPI {
     }
   }
 
+  // Notifies claimer about rejection
+  Future<void> sendRejectedNotification({
+    required String claimerUid,
+    required ItemModel item,
+  }) async {
+    try {
+      final claimerDoc = await db.collection('users').doc(claimerUid).get();
+      if (!(claimerDoc.data()?['notifyPickup'] ?? true)) return;
+
+      await _writeNotification(
+        claimerUid,
+        NotificationModel(
+          id: '',
+          type: 'pickup',
+          title: 'Request declined',
+          body:
+              'Your request for "${item.productName}" was not accepted by the owner.',
+          itemId: item.id,
+          createdAt: DateTime.now(),
+        ),
+      );
+
+      final fcmToken = claimerDoc.data()?['fcmToken'] as String?;
+      if (fcmToken != null && fcmToken.isNotEmpty) {
+        await PushNotificationService.sendPushNotification(
+          targetFcmToken: fcmToken,
+          title: 'Request declined',
+          body:
+              'Your request for "${item.productName}" was not accepted by the owner.',
+        );
+      }
+    } catch (e) {
+      // Silent fail
+    }
+  }
+
   // Mark a single notification as read.
   Future<void> markAsRead(String uid, String notificationId) async {
     try {

@@ -72,6 +72,16 @@ class FirebaseAuthAPI {
   }
 
   Future<void> signOut() async {
+    try {
+      final uid = auth.currentUser?.uid;
+      if (uid != null) {
+        await db.collection('users').doc(uid).update({
+          'fcmToken': FieldValue.delete(),
+        });
+      }
+    } catch (e) {
+      // Silent catch to ensure signOut still proceeds even if network/db update fails
+    }
     await auth.signOut();
   }
 

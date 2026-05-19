@@ -477,7 +477,16 @@ class _ReservationsScreenState extends State<ReservationsScreen>
 
     if (confirm != true || !mounted) return;
 
+    final claimerUid = item.claimerId;
     await itemProv.rejectClaim(item.id);
+
+    if (claimerUid != null && mounted) {
+      context.read<NotificationProvider>().onClaimRejected(
+        claimerUid: claimerUid,
+        item: item,
+      );
+    }
+
     messenger.showSnackBar(const SnackBar(content: Text('Request rejected.')));
   }
 

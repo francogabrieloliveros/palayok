@@ -54,6 +54,13 @@ class NotificationProvider with ChangeNotifier {
     await _service.sendAcceptedNotification(claimerUid: claimerUid, item: item);
   }
 
+  Future<void> onClaimRejected({
+    required String claimerUid,
+    required ItemModel item,
+  }) async {
+    await _service.sendRejectedNotification(claimerUid: claimerUid, item: item);
+  }
+
   Future<void> markAsRead(String notificationId) async {
     final uid = _uid;
     if (uid == null) return;

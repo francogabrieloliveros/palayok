@@ -19,7 +19,8 @@ class AuthProvider with ChangeNotifier {
     notifyListeners();
   }
 
-  AuthProvider({bool hasSeenOnboarding = false}) : _hasSeenOnboarding = hasSeenOnboarding {
+  AuthProvider({bool hasSeenOnboarding = false})
+    : _hasSeenOnboarding = hasSeenOnboarding {
     authService = FirebaseAuthAPI();
     uStream = authService.getUser();
   }
