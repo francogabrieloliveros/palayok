@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:shared_preferences/shared_preferences.dart';
-import 'package:cmsc23/screens/login_screen.dart';
+import 'package:provider/provider.dart';
+import 'package:cmsc23/providers/auth_provider.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 
 class OnboardingScreen extends StatefulWidget {
@@ -15,13 +15,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   bool _isLastPage = false;
 
   void _finishOnboarding(BuildContext context) async {
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setBool('hasSeenOnboarding', true);
-
-    if (!context.mounted) return;
-    Navigator.of(
-      context,
-    ).pushReplacement(MaterialPageRoute(builder: (_) => const LoginScreen()));
+    context.read<AuthProvider>().setHasSeenOnboarding(true);
   }
 
   @override

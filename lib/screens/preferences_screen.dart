@@ -2,7 +2,6 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../providers/auth_provider.dart';
-import 'home_page_screen.dart';
 
 class PreferencesScreen extends StatefulWidget {
   final String username;
@@ -76,11 +75,7 @@ class _PreferencesScreenState extends State<PreferencesScreen> {
         context,
       ).showSnackBar(SnackBar(content: Text(error)));
     } else {
-      Navigator.pushAndRemoveUntil(
-        context,
-        MaterialPageRoute(builder: (context) => const HomePage()),
-        (route) => false,
-      );
+      Navigator.of(context).popUntil((route) => route.isFirst);
     }
   }
 

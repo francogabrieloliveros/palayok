@@ -1,11 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import '../services/firebase_auth_api.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import '../models/user_model.dart';
 
 class AuthProvider with ChangeNotifier {
   late FirebaseAuthAPI authService;
   late Stream<User?> uStream;
+  bool _hasSeenOnboarding;
+
+  bool get hasSeenOnboarding => _hasSeenOnboarding;
 
   Stream<List<UserModel>>? _leaderboardStream;
   Stream<List<UserModel>>? get leaderboardStream => _leaderboardStream;
@@ -15,12 +19,19 @@ class AuthProvider with ChangeNotifier {
     notifyListeners();
   }
 
-  AuthProvider() {
+  AuthProvider({bool hasSeenOnboarding = false}) : _hasSeenOnboarding = hasSeenOnboarding {
     authService = FirebaseAuthAPI();
     uStream = authService.getUser();
   }
 
   Stream<User?> get userStream => uStream;
+
+  Future<void> setHasSeenOnboarding(bool value) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool('hasSeenOnboarding', value);
+    _hasSeenOnboarding = value;
+    notifyListeners();
+  }
 
   void fetchAuthentication() {
     uStream = authService.getUser();
