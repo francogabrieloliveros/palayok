@@ -61,8 +61,19 @@ class FirebaseNotificationAPI {
         if (uid == item.ownerId) continue;
 
         final userPrefs = List<String>.from(data['preferences'] ?? []);
-        final hasTagOverlap = item.tags.any((tag) => userPrefs.contains(tag));
-        if (!hasTagOverlap) continue;
+        final itemHasNoTags = item.tags.isEmpty;
+        final userHasNoPrefs = userPrefs.isEmpty;
+
+        if (userHasNoPrefs) {
+          // User wants everything — let it through
+        } else if (itemHasNoTags) {
+          // User has preferences but item has no tags — skip
+          continue;
+        } else {
+          // Both have tags/prefs — check overlap
+          final hasTagOverlap = item.tags.any((tag) => userPrefs.contains(tag));
+          if (!hasTagOverlap) continue;
+        }
 
         // Check proximity
         final userLat = data['latitude']?.toDouble();
