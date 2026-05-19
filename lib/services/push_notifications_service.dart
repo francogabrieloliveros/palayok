@@ -6,6 +6,7 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:flutter/foundation.dart';
 
 class PushNotificationService {
   static final FirebaseMessaging _messaging = FirebaseMessaging.instance;
@@ -114,14 +115,14 @@ class PushNotificationService {
       );
 
       if (response.statusCode == 200) {
-        print('Push notification sent successfully to $targetFcmToken');
+        debugPrint('Push notification sent successfully to $targetFcmToken');
       } else {
-        print('Failed to send push notification: ${response.body}');
+        debugPrint('Failed to send push notification: ${response.body}');
       }
 
       client.close();
     } catch (e) {
-      print('Error sending push notification: $e');
+      debugPrint('Error sending push notification: $e');
     }
   }
 }
