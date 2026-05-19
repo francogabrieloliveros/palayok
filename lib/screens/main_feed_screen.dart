@@ -90,6 +90,15 @@ class _MainFeedState extends State<MainFeed> {
     return items;
   }
 
+  Future<void> _handleRefresh() async {
+    await _loadUserLocation();
+    if (mounted) {
+      context.read<ItemProvider>().fetchItems();
+    }
+    // Small delay for UI feedback
+    await Future.delayed(const Duration(milliseconds: 500));
+  }
+
   @override
   Widget build(BuildContext context) {
     final itemStream = context.watch<ItemProvider>().itemStream;
@@ -98,56 +107,85 @@ class _MainFeedState extends State<MainFeed> {
     return SafeArea(
       child: Stack(
         children: [
-          StreamBuilder<List<ItemModel>>(
-            stream: itemStream,
-            builder: (context, snapshot) {
-              if (snapshot.connectionState == ConnectionState.waiting) {
-                return Center(
-                  child: CircularProgressIndicator(
-                    color: Theme.of(context).colorScheme.secondary,
-                  ),
-                );
-              }
-              if (snapshot.hasError) {
-                return Center(child: Text('Error: ${snapshot.error}'));
-              }
-              if (!snapshot.hasData || snapshot.data!.isEmpty) {
-                return const Center(child: Text('No posts yet.'));
-              }
-
-              final items = _applyFilters(snapshot.data!);
-
-              if (items.isEmpty) {
-                return Center(
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 32),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Icon(
-                          Icons.location_off_outlined,
-                          size: 48,
-                          color: Colors.grey.shade400,
-                        ),
-                        const SizedBox(height: 12),
-                        Text(
-                          _selectedFilter == 'All types'
-                              ? 'No posts within ${_userRange}km of your location.'
-                              : 'No "$_selectedFilter" posts within ${_userRange}km.',
-                          textAlign: TextAlign.center,
-                          style: const TextStyle(color: Colors.grey),
-                        ),
-                      ],
+          RefreshIndicator(
+            onRefresh: _handleRefresh,
+            color: Theme.of(context).colorScheme.primary,
+            child: StreamBuilder<List<ItemModel>>(
+              stream: itemStream,
+              builder: (context, snapshot) {
+                if (snapshot.connectionState == ConnectionState.waiting) {
+                  return Center(
+                    child: CircularProgressIndicator(
+                      color: Theme.of(context).colorScheme.secondary,
                     ),
-                  ),
-                );
-              }
+                  );
+                }
+                if (snapshot.hasError) {
+                  return ListView(
+                    physics: const AlwaysScrollableScrollPhysics(),
+                    children: [
+                      SizedBox(
+                        height: MediaQuery.of(context).size.height * 0.6,
+                        child: Center(child: Text('Error: ${snapshot.error}')),
+                      ),
+                    ],
+                  );
+                }
+                if (!snapshot.hasData || snapshot.data!.isEmpty) {
+                  return ListView(
+                    physics: const AlwaysScrollableScrollPhysics(),
+                    children: [
+                      SizedBox(
+                        height: MediaQuery.of(context).size.height * 0.6,
+                        child: const Center(child: Text('No posts yet.')),
+                      ),
+                    ],
+                  );
+                }
 
-              return ListView.builder(
-                itemCount: items.length,
-                itemBuilder: (context, idx) => PostWidget(item: items[idx]),
-              );
-            },
+                final items = _applyFilters(snapshot.data!);
+
+                if (items.isEmpty) {
+                  return ListView(
+                    physics: const AlwaysScrollableScrollPhysics(),
+                    children: [
+                      SizedBox(
+                        height: MediaQuery.of(context).size.height * 0.6,
+                        child: Center(
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 32),
+                            child: Column(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Icon(
+                                  Icons.location_off_outlined,
+                                  size: 48,
+                                  color: Colors.grey.shade400,
+                                ),
+                                const SizedBox(height: 12),
+                                Text(
+                                  _selectedFilter == 'All types'
+                                      ? 'No posts within ${_userRange}km of your location.'
+                                      : 'No "$_selectedFilter" posts within ${_userRange}km.',
+                                  textAlign: TextAlign.center,
+                                  style: const TextStyle(color: Colors.grey),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  );
+                }
+
+                return ListView.builder(
+                  physics: const AlwaysScrollableScrollPhysics(),
+                  itemCount: items.length,
+                  itemBuilder: (context, idx) => PostWidget(item: items[idx]),
+                );
+              },
+            ),
           ),
           // Filter button
           Positioned(

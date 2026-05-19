@@ -107,11 +107,14 @@ class FirebaseItemAPI {
   }
 
   /// Owner accepts the request — sets status to 'reserved'.
-  Future<String?> acceptClaim(String itemId) async {
+  Future<String?> acceptClaim(String itemId, DateTime meetupTime) async {
     try {
       await db.runTransaction((txn) async {
         final itemRef = db.collection('items').doc(itemId);
-        txn.update(itemRef, {'status': 'reserved'});
+        txn.update(itemRef, {
+          'status': 'reserved',
+          'meetupTime': meetupTime.toIso8601String(),
+        });
       });
       return null;
     } catch (e) {

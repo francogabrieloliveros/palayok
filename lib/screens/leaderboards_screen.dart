@@ -76,36 +76,59 @@ class _LeaderboardsScreenState extends State<LeaderboardsScreen> {
       {'emoji': '🍎', 'label': 'Fruitful', 'range': '50+'},
     ];
 
-    return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 16),
-      padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
-        color: Theme.of(context).colorScheme.primary.withValues(alpha: 0.15),
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceAround,
-        children: badges
-            .map(
-              (b) => Column(
-                children: [
-                  Text(b['emoji']!, style: const TextStyle(fontSize: 20)),
-                  const SizedBox(height: 2),
-                  Text(
-                    b['label']!,
-                    style: const TextStyle(
-                      fontSize: 11,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                  Text(
-                    b['range']!,
-                    style: TextStyle(fontSize: 10, color: Colors.grey.shade600),
-                  ),
+    return SizedBox(
+      height: 80,
+      child: ListView.separated(
+        padding: const EdgeInsets.symmetric(horizontal: 16),
+        scrollDirection: Axis.horizontal,
+        itemCount: badges.length,
+        separatorBuilder: (context, index) => const SizedBox(width: 12),
+        itemBuilder: (ctx, i) {
+          final b = badges[i];
+          return Container(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                colors: [
+                  Theme.of(context).colorScheme.primary.withValues(alpha: 0.2),
+                  Theme.of(context).colorScheme.primary.withValues(alpha: 0.05),
                 ],
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
               ),
-            )
-            .toList(),
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(
+                color: Theme.of(
+                  context,
+                ).colorScheme.primary.withValues(alpha: 0.1),
+              ),
+            ),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(b['emoji']!, style: const TextStyle(fontSize: 18)),
+                    const SizedBox(width: 6),
+                    Text(
+                      b['label']!,
+                      style: const TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  '${b['range']} shares',
+                  style: TextStyle(fontSize: 10, color: Colors.grey.shade600),
+                ),
+              ],
+            ),
+          );
+        },
       ),
     );
   }
@@ -250,15 +273,18 @@ class _LeaderboardsScreenState extends State<LeaderboardsScreen> {
       Colors.brown.shade300,
     ];
 
-    return Padding(
+    return Container(
+      color: isTopThree
+          ? rankColors[index].withValues(alpha: 0.05)
+          : Colors.transparent,
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
       child: Row(
         children: [
           // Rank number or trophy for top 3
           SizedBox(
-            width: 48,
+            width: 32,
             child: isTopThree
-                ? Icon(Icons.emoji_events, color: rankColors[index], size: 22)
+                ? Icon(Icons.emoji_events, color: rankColors[index], size: 24)
                 : Text(
                     '${index + 1}',
                     style: TextStyle(
@@ -268,6 +294,23 @@ class _LeaderboardsScreenState extends State<LeaderboardsScreen> {
                     ),
                   ),
           ),
+          // Avatar
+          CircleAvatar(
+            radius: 20,
+            backgroundColor: Theme.of(
+              context,
+            ).colorScheme.surfaceContainerHighest,
+            backgroundImage:
+                (user.profileImageUrl != null &&
+                    user.profileImageUrl!.isNotEmpty)
+                ? NetworkImage(user.profileImageUrl!)
+                : null,
+            child:
+                (user.profileImageUrl == null || user.profileImageUrl!.isEmpty)
+                ? Icon(Icons.person, color: Colors.grey.shade400)
+                : null,
+          ),
+          const SizedBox(width: 14),
           // Username and badge
           Expanded(
             child: Column(
@@ -277,10 +320,10 @@ class _LeaderboardsScreenState extends State<LeaderboardsScreen> {
                   '@${user.username}',
                   style: const TextStyle(
                     fontSize: 15,
-                    fontWeight: FontWeight.w600,
+                    fontWeight: FontWeight.w700,
                   ),
                 ),
-                const SizedBox(height: 2),
+                const SizedBox(height: 4),
                 Row(
                   children: [
                     Text(badge['emoji']!, style: const TextStyle(fontSize: 12)),
@@ -299,12 +342,21 @@ class _LeaderboardsScreenState extends State<LeaderboardsScreen> {
             ),
           ),
           // Share count
-          Text(
-            '${user.sharedAmount}',
-            style: TextStyle(
-              fontSize: 18,
-              fontWeight: FontWeight.bold,
-              color: Theme.of(context).colorScheme.secondary,
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+            decoration: BoxDecoration(
+              color: Theme.of(
+                context,
+              ).colorScheme.primary.withValues(alpha: 0.1),
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: Text(
+              '${user.sharedAmount}',
+              style: TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.bold,
+                color: Theme.of(context).colorScheme.primary,
+              ),
             ),
           ),
         ],

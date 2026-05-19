@@ -64,8 +64,8 @@ class ItemProvider with ChangeNotifier {
     return error;
   }
 
-  Future<String?> acceptClaim(String itemId) async {
-    String? error = await itemService.acceptClaim(itemId);
+  Future<String?> acceptClaim(String itemId, DateTime meetupTime) async {
+    String? error = await itemService.acceptClaim(itemId, meetupTime);
     notifyListeners();
     return error;
   }

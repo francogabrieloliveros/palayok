@@ -8,6 +8,7 @@ import 'package:cmsc23/services/firebase_auth_api.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:cmsc23/screens/qrcode_screen.dart';
 import 'package:cmsc23/screens/qrscanner_screen.dart';
+import 'package:cmsc23/services/push_notifications_service.dart';
 
 class ReservationsScreen extends StatefulWidget {
   const ReservationsScreen({super.key});
@@ -387,7 +388,41 @@ class _ReservationsScreenState extends State<ReservationsScreen>
     final itemProv = context.read<ItemProvider>();
     final messenger = ScaffoldMessenger.of(context);
 
-    final error = await itemProv.acceptClaim(item.id);
+    // Pick Meetup Date
+    final date = await showDatePicker(
+      context: context,
+      initialDate: DateTime.now(),
+      firstDate: DateTime.now(),
+      lastDate: DateTime.now().add(const Duration(days: 30)),
+      helpText: 'Select Meetup Date',
+    );
+    if (date == null || !mounted) return;
+
+    // Pick Meetup Time
+    final time = await showTimePicker(
+      context: context,
+      initialTime: TimeOfDay.now(),
+      helpText: 'Select Meetup Time',
+    );
+    if (time == null || !mounted) return;
+
+    final meetupTime = DateTime(
+      date.year,
+      date.month,
+      date.day,
+      time.hour,
+      time.minute,
+    );
+
+    // Ensure meetup time is in the future
+    if (meetupTime.isBefore(DateTime.now())) {
+      messenger.showSnackBar(
+        const SnackBar(content: Text('Meetup time must be in the future.')),
+      );
+      return;
+    }
+
+    final error = await itemProv.acceptClaim(item.id, meetupTime);
 
     if (error != null) {
       messenger.showSnackBar(
@@ -395,6 +430,12 @@ class _ReservationsScreenState extends State<ReservationsScreen>
       );
       return;
     }
+
+    // Schedule local pickup reminder
+    await PushNotificationService.schedulePickupReminder(
+      item.productName,
+      meetupTime,
+    );
 
     // Notify the claimer their request was accepted
     if (item.claimerId != null && mounted) {

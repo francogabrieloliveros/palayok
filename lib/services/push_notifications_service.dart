@@ -7,6 +7,8 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter/foundation.dart';
+import 'package:timezone/data/latest_all.dart' as tz;
+import 'package:timezone/timezone.dart' as tz;
 
 class PushNotificationService {
   static final FirebaseMessaging _messaging = FirebaseMessaging.instance;
@@ -17,6 +19,7 @@ class PushNotificationService {
 
   /// Call once on app start — requests permission and saves token
   static Future<void> initialize() async {
+    tz.initializeTimeZones();
     // Request permission (required for iOS, recommended for Android 13+)
     await _messaging.requestPermission(alert: true, badge: true, sound: true);
 
@@ -77,6 +80,37 @@ class PushNotificationService {
     debugPrint('FCM token refreshed for user $uid');
   }
 
+  static Future<void> schedulePickupReminder(
+    String itemName,
+    DateTime meetupTime,
+  ) async {
+    final scheduledTime = meetupTime.subtract(const Duration(hours: 1));
+
+    // If the scheduled time is in the past, don't schedule
+    if (scheduledTime.isBefore(DateTime.now())) return;
+
+    final tzDateTime = tz.TZDateTime.from(scheduledTime, tz.local);
+
+    await _localNotifications.zonedSchedule(
+      itemName.hashCode, // Unique ID per item
+      'Pickup Reminder',
+      'You have a pickup for "$itemName" in 1 hour!',
+      tzDateTime,
+      const NotificationDetails(
+        android: AndroidNotificationDetails(
+          'pickup_channel',
+          'Pickup Reminders',
+          importance: Importance.high,
+          priority: Priority.high,
+        ),
+      ),
+      androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
+      uiLocalNotificationDateInterpretation:
+          UILocalNotificationDateInterpretation.absoluteTime,
+    );
+    debugPrint('Scheduled pickup reminder for $tzDateTime');
+  }
+
   /// Sends a push notification to a specific FCM token
   static Future<void> sendPushNotification({
     required String targetFcmToken,
@@ -118,6 +152,19 @@ class PushNotificationService {
         debugPrint('Push notification sent successfully to $targetFcmToken');
       } else {
         debugPrint('Failed to send push notification: ${response.body}');
+
+        // Automatically clean up dead tokens
+        if (response.body.contains('UNREGISTERED')) {
+          final snapshot = await _db
+              .collection('users')
+              .where('fcmToken', isEqualTo: targetFcmToken)
+              .get();
+
+          for (var doc in snapshot.docs) {
+            await doc.reference.update({'fcmToken': FieldValue.delete()});
+          }
+          debugPrint('Successfully removed unregistered token from Firestore.');
+        }
       }
 
       client.close();

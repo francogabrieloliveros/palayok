@@ -12,6 +12,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'firebase_options.dart';
 import 'screens/login_screen.dart';
 import 'screens/home_page_screen.dart';
+import 'screens/onboarding_screen.dart';
 import 'providers/auth_provider.dart' as ap;
 import 'providers/item_provider.dart';
 import 'providers/messaging_provider.dart';
@@ -34,6 +35,9 @@ Future<void> main() async {
 
   FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
 
+  final prefs = await SharedPreferences.getInstance();
+  final hasSeenOnboarding = prefs.getBool('hasSeenOnboarding') ?? false;
+
   runApp(
     MultiProvider(
       providers: [
@@ -44,7 +48,7 @@ Future<void> main() async {
         ChangeNotifierProvider(create: (_) => ThemeProvider()),
         ChangeNotifierProvider(create: (_) => NotificationProvider()),
       ],
-      child: const MyApp(),
+      child: MyApp(hasSeenOnboarding: hasSeenOnboarding),
     ),
   );
 }
@@ -82,7 +86,9 @@ class ThemeProvider with ChangeNotifier {
 }
 
 class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+  final bool hasSeenOnboarding;
+
+  const MyApp({super.key, required this.hasSeenOnboarding});
 
   @override
   Widget build(BuildContext context) {
@@ -106,7 +112,7 @@ class MyApp extends StatelessWidget {
                 backgroundColor: const Color(0xFF14532D),
                 foregroundColor: Colors.white,
                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(8),
+                  borderRadius: BorderRadius.circular(28),
                 ),
               ),
             ),
@@ -114,7 +120,7 @@ class MyApp extends StatelessWidget {
               filled: true,
               fillColor: const Color(0xFFE2E8F0),
               border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(8),
+                borderRadius: BorderRadius.circular(16),
                 borderSide: BorderSide.none,
               ),
             ),
@@ -143,7 +149,7 @@ class MyApp extends StatelessWidget {
                 backgroundColor: const Color(0xFF22C55E),
                 foregroundColor: Colors.black,
                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(8),
+                  borderRadius: BorderRadius.circular(28),
                 ),
               ),
             ),
@@ -151,7 +157,7 @@ class MyApp extends StatelessWidget {
               filled: true,
               fillColor: const Color(0xFF2C2C2C),
               border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(8),
+                borderRadius: BorderRadius.circular(16),
                 borderSide: BorderSide.none,
               ),
             ),
@@ -169,7 +175,9 @@ class MyApp extends StatelessWidget {
               if (snapshot.hasData) {
                 return const HomePage();
               }
-              return const LoginScreen();
+              return hasSeenOnboarding
+                  ? const LoginScreen()
+                  : const OnboardingScreen();
             },
           ),
         );

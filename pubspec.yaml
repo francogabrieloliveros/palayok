@@ -57,6 +57,8 @@ dependencies:
   firebase_messaging: ^16.2.0
   flutter_local_notifications: ^18.0.0
   googleapis_auth: ^2.3.1
+  timezone: ^0.10.1
+  smooth_page_indicator: ^2.0.1
 
 dev_dependencies:
   flutter_test:

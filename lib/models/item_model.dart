@@ -12,6 +12,7 @@ class ItemModel {
   final String locationAddress; // new
   final double latitude; // new
   final double longitude; // new
+  final DateTime? meetupTime;
 
   ItemModel({
     required this.id,
@@ -27,6 +28,7 @@ class ItemModel {
     required this.locationAddress, // new
     required this.latitude, // new
     required this.longitude, // new
+    this.meetupTime,
   });
 
   Map<String, dynamic> toMap() {
@@ -43,6 +45,7 @@ class ItemModel {
       'locationAddress': locationAddress, // new
       'latitude': latitude, // new
       'longitude': longitude, // new
+      'meetupTime': meetupTime?.toIso8601String(),
     };
   }
 
@@ -61,6 +64,9 @@ class ItemModel {
       locationAddress: map['locationAddress'] ?? '', // new
       latitude: (map['latitude'] ?? 0.0).toDouble(), // new
       longitude: (map['longitude'] ?? 0.0).toDouble(), // new
+      meetupTime: map['meetupTime'] != null
+          ? DateTime.parse(map['meetupTime'])
+          : null,
     );
   }
 }
