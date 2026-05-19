@@ -17,13 +17,11 @@ class PushNotificationService {
   /// Call once on app start — requests permission and saves token
   static Future<void> initialize() async {
     // Request permission (required for iOS, recommended for Android 13+)
-    await _messaging.requestPermission(
-      alert: true,
-      badge: true,
-      sound: true,
-    );
+    await _messaging.requestPermission(alert: true, badge: true, sound: true);
 
-    const androidSettings = AndroidInitializationSettings('@mipmap/ic_launcher');
+    const androidSettings = AndroidInitializationSettings(
+      '@mipmap/ic_launcher',
+    );
     const initSettings = InitializationSettings(android: androidSettings);
     await _localNotifications.initialize(initSettings);
 
@@ -86,10 +84,12 @@ class PushNotificationService {
   }) async {
     try {
       // Load the service account from assets
-      final serviceAccountJson =
-          await rootBundle.loadString('assets/service_account.json');
-      final credentials =
-          ServiceAccountCredentials.fromJson(serviceAccountJson);
+      final serviceAccountJson = await rootBundle.loadString(
+        'assets/service_account.json',
+      );
+      final credentials = ServiceAccountCredentials.fromJson(
+        serviceAccountJson,
+      );
 
       // Request authorization scopes for FCM
       final scopes = ['https://www.googleapis.com/auth/firebase.messaging'];
@@ -103,11 +103,8 @@ class PushNotificationService {
       final payload = {
         'message': {
           'token': targetFcmToken,
-          'notification': {
-            'title': title,
-            'body': body,
-          },
-        }
+          'notification': {'title': title, 'body': body},
+        },
       };
 
       final response = await client.post(
@@ -121,7 +118,7 @@ class PushNotificationService {
       } else {
         print('Failed to send push notification: ${response.body}');
       }
-      
+
       client.close();
     } catch (e) {
       print('Error sending push notification: $e');
