@@ -7,6 +7,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:timezone/data/latest_all.dart' as tz;
 import 'package:timezone/timezone.dart' as tz;
 
@@ -20,6 +21,15 @@ class PushNotificationService {
   /// Call once on app start — requests permission and saves token
   static Future<void> initialize() async {
     tz.initializeTimeZones();
+    try {
+      final String timeZoneName =
+          (await FlutterTimezone.getLocalTimezone()).identifier;
+      tz.setLocalLocation(tz.getLocation(timeZoneName));
+      debugPrint('Detected and set local timezone: $timeZoneName');
+    } catch (e) {
+      debugPrint('Could not get local timezone: $e');
+    }
+
     // Request permission (required for iOS, recommended for Android 13+)
     await _messaging.requestPermission(alert: true, badge: true, sound: true);
 
@@ -84,17 +94,23 @@ class PushNotificationService {
     String itemName,
     DateTime meetupTime,
   ) async {
-    final scheduledTime = meetupTime.subtract(const Duration(hours: 1));
+    var scheduledTime = meetupTime.subtract(const Duration(hours: 1));
+    var notificationBody = 'You have a pickup for "$itemName" in 1 hour!';
 
-    // If the scheduled time is in the past, don't schedule
-    if (scheduledTime.isBefore(DateTime.now())) return;
+    // If the 1-hour-prior scheduled time is in the past, but the meetup itself is still in the future:
+    if (scheduledTime.isBefore(DateTime.now())) {
+      if (meetupTime.isBefore(DateTime.now())) return; // Meetup is already in the past
+      // Less than 1 hour away: schedule for 2 seconds in the future
+      scheduledTime = DateTime.now().add(const Duration(seconds: 2));
+      notificationBody = 'You have an upcoming pickup for "$itemName" soon!';
+    }
 
     final tzDateTime = tz.TZDateTime.from(scheduledTime, tz.local);
 
     await _localNotifications.zonedSchedule(
       itemName.hashCode, // Unique ID per item
       'Pickup Reminder',
-      'You have a pickup for "$itemName" in 1 hour!',
+      notificationBody,
       tzDateTime,
       const NotificationDetails(
         android: AndroidNotificationDetails(
