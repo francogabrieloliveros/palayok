@@ -2,6 +2,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:geolocator/geolocator.dart';
 import '../models/notification_model.dart';
 import '../models/item_model.dart';
+import 'push_notifications_service.dart';
 
 class FirebaseNotificationAPI {
   static final FirebaseFirestore db = FirebaseFirestore.instance;
@@ -103,6 +104,16 @@ class FirebaseNotificationAPI {
             createdAt: DateTime.now(),
           ),
         );
+
+        // Send Push Notification
+        final fcmToken = data['fcmToken'] as String?;
+        if (fcmToken != null && fcmToken.isNotEmpty) {
+          await PushNotificationService.sendPushNotification(
+            targetFcmToken: fcmToken,
+            title: 'New item near you!',
+            body: '"${item.productName}" was just posted near your area.',
+          );
+        }
       }
     } catch (e) {
       // Silent fail
@@ -132,6 +143,15 @@ class FirebaseNotificationAPI {
           createdAt: DateTime.now(),
         ),
       );
+
+      final fcmToken = ownerDoc.data()?['fcmToken'] as String?;
+      if (fcmToken != null && fcmToken.isNotEmpty) {
+        await PushNotificationService.sendPushNotification(
+          targetFcmToken: fcmToken,
+          title: 'Someone requested your item!',
+          body: '@$claimerusername wants "${item.productName}".',
+        );
+      }
     } catch (e) {
       // Silent fail
     }
@@ -158,6 +178,16 @@ class FirebaseNotificationAPI {
           createdAt: DateTime.now(),
         ),
       );
+
+      final fcmToken = claimerDoc.data()?['fcmToken'] as String?;
+      if (fcmToken != null && fcmToken.isNotEmpty) {
+        await PushNotificationService.sendPushNotification(
+          targetFcmToken: fcmToken,
+          title: 'Request accepted!',
+          body:
+              'Your request for "${item.productName}" has been accepted. Coordinate with the owner for pickup.',
+        );
+      }
     } catch (e) {
       // Silent fail
     }

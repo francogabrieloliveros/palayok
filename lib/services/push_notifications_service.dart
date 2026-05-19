@@ -1,3 +1,7 @@
+import 'dart:convert';
+import 'package:flutter/services.dart';
+import 'package:googleapis_auth/auth_io.dart';
+import 'package:http/http.dart' as http;
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -72,5 +76,55 @@ class PushNotificationService {
     if (uid == null) return;
     await _db.collection('users').doc(uid).update({'fcmToken': token});
     print('FCM token refreshed for user $uid');
+  }
+
+  /// Sends a push notification to a specific FCM token
+  static Future<void> sendPushNotification({
+    required String targetFcmToken,
+    required String title,
+    required String body,
+  }) async {
+    try {
+      // Load the service account from assets
+      final serviceAccountJson =
+          await rootBundle.loadString('assets/service_account.json');
+      final credentials =
+          ServiceAccountCredentials.fromJson(serviceAccountJson);
+
+      // Request authorization scopes for FCM
+      final scopes = ['https://www.googleapis.com/auth/firebase.messaging'];
+      final client = await clientViaServiceAccount(credentials, scopes);
+
+      final projectId = credentials.projectId;
+      final url =
+          'https://fcm.googleapis.com/v1/projects/$projectId/messages:send';
+
+      // FCM HTTP v1 API payload
+      final payload = {
+        'message': {
+          'token': targetFcmToken,
+          'notification': {
+            'title': title,
+            'body': body,
+          },
+        }
+      };
+
+      final response = await client.post(
+        Uri.parse(url),
+        headers: {'Content-Type': 'application/json'},
+        body: jsonEncode(payload),
+      );
+
+      if (response.statusCode == 200) {
+        print('Push notification sent successfully to $targetFcmToken');
+      } else {
+        print('Failed to send push notification: ${response.body}');
+      }
+      
+      client.close();
+    } catch (e) {
+      print('Error sending push notification: $e');
+    }
   }
 }
