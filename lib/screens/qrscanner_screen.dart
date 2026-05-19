@@ -95,7 +95,9 @@ class _QRScannerScreenState extends State<QRScannerScreen> {
           children: [
             Icon(Icons.check_circle, color: _green),
             SizedBox(width: 8),
-            Text('Transaction Complete'),
+            Flexible(
+              child: Text('Transaction Complete'),
+            ),
           ],
         ),
         content: const Text('The reservation has been successfully completed!'),
