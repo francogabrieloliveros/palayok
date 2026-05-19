@@ -16,10 +16,11 @@ import 'providers/auth_provider.dart' as ap;
 import 'providers/item_provider.dart';
 import 'providers/messaging_provider.dart';
 import 'providers/notification_provider.dart';
+import 'package:flutter/foundation.dart';
 
 @pragma('vm:entry-point')
 Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
-  print('Background message: ${message.notification?.title}');
+  debugPrint('Background message: ${message.notification?.title}');
 }
 
 Future<void> main() async {

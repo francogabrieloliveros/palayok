@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'package:flutter/services.dart';
 import 'package:googleapis_auth/auth_io.dart';
-import 'package:http/http.dart' as http;
+// import 'package:http/http.dart' as http;
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -26,11 +26,11 @@ class PushNotificationService {
     const initSettings = InitializationSettings(android: androidSettings);
     await _localNotifications.initialize(initSettings);
 
-    const channel = AndroidNotificationChannel(
-      'default_channel',
-      'General Notifications',
-      importance: Importance.high,
-    );
+    // const channel = AndroidNotificationChannel(
+    //   'default_channel',
+    //   'General Notifications',
+    //   importance: Importance.high,
+    // );
 
     // Save token to Firestore
     await _saveToken();
@@ -67,14 +67,14 @@ class PushNotificationService {
     if (token == null) return;
 
     await _db.collection('users').doc(uid).update({'fcmToken': token});
-    print('FCM token saved for user $uid');
+    debugPrint('FCM token saved for user $uid');
   }
 
   static Future<void> _updateToken(String token) async {
     final uid = FirebaseAuth.instance.currentUser?.uid;
     if (uid == null) return;
     await _db.collection('users').doc(uid).update({'fcmToken': token});
-    print('FCM token refreshed for user $uid');
+    debugPrint('FCM token refreshed for user $uid');
   }
 
   /// Sends a push notification to a specific FCM token
