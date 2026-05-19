@@ -8,6 +8,7 @@ import 'package:cmsc23/screens/reservations_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:cmsc23/screens/default_app_bar.dart';
 import 'package:provider/provider.dart';
+import 'package:cmsc23/services/push_notifications_service.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -31,6 +32,7 @@ class _HomePageState extends State<HomePage> {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       context.read<NotificationProvider>().fetchNotifications();
+      PushNotificationService.initialize();
     });
   }
 

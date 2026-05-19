@@ -15,6 +15,7 @@ class UserModel {
   final bool notifySuggestions;
   final bool notifyRequests;
   final bool notifyPickup;
+  final String? fcmToken;
 
   UserModel({
     required this.uid,
@@ -31,6 +32,7 @@ class UserModel {
     this.notifySuggestions = true,
     this.notifyRequests = true,
     this.notifyPickup = true,
+    this.fcmToken,
   });
 
   Map<String, dynamic> toMap() {
@@ -49,6 +51,7 @@ class UserModel {
       'notifySuggestions': notifySuggestions,
       'notifyRequests': notifyRequests,
       'notifyPickup': notifyPickup,
+      'fcmToken': fcmToken,
     };
   }
 
@@ -68,6 +71,7 @@ class UserModel {
       notifySuggestions: map['notifySuggestions'] ?? true,
       notifyRequests: map['notifyRequests'] ?? true,
       notifyPickup: map['notifyPickup'] ?? true,
+      fcmToken: map['fcmToken'],
     );
   }
 }
