@@ -42,48 +42,49 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions web = FirebaseOptions(
-    apiKey: 'AIzaSyCBlnAAEWqSc93vIvHQrSrj0f2goWmUsKE',
-    appId: '1:357397797934:web:b10466d9b7d64e0de8d3bf',
-    messagingSenderId: '357397797934',
-    projectId: 'elbi-food-sharing-app-20e18',
-    authDomain: 'elbi-food-sharing-app-20e18.firebaseapp.com',
-    storageBucket: 'elbi-food-sharing-app-20e18.firebasestorage.app',
-    measurementId: 'G-E6JLRR070Q',
+    apiKey: 'AIzaSyDZsct0OqBx8YKLhWBC2mqLpqRE_-Y10iw',
+    appId: '1:234296810238:web:1191bc8b2b4560d2d663af',
+    messagingSenderId: '234296810238',
+    projectId: 'palayok-ba8d6',
+    authDomain: 'palayok-ba8d6.firebaseapp.com',
+    storageBucket: 'palayok-ba8d6.firebasestorage.app',
+    measurementId: 'G-PEMD6H1ZSH',
   );
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyD1dGyvg7ZweWoH1miE1O1KzA7hVVMMz5E',
-    appId: '1:357397797934:android:f584ce0dc7fc013ce8d3bf',
-    messagingSenderId: '357397797934',
-    projectId: 'elbi-food-sharing-app-20e18',
-    storageBucket: 'elbi-food-sharing-app-20e18.firebasestorage.app',
+    apiKey: 'AIzaSyDjF-_qQ3Pn9eZLTeyvRm-3dDjdo-eB-bs',
+    appId: '1:234296810238:android:fea071ac00f607a5d663af',
+    messagingSenderId: '234296810238',
+    projectId: 'palayok-ba8d6',
+    storageBucket: 'palayok-ba8d6.firebasestorage.app',
   );
 
   static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'AIzaSyApmEd1aLL52YY5HgwmFUCKG86hzWIak_Y',
-    appId: '1:357397797934:ios:ac62cdc25b57491de8d3bf',
-    messagingSenderId: '357397797934',
-    projectId: 'elbi-food-sharing-app-20e18',
-    storageBucket: 'elbi-food-sharing-app-20e18.firebasestorage.app',
+    apiKey: 'AIzaSyDBee-FIcuyaD3-S_dtjNzUmJ4PPwms_JY',
+    appId: '1:234296810238:ios:6ff3280e5c261b73d663af',
+    messagingSenderId: '234296810238',
+    projectId: 'palayok-ba8d6',
+    storageBucket: 'palayok-ba8d6.firebasestorage.app',
     iosBundleId: 'com.example.cmsc23',
   );
 
   static const FirebaseOptions macos = FirebaseOptions(
-    apiKey: 'AIzaSyApmEd1aLL52YY5HgwmFUCKG86hzWIak_Y',
-    appId: '1:357397797934:ios:ac62cdc25b57491de8d3bf',
-    messagingSenderId: '357397797934',
-    projectId: 'elbi-food-sharing-app-20e18',
-    storageBucket: 'elbi-food-sharing-app-20e18.firebasestorage.app',
+    apiKey: 'AIzaSyDBee-FIcuyaD3-S_dtjNzUmJ4PPwms_JY',
+    appId: '1:234296810238:ios:6ff3280e5c261b73d663af',
+    messagingSenderId: '234296810238',
+    projectId: 'palayok-ba8d6',
+    storageBucket: 'palayok-ba8d6.firebasestorage.app',
     iosBundleId: 'com.example.cmsc23',
   );
 
   static const FirebaseOptions windows = FirebaseOptions(
-    apiKey: 'AIzaSyCBlnAAEWqSc93vIvHQrSrj0f2goWmUsKE',
-    appId: '1:357397797934:web:48c63026939a7b58e8d3bf',
-    messagingSenderId: '357397797934',
-    projectId: 'elbi-food-sharing-app-20e18',
-    authDomain: 'elbi-food-sharing-app-20e18.firebaseapp.com',
-    storageBucket: 'elbi-food-sharing-app-20e18.firebasestorage.app',
-    measurementId: 'G-GL67E97LQ7',
+    apiKey: 'AIzaSyDZsct0OqBx8YKLhWBC2mqLpqRE_-Y10iw',
+    appId: '1:234296810238:web:10d5287a014424d8d663af',
+    messagingSenderId: '234296810238',
+    projectId: 'palayok-ba8d6',
+    authDomain: 'palayok-ba8d6.firebaseapp.com',
+    storageBucket: 'palayok-ba8d6.firebasestorage.app',
+    measurementId: 'G-V8NWC0J7CL',
   );
+
 }

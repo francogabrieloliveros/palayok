@@ -1,13 +1,13 @@
 {
   "project_info": {
-    "project_number": "357397797934",
-    "project_id": "elbi-food-sharing-app-20e18",
-    "storage_bucket": "elbi-food-sharing-app-20e18.firebasestorage.app"
+    "project_number": "234296810238",
+    "project_id": "palayok-ba8d6",
+    "storage_bucket": "palayok-ba8d6.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:357397797934:android:f584ce0dc7fc013ce8d3bf",
+        "mobilesdk_app_id": "1:234296810238:android:fea071ac00f607a5d663af",
         "android_client_info": {
           "package_name": "com.example.cmsc23"
         }
@@ -15,7 +15,7 @@
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyD1dGyvg7ZweWoH1miE1O1KzA7hVVMMz5E"
+          "current_key": "AIzaSyDjF-_qQ3Pn9eZLTeyvRm-3dDjdo-eB-bs"
         }
       ],
       "services": {
